@@ -37,6 +37,17 @@ def save_session():
         with open(f"session/{st.session_state.current_session}.json", "w", encoding="utf-8") as f: # 创建文件对象
             json.dump(session_data, f, ensure_ascii=False, indent=2)
 
+# 加载所有的会话列表
+def load_sessions():
+    session_list = []
+    # 加载sessions目录下的文件
+    if os.path.exists("session"):
+        file_list = os.listdir("session")
+        for file_name in file_list:
+            if file_name.endswith(".json"):
+                session_list.append(file_name[:-5])
+    return session_list
+
 # 生成会话标识
 def generate_session_id():
     return datetime.now().strftime("%Y-%m-%d %H-%M-%S")# 模块.功能.方法 or 功能.方法; strftime: 进行格式化
@@ -71,7 +82,7 @@ if 'messages' not in st.session_state:# 检查键值是否存在
 
 # 昵称
 if 'nike_name' not in st.session_state:
-    st.session_state.nike_name = "小甜甜"
+    st.session_state.nike_name = "小言言"
 
 # 性格
 if 'character' not in st.session_state:
@@ -116,6 +127,28 @@ with st.sidebar:
             st.session_state.current_session = generate_session_id()
             save_session()
             st.rerun()# 刷新页面
+
+
+    # 会话列表
+    st.text("会话列表")
+    session_list = load_sessions()
+    for session in session_list:
+        # st.button("session", width="stretch", icon = "📄")
+        # st.button("删除会话", width="stretch", icon = "🗑️")
+        col1, col2 = st.columns([4,1])
+        with col1:
+            # 加载会话信息
+            # 三元运算符: 值1 if 条件 else 值2
+            if st.button(session, width="stretch",icon = "📄", key = f"losd_{session}", type = "primary" if session == st.session_state.current_session else "secondary"):
+                pass# 加载指定会话
+
+        with col2:
+            if st.button("", width= 'stretch', icon = "🗑️", key = f"delete_{session}"):
+                pass# 删除指定会话
+
+
+
+
 
     # 伴侣信息
     st.subheader("伴侣信息")
