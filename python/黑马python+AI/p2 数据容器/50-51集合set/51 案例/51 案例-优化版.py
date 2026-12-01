@@ -1,8 +1,6 @@
-"""来源：51 案例.py；配套：51 案例-优化版.md。
-整理日期：2026-11-23；原始练习不修改。
-相关改写的原因和行为差异见就近中文说明。
-"""
-
+# 原文件：51 案例.py
+# 配套笔记：51 案例-优化版.md
+# 全量重整日期：2026-12-01（北京时间）；原始文件保持不变。
 # 选修足球学生名单
 football_set = {"王林", "曾牛", "徐立国", "遁天", "天运子", "韩立", "厉飞雨", "乌丑", "紫灵"}
 
@@ -26,7 +24,7 @@ fa_set2 = french_set & art_set
 print(f"同时选修了法语和艺术的学生: {fa_set2}")
 
 # 2. 找出同时选修了所有四门课程的学生
-# 错误修复：原式重复french_set，漏football_set，会误纳入姜老道。
+# 原四门交集重复法语漏足球，纳入四个不同集合；修复缺足球仍可能入选的问题。
 all_set = football_set & basketball_set & french_set & art_set
 print(f"同时选修了所有四门课程的学生: {all_set}")
 
@@ -46,11 +44,11 @@ print(f"选修了足球, 但是没有选修篮球的学生: {fb_set2}")
 stu = football_set | basketball_set | french_set | art_set
 print(stu)
 
-# 4.2 原写法摊平为all_list，再为每个学生count，会反复扫描整表。
-# 改后：对四个课程集合各判断一次成员关系，True按1累加。
-# 新语法：生成器表达式交给sum逐项消费；不创建完整重复姓名列表。
-# 计数值不变；集合输出和遍历仍无顺序保证，不声称实测更快。
-courses = (football_set, basketball_set, french_set, art_set)
-for student in stu:
-    course_count = sum(student in course for course in courses)
-    print(f"学生{student}选修了{course_count}门课程")
+# 4.2 获取每一个学生选修的课程数量
+all_list = [*football_set, *basketball_set, *french_set, *art_set]
+
+# 原每名学生重复list.count改为Counter一次计数；新增标准库工具；每人门数相同，保留原集合遍历次序，不承诺跨运行顺序固定。
+from collections import Counter
+course_counts = Counter(all_list)
+for s in stu:
+    print(f"学生{s}选修了{course_counts[s]}门课程")

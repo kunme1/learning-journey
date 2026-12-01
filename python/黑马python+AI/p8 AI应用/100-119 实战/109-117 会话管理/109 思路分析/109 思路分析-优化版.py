@@ -1,20 +1,10 @@
-"""来源：109 思路分析.py
-配套笔记：109 思路分析-优化版.md
-整理日期：2026-11-28；原始练习保留。
-"""
-
-# 原流式循环手动拼接全文并多次重绘；用生成器逐块提供文本。
-# 新知识 yield：调用函数得到迭代器，消费到 yield 时返回当前片段并暂停。
-# choices 可能为空，content 可能为 None；只让正文字符串进入 write_stream。
-def text_chunks(response):
-    for chunk in response:
-        if chunk.choices:
-            content = chunk.choices[0].delta.content
-            if content:
-                yield content
-
+# 原文件：109 思路分析.py
+# 配套笔记：109 思路分析-优化版.md
+# 全量重整日期：2026-12-01（北京时间）；原始文件保持不变。
+# 原相对资源依赖cwd，明确脚本位置；启动目录改变时仍找到脚本旁资源。
 import streamlit as st
 from pathlib import Path
+BASE_DIR = Path(__file__).resolve().parent
 import os
 from openai import OpenAI
 
@@ -35,8 +25,8 @@ st.set_page_config(
 st.title("AI智能伴侣")
 
 # logo
-# 原logo按工作目录查找；改按脚本旁定位，缺少素材时不阻止其他界面。
-logo_path = Path(__file__).resolve().parent / "logo.png"
+# 原无条件加载logo改为存在才显示；缺图时保留页面，存在时正常显示。
+logo_path = BASE_DIR / "logo.png"
 if logo_path.is_file():
     st.logo(str(logo_path))
 
@@ -60,13 +50,10 @@ system_prompt = """
 if 'messages' not in st.session_state:# 检查键值是否存在
     st.session_state.messages = []# 和st.session_state["messages"]等价
 
-# 原键nike_name表达昵称拼错；迁移旧状态，再统一用nick_name。
-if 'nick_name' not in st.session_state and 'nike_name' in st.session_state:
-    st.session_state.nick_name = st.session_state['nike_name']
-
 # 昵称
-if 'nick_name' not in st.session_state:
-    st.session_state.nick_name = "小甜甜"
+# 原nike_name拼写迁移为nick_name；首次采用旧键值；已有昵称不因改名丢失。
+if "nick_name" not in st.session_state:
+    st.session_state.nick_name = st.session_state.get("nike_name", "小甜甜")
 
 # 性格
 if 'character' not in st.session_state:
@@ -82,7 +69,8 @@ for message in st.session_state.messages:
     #     st.chat_message("assistant").write(message["content"])
     
 # 创建与AI大模型交互的客户端对象(DEEPSEEK_API_KEY 环境变量的名字, 值就是deepseek的apikey)
-# 客户端移到实际请求分支；不在无输入的每次重跑时创建。
+# 原页面初始化即依赖密钥，改为延迟创建；无输入时可展示基础UI；提交后仍使用原供应方配置。
+# 客户端在用户提交输入后创建，见下方if prompt分支。
 
 # 左侧的侧边栏
 # st.sidebar.subheader("伴侣信息")
@@ -103,12 +91,13 @@ with st.sidebar:
 # 消息输入框
 prompt = st.chat_input("请输入您要问的问题")
 
+# 提交后检查密钥，再创建客户端；缺少密钥时明确提示并停止该轮，不发送请求。
 if prompt:# 字符串会自动转换为布尔值,如果字符串不为空，则返回True; 否则返回False
-    # 原客户端在顶层创建，环境缺少Key时页面也打不开。只在请求前校验。
-    if not os.environ.get("DEEPSEEK_API_KEY"):
-        st.error("请先配置 DEEPSEEK_API_KEY")
+    api_key = os.environ.get("DEEPSEEK_API_KEY")
+    if not api_key:
+        st.error("请先配置DEEPSEEK_API_KEY环境变量")
         st.stop()
-    client = OpenAI(api_key=os.environ.get('DEEPSEEK_API_KEY'),base_url="https://api.deepseek.com")
+    client = OpenAI(api_key=api_key,base_url="https://api.deepseek.com")
     st.chat_message("user").write(prompt)
     print("-------> 调用AI大模型, 提示词: ", prompt)
     # 添加用户输入的提示词
@@ -135,9 +124,15 @@ if prompt:# 字符串会自动转换为布尔值,如果字符串不为空，则�
     # st.chat_message("assistant").write(response.choices[0].message.content)
 
     # 输出大模型返回的结果("流式输出的解析方式")
-    # 原手动拼接/重绘改为生成器 + 内置流式组件；正文全为str时返回完整str。
-    with st.chat_message("assistant"):
-        full_response = st.write_stream(text_chunks(response))
+    response_message = st.empty()# 创建一个空的组件对象, 用于展示大模型model返回的结果
+    
+    full_response = ""
+    for chunk in response:
+        # 原直接索引choices[0]增加空列表保护；跳过无choices的元信息块；已有文本块输出保持。
+        if chunk.choices and chunk.choices[0].delta.content is not None:
+            content = chunk.choices[0].delta.content
+            full_response += content
+            response_message.chat_message("assistant").write(full_response)
 
     # 保存大模型返回的结果
     st.session_state.messages.append({"role": "assistant", "content": full_response})

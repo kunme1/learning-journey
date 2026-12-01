@@ -1,7 +1,6 @@
-"""来源：71 介绍.py；配套：71 介绍-优化版.md。
-整理日期：2026-11-24；原始文件保留。
-"""
-
+# 原文件：71 介绍.py
+# 配套笔记：71 介绍-优化版.md
+# 全量重整日期：2026-12-01（北京时间）；原始文件保持不变。
 # 变量定义 - 未指定类型注解 ---> 类型推断
 a = 596
 score = 98.5
@@ -37,42 +36,27 @@ goods2: tuple[str, int, int] = ("手机", 6999, 1)
 
 names2.append("X")
 names2.append(10023)
-# 教学对照：这一行故意违反list[str | int]的静态约定。
-# 运行时仍可append；不擅自把联合类型加float来掩盖检查点。
 names2.append(10023.0)
 
-def calc_order_cost(*args: tuple[str, float, int], coupon: int = 0, score:int = 0, express:float = 0.0) -> float:
-    """
-    根据传入的一批商品信息（商品名、价格、数量）、优惠（优惠券、积分抵扣）、运费信息计算订单的总金额
-
-    :param args: 商品信息（商品名、价格、数量） ---> 如：（"鼠标", 188, 2）（"键盘", 388, 1）
-    :param coupon: 优惠券
-    :param score: 积分
-    :param express: 运费
-    :return: 订单的总金额
-    """
-
-    # 订单的总金额 = 商品总金额 - 优惠券 - 积分抵扣 + 运费
-
-    # 1. 计算商品总金额
-    # 原先先建total_price列表再sum；改为生成器并解包，字段含义清楚，省临时列表。
-    # 新知识：生成器逐项交给sum；对本课有限数值的商品三元组保持总额与执行顺序。
-    total_cost = sum(price * quantity for name, price, quantity in args)
-
-    # 2. 加载优惠券
-    if total_cost >=5000 and total_cost >= coupon:
-        total_cost -= coupon
-
-    # 原写法两次score // 100；缓存抵扣金额，避免把“积分数”和“元”混淆。
-    points_discount = score // 100
-    # 3. 加载积分抵扣
-    if total_cost >= 5000 and points_discount <= total_cost:
-        total_cost -= points_discount 
-
-    # 4. 添加运费
-    total_cost += express
-
-    return total_cost
+# 原复用total作资格门槛改为subtotal与payable分离；新增生成器与校验；修复满额扣券后失去积分资格；新增叠加不为负约定，正常原样例保持。
+def calc_order_cost(*args, coupon=0, score=0, express=0.0):
+    """按原商品小计判断满5000；券和积分分开核对资格。"""
+    if coupon < 0 or score < 0 or express < 0:
+        raise ValueError("优惠、积分和运费不能为负")
+    if any(price < 0 or quantity < 0 for _, price, quantity in args):
+        raise ValueError("价格和数量不能为负")
+    # 原金额列表只用于sum；生成器不创建一次性中间列表，时间仍O(n)。
+    subtotal = sum(price * quantity for _, price, quantity in args)
+    payable = subtotal
+    # 原total扣券后再判断积分门槛，会错误失去资格；门槛固定依据subtotal。
+    if subtotal >= 5000:
+        if coupon <= subtotal:
+            payable -= coupon
+        points_discount = score // 100
+        if points_discount <= subtotal:
+            # 补充约定：优惠叠加不产生负货款；最多抵扣剩余待付。
+            payable -= min(points_discount, payable)
+    return payable + express
 
 # 测试
 total = calc_order_cost(("鼠标", 188, 2), ("键盘", 388, 1), ("手机", 3999, 1), coupon=10, score=4000, express=9.9)

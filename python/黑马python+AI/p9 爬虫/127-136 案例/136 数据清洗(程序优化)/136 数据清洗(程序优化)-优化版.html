@@ -1,0 +1,456 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>136 数据清洗(程序优化) · 优化笔记</title><style>body{margin:0;background:#f4f6fa;color:#243047;font-family:"Microsoft YaHei","Segoe UI",sans-serif;line-height:1.85}main{max-width:1080px;margin:32px auto;padding:36px 48px;background:white;border-radius:14px;box-shadow:0 5px 25px #1633540d}h1,h2,h3{line-height:1.45;color:#162c4b}h1{border-bottom:3px solid #2b7484;padding-bottom:18px}h2{margin-top:2.4em;border-left:4px solid #2b7484;padding-left:12px}a{color:#146c88;text-decoration:none}a:hover{text-decoration:underline}p{overflow-wrap:anywhere}img{display:block;max-width:100%;height:auto;margin:20px auto;border-radius:8px}pre{background:#172438;color:#ecf4ff;padding:20px;overflow:auto;border-radius:9px;font-family:Consolas,monospace;line-height:1.6}code{font-family:Consolas,monospace}p code,li code,td code{background:#edf2f7;color:#a13f5a;padding:2px 5px;border-radius:4px}table{border-collapse:collapse;width:100%;font-size:14px;display:block;overflow:auto}th,td{border:1px solid #dce3ec;padding:9px 13px;text-align:left;vertical-align:top}th{background:#edf3f7}blockquote{border-left:4px solid #7aa8b4;margin:20px 0;padding:8px 18px;background:#f1f7f9;font-size:14px;color:#526678}details{border:1px solid #dce3ec;border-radius:7px;margin:18px 0;padding:12px}summary{cursor:pointer;color:#176d83;font-weight:600}.toc{background:#f4f7fa;padding:16px;border-radius:8px}footer{font-size:13px;color:#728092;margin-top:40px}@media(max-width:700px){main{margin:0;padding:20px;border-radius:0}h1{font-size:25px}}</style></head><body><main><div><h1 id="136">136 数据清洗(程序优化) · 优化笔记</h1>
+<blockquote>
+<p>整理日期：2026-12-01（北京时间）。本次全量重整；历史资料补齐，原学习日期未确认。可靠的问答日期另见统一复盘，不把重整日期当成原学习日期。
+来源：<a href="136%20%E6%95%B0%E6%8D%AE%E6%B8%85%E6%B4%97(%E7%A8%8B%E5%BA%8F%E4%BC%98%E5%8C%96).md">136 数据清洗(程序优化).md</a>；<a href="136%20%E6%95%B0%E6%8D%AE%E6%B8%85%E6%B4%97(%E7%A8%8B%E5%BA%8F%E4%BC%98%E5%8C%96).py">136 数据清洗(程序优化).py</a>。
+版本边界：截止时间 2026-12-01T03:57:30+08:00，采用触发后首次读取快照；无法还原消息发送瞬间版本。原始文件、配图保留。新增说明及建议不代表用户已执行或掌握。</p>
+</blockquote>
+<h3 id="_1">补充与纠正：字段清洗与单位换算</h3>
+<p>把年份、日期、时长的清洗写成纯函数，解析缺失字段时先检查匹配再group。r"(\d+)h"中group(0)含h，group(1)只含数字；分钟的第二次search有自己的一套组编号，并不会延续小时编号。</p>
+<p>2h35m应得2×60+35=155分钟。原get_movie_date遇缺失会None.group崩溃，优化版防护；未知时长与0分钟区分，保留None作为缺失。附完整可运行分组示例和小时/分钟边界验证。</p>
+<h2 id="_2">对应练习：代码、执行过程与改写</h2>
+<p>2h35m应得2×60+35=155分钟。原get_movie_date遇缺失会None.group崩溃，优化版防护；未知时长与0分钟区分，保留None作为缺失。附完整可运行分组示例和小时/分钟边界验证。</p>
+<h3 id="_3">命名检查</h3>
+<table>
+<thead>
+<tr>
+<th>原名</th>
+<th>建议名</th>
+<th>中文含义</th>
+<th>位置</th>
+<th>原因</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>get_movie_cost_time</td>
+<td>parse_duration_minutes</td>
+<td>解析时长分钟数</td>
+<td>本课源码相应定义／调用；见下方对照</td>
+<td>cost容易误解为费用；保留旧名兼容入口</td>
+</tr>
+</tbody>
+</table>
+<h3 id="136-py"><a href="136%20%E6%95%B0%E6%8D%AE%E6%B8%85%E6%B4%97(%E7%A8%8B%E5%BA%8F%E4%BC%98%E5%8C%96).py">136 数据清洗(程序优化).py</a></h3>
+<p>执行路径：常量和函数定义→__main__调用main→逐页请求→定位卡片→逐个请求详情→构造字典→保存。get_movie_info每次调用都会真实联网，不能为获得输出直接运行整份脚本。清洗与XPath核心用离线样本单独验证，未验证在线接口和真实100条结果。</p>
+<details>
+<summary>展开完整原始代码（含注释，不激活注释练习）</summary>
+<pre><code class="language-python">import requests
+from lxml import html
+import csv
+import re
+
+# 常量
+MOVIE_LIST_FILE = "D:/专业技能/learning-journey/python/黑马python+AI/p9 爬虫/127-136 案例/movie_list.csv"
+TMDB_BASE_URL = "https://www.themoviedb.org"
+TMDB_TOP_URL_1 = "https://www.themoviedb.org/movie/top-rated"# 高分电影榜单的url(第1页)
+TMDB_TOP_URL_2 = "https://www.themoviedb.org/discover/movie/items"# 高分电影榜单的url(第2页)
+
+# 获取电影年份
+def get_movie_year( movie_years):
+    movie_year = movie_years[0].strip() if movie_years else ''
+    return movie_year.replace("(", "").replace(")", "")
+
+# 获取电影上映时间
+def get_movie_date( movie_dates):
+    movie_date = movie_dates[0].strip() if movie_dates else ''
+    return re.search(r"\d{4}-\d{2}-\d{2}", movie_date).group() # type: ignore
+
+# 获取电影时长(统一转化为分钟)
+def get_movie_cost_time( movie_cost_times):
+    movie_cost_time = movie_cost_times[0].strip() if movie_cost_times else ''
+    h_res = re.search(r"(\d+)h", movie_cost_time)
+    m_res = re.search(r"(\d+)m", movie_cost_time)
+    h = int(h_res.group(1)) if h_res else 0
+    m = int(m_res.group(1)) if m_res else 0
+    return h * 60 + m
+# 获取电影详情
+def get_movie_info(movie_info_url):
+    # 1. 发送请求,获取电影详情数据
+    movie_response = requests.get(movie_info_url, timeout=60)
+    print(f"发送请求{movie_info_url}成功")
+
+    # 2. 解析数据,获取电影详情数据
+    movie_document = html.fromstring(movie_response.text)
+
+    # 获取电影名称 names说明是一个列表,到时候直接获取第一个元素
+    movie_names = movie_document.xpath("//*[@id='original_header']/div[2]/section/div[1]/h2/a/text()") # 电影名称
+    movie_years = movie_document.xpath("//*[@id='original_header']/div[2]/section/div[1]/h2/span/text()")# 年份
+    movie_dates = movie_document.xpath("//*[@id='original_header']/div[2]/section/div[1]/div/span[@class='release']/text()")# 上映时间
+    # print(movie_dates[0].strip())
+    movie_tags = movie_document.xpath("//*[@id='original_header']/div[2]/section/div[1]/div/span[@class='genres']/a/text()")# 类型
+    movie_cost_times = movie_document.xpath("//*[@id='original_header']/div[2]/section/div[1]/div/span[@class='runtime']/text()")# 时长
+    movie_scores = movie_document.xpath("//*[@id='consensus_pill']/div/div[1]/div/div/@data-percent")# 评分
+    # print(movie_scores)
+    movie_languages = movie_document.xpath("//*[@id='media_v4']/div/div/div[2]/div/section/div[1]/div/section[1]/p[3]/text()")# 语言
+    # print(movie_languages)
+    movie_directors = movie_document.xpath("//*[@id='featured_crew']/li[1]/p[1]/a/text()")# 导演
+    # print(movie_directors)
+    movie_authors = movie_document.xpath("//*[@id='featured_crew']/li[2]/p[1]/a/text()")# 作者
+    # print(movie_authors)
+    movie_slogans = movie_document.xpath("//*[@id='original_header']/div[2]/section/div[3]/h3[@class='tagline']/text()")# slogan
+    # print(movie_slogans)
+    movie_descriptions = movie_document.xpath("//*[@id='original_header']/div[2]/section/div[3]/div[1]/p/text()")# 简介
+    # print(movie_descriptions)
+
+    # 3. 返回电影详情数据 - 字典
+    movie_info = {
+        "电影名": movie_names[0].strip() if movie_names else '',
+        "年份": get_movie_year(movie_years),
+        "上映时间":get_movie_date(movie_dates),
+        "类型": ",".join(movie_tags) if movie_tags else '',
+        "时长": get_movie_cost_time(movie_cost_times),
+        "评分": movie_scores[0].strip() if movie_scores else '',
+        "语言": movie_languages[0].strip() if movie_languages else '',
+        "导演": ",".join(movie_directors) if movie_directors else '',
+        "作者": ",".join(movie_authors) if movie_authors else '',
+        "slogan": movie_slogans[0].strip() if movie_slogans else '',
+        "简介": movie_descriptions[0].strip() if movie_descriptions else ''
+    }
+    return movie_info
+
+
+# 保存电影数据,保存为csv文件
+def save_all_movies(all_movies):
+    with open(MOVIE_LIST_FILE,"w", encoding="utf-8", newline="") as f:
+        writer = csv.DictWriter(f, fieldnames=["电影名", "年份", "上映时间", "类型", "时长", "评分", "语言", "导演", "作者", "slogan", "简介"])
+        writer.writeheader()# 写入表头
+        writer.writerows(all_movies)# 写入数据
+
+
+# 主函数,定义核心逻辑
+def main():
+    all_movies = []
+
+    # 循环获取电影列表(第一页到第五页)
+    for page_num in range(1, 6):
+        # 1. 发送请求,获取高分电影榜单数据
+        if page_num == 1:
+            response = requests.get(TMDB_TOP_URL_1,params={"language": "zh-CN"}, timeout=60)
+        else:
+            response = requests.post(TMDB_TOP_URL_2,f"air_date.gte=&amp;air_date.lte=&amp;certification=&amp;certification_country=US&amp;debug=&amp;first_air_date.gte=&amp;first_air_date.lte=&amp;include_adult=false&amp;include_softcore=false&amp;latest_ceremony.gte=&amp;latest_ceremony.lte=&amp;page={page_num}&amp;primary_release_date.gte=&amp;primary_release_date.lte=&amp;region=&amp;release_date.gte=&amp;release_date.lte=2027-05-30&amp;show_me=everything&amp;sort_by=vote_average.desc&amp;vote_average.gte=0&amp;vote_average.lte=10&amp;vote_count.gte=300&amp;vote_count.lte=&amp;watch_region=US&amp;with_genres=&amp;with_keywords=&amp;with_networks=&amp;with_origin_country=&amp;with_original_language=&amp;with_watch_monetization_types=&amp;with_watch_providers=&amp;with_release_type=&amp;with_runtime.gte=0&amp;with_runtime.lte=400&amp;view=&amp;discover_preset=top-rated",
+                                    params={"language": "zh-CN"}, timeout=60)
+        # 2. 解析数据,获取电影列表
+        document = html.fromstring(response.text)
+        movielist = document.xpath("//*[@class='media-list-results contents']/div[@class = 'w-full overflow-hidden rounded-xl border border-line bg-surface-card shadow-sm transition-colors hover:border-line-strong']")
+
+        # 3. 遍历电影列表,获取电影详情
+        for movie in movielist:
+            # 获取电影id
+            movie_id = movie.xpath(".//h2/text()")
+            # print(movie_id)
+            movie_urls = movie.xpath(".//a[h2]/@href")
+            # print(movie_urls)
+            if movie_urls:
+                movie_info_url = TMDB_BASE_URL + movie_urls[0]
+                # print(movie_info_url)
+
+                # 发送请求,获取电影详情数据
+
+                movie_info = get_movie_info(movie_info_url)
+                all_movies.append(movie_info)
+
+
+    # 4. 保存数据,保存为csv文件
+    print("保存数据中...")
+    save_all_movies(all_movies)
+
+if __name__ == '__main__':
+    main()
+</code></pre>
+</details>
+<h3 id="searchgroup1">补充：两次search为什么都用group(1)</h3>
+<pre><code class="language-python">import re
+text = "2h35m"
+hours_match = re.search(r"(\d+)h", text)
+minutes_match = re.search(r"(\d+)m", text)
+if hours_match is not None and minutes_match is not None:
+    print(hours_match.group())   # 等于group(0)：2h
+    print(hours_match.group(1))  # 第一个括号：2
+    print(minutes_match.group(0))  # 35m
+    print(minutes_match.group(1))  # 35
+    total_minutes = int(hours_match.group(1)) * 60 + int(minutes_match.group(1))
+    print(total_minutes)  # 155
+</code></pre>
+<p>小时匹配和分钟匹配是两个独立Match对象，各自都有自己的group(0)和group(1)。group()默认取完整匹配；group(1)取该模式第一个捕获括号。分钟并不是小时的group(2)。这里re.search只找一个片段，完整时长格式校验见配套优化函数；缺少某个单位的情况不要照搬本例的“两者都存在”条件。以上输出在本批隔离验证中实际核对。</p>
+<p><strong>建议改写与行为差异：</strong></p>
+<p>原文件第1行附近：新增显式输出位置与URL/表单处理工具。<strong>行为：</strong>原模型数据和地址常量保持。</p>
+<p>原写法：</p>
+<pre><code class="language-python">import requests
+</code></pre>
+<p>建议写法：</p>
+<pre><code class="language-python">import requests
+from pathlib import Path
+from urllib.parse import urljoin, parse_qsl
+</code></pre>
+<p>原文件第7行附近：原共享绝对输出改为脚本旁独立CSV。<strong>行为：</strong>不覆盖原采集结果，生成文件位置变化。</p>
+<p>原写法：</p>
+<pre><code class="language-python">MOVIE_LIST_FILE = "D:/专业技能/learning-journey/python/黑马python+AI/p9 爬虫/127-136 案例/movie_list.csv"
+</code></pre>
+<p>建议写法：</p>
+<pre><code class="language-python">MOVIE_LIST_FILE = Path(__file__).with_name("movie_list-优化版.csv")
+</code></pre>
+<p>原文件第31行附近：原固定span序号和第一个空白文本改为class语义与完整文本；导演按角色。<strong>行为：</strong>解析缺字段留空，HTTP错误或无电影名明确失败；选择器只用离线样本验证，不保证站点未来结构。</p>
+<p>原写法与完整改后实现分别见本节两份代码，未以省略号替代可运行实现。</p>
+<p>原文件第103行附近：实际保存的是电影名列表，不是ID。<strong>行为：</strong>同步更新名称与调用点；字符串数据保持原值，关键字调用接口名称可能随之变化。</p>
+<p>原写法：</p>
+<pre><code class="language-python">movie_id
+</code></pre>
+<p>建议写法：</p>
+<pre><code class="language-python">movie_names
+</code></pre>
+<p>原文件第98行附近：原精确匹配整串样式class改为token与语义节点。<strong>行为：</strong>新增空列表失败提示，避免误把空输出当成功；不盲删div层级。</p>
+<p>原写法：</p>
+<pre><code class="language-python">movielist = document.xpath("//*[@class='media-list-results contents']/div[@class = 'w-full overflow-hidden rounded-xl border border-line bg-surface-card shadow-sm transition-colors hover:border-line-strong']")
+</code></pre>
+<p>建议写法：</p>
+<pre><code class="language-python">movielist = document.xpath("//*[" + _class_token("media-list-results") + "]/*[.//a[h2][@href]]")
+        if not movielist:
+            raise ValueError("未找到电影卡片；检查响应状态、语言及实际HTML容器")
+</code></pre>
+<p>原文件第92行附近：原列表请求添加状态检查和显式连接/读取超时。<strong>行为：</strong>网络或HTTP错误不继续保存空结果。</p>
+<p>原写法：</p>
+<pre><code class="language-python">response = requests.get(TMDB_TOP_URL_1,params={"language": "zh-CN"}, timeout=60)
+</code></pre>
+<p>建议写法：</p>
+<pre><code class="language-python">response = requests.get(TMDB_TOP_URL_1,params={"language": "zh-CN"}, timeout=(10, 20))
+            response.raise_for_status()
+</code></pre>
+<p>原文件第94行附近：原裸字符串请求体改为data字典，保留空表单值。<strong>行为：</strong>请求Content-Type按表单生成；依然是原课程历史端点。</p>
+<p>原写法：</p>
+<pre><code class="language-python">requests.post(TMDB_TOP_URL_2,f"air_date.gte=&amp;air_date.lte=&amp;certification=&amp;certification_country=US&amp;debug=&amp;first_air_date.gte=&amp;first_air_date.lte=&amp;include_adult=false&amp;include_softcore=false&amp;latest_ceremony.gte=&amp;latest_ceremony.lte=&amp;page={page_num}&amp;primary_release_date.gte=&amp;primary_release_date.lte=&amp;region=&amp;release_date.gte=&amp;release_date.lte=2027-05-30&amp;show_me=everything&amp;sort_by=vote_average.desc&amp;vote_average.gte=0&amp;vote_average.lte=10&amp;vote_count.gte=300&amp;vote_count.lte=&amp;watch_region=US&amp;with_genres=&amp;with_keywords=&amp;with_networks=&amp;with_origin_country=&amp;with_original_language=&amp;with_watch_monetization_types=&amp;with_watch_providers=&amp;with_release_type=&amp;with_runtime.gte=0&amp;with_runtime.lte=400&amp;view=&amp;discover_preset=top-rated",
+                                    params={"language": "zh-CN"}, timeout=60)
+</code></pre>
+<p>建议写法：</p>
+<pre><code class="language-python">requests.post(TMDB_TOP_URL_2, data=dict(parse_qsl(f"air_date.gte=&amp;air_date.lte=&amp;certification=&amp;certification_country=US&amp;debug=&amp;first_air_date.gte=&amp;first_air_date.lte=&amp;include_adult=false&amp;include_softcore=false&amp;latest_ceremony.gte=&amp;latest_ceremony.lte=&amp;page={page_num}&amp;primary_release_date.gte=&amp;primary_release_date.lte=&amp;region=&amp;release_date.gte=&amp;release_date.lte=2027-05-30&amp;show_me=everything&amp;sort_by=vote_average.desc&amp;vote_average.gte=0&amp;vote_average.lte=10&amp;vote_count.gte=300&amp;vote_count.lte=&amp;watch_region=US&amp;with_genres=&amp;with_keywords=&amp;with_networks=&amp;with_origin_country=&amp;with_original_language=&amp;with_watch_monetization_types=&amp;with_watch_providers=&amp;with_release_type=&amp;with_runtime.gte=0&amp;with_runtime.lte=400&amp;view=&amp;discover_preset=top-rated", keep_blank_values=True)),
+                                     params={"language": "zh-CN"}, timeout=(10, 20))
+</code></pre>
+<p>原文件第77行附近：原空数据也会截断输出，新增非空校验。<strong>行为：</strong>失败或空列表不产生看似成功的空CSV。</p>
+<p>原写法：</p>
+<pre><code class="language-python">def save_all_movies(all_movies):
+</code></pre>
+<p>建议写法：</p>
+<pre><code class="language-python">def save_all_movies(all_movies):
+    if not all_movies:
+        raise ValueError("没有电影数据，保留已有输出不覆盖")
+</code></pre>
+<p>原文件第18行附近：原None.group改为先判断匹配。<strong>行为：</strong>缺失或不含日期时返回空串；只检查格式，不验证日历合法性。</p>
+<p>原写法：</p>
+<pre><code class="language-python">def get_movie_date( movie_dates):
+    movie_date = movie_dates[0].strip() if movie_dates else ''
+    return re.search(r"\d{4}-\d{2}-\d{2}", movie_date).group() # type: ignore
+</code></pre>
+<p>建议写法：</p>
+<pre><code class="language-python">def get_movie_date(movie_dates):
+    text = " ".join(movie_dates).strip()
+    match = re.search(r"[0-9]{4}-[0-9]{2}-[0-9]{2}", text)
+    return match.group(0) if match else ""
+</code></pre>
+<p>原文件第23行附近：原两次search改为完整格式匹配；保留兼容函数名。<strong>行为：</strong>2h35m仍155；支持空格、仅小时或分钟；未知不再冒充0。</p>
+<p>原写法：</p>
+<pre><code class="language-python">def get_movie_cost_time( movie_cost_times):
+    movie_cost_time = movie_cost_times[0].strip() if movie_cost_times else ''
+    h_res = re.search(r"(\d+)h", movie_cost_time)
+    m_res = re.search(r"(\d+)m", movie_cost_time)
+    h = int(h_res.group(1)) if h_res else 0
+    m = int(m_res.group(1)) if m_res else 0
+    return h * 60 + m
+</code></pre>
+<p>建议写法：</p>
+<pre><code class="language-python">def parse_duration_minutes(text):
+    """如2h35m/2h/45m；空白或不支持格式返回None，区别0分钟。"""
+    match = re.fullmatch(r"\s*(?:(\d+)\s*h)?\s*(?:(\d+)\s*m)?\s*", text)
+    if match is None or all(part is None for part in match.groups()):
+        return None
+    hours, minutes = (int(part) if part is not None else 0 for part in match.groups())
+    return hours * 60 + minutes
+
+def get_movie_cost_time(movie_cost_times):
+    # 保留旧函数名供调用方兼容；内部用明确单位的新函数。
+    return parse_duration_minutes(" ".join(movie_cost_times))
+</code></pre>
+<p>原文件相应定义及调用（按片段定位）：纯HTML解析后调用本课三个清洗函数。<strong>行为：</strong>年份仍为字符串；日期去地区后缀，时长变为整数分钟或None。</p>
+<p>原写法：</p>
+<pre><code class="language-python">date_text, runtime_text = field_text("release"), field_text("runtime")
+</code></pre>
+<p>建议写法：</p>
+<pre><code class="language-python">date_text, runtime_text = field_text("release"), field_text("runtime")
+    year_value = get_movie_year(years)
+    date_text = get_movie_date([date_text])
+    runtime_text = get_movie_cost_time([runtime_text])
+</code></pre>
+<p><a href="136%20%E6%95%B0%E6%8D%AE%E6%B8%85%E6%B4%97(%E7%A8%8B%E5%BA%8F%E4%BC%98%E5%8C%96)-%E4%BC%98%E5%8C%96%E7%89%88.py">打开配套Python优化版</a>。新增的工具、条件或异常处理仅作为补充／前瞻，不代表用户已学或运行。</p>
+<details>
+<summary>展开完整优化实现</summary>
+<pre><code class="language-python"># 原文件：136 数据清洗(程序优化).py
+# 配套笔记：136 数据清洗(程序优化)-优化版.md
+# 全量重整日期：2026-12-01（北京时间）；原始文件保持不变。
+# 新增显式输出位置与URL/表单处理工具；原模型数据和地址常量保持。
+import requests
+from pathlib import Path
+from urllib.parse import urljoin, parse_qsl
+from lxml import html
+import csv
+import re
+
+# 常量
+# 原共享绝对输出改为脚本旁独立CSV；不覆盖原采集结果，生成文件位置变化。
+MOVIE_LIST_FILE = Path(__file__).with_name("movie_list-优化版.csv")
+TMDB_BASE_URL = "https://www.themoviedb.org"
+TMDB_TOP_URL_1 = "https://www.themoviedb.org/movie/top-rated"# 高分电影榜单的url(第1页)
+TMDB_TOP_URL_2 = "https://www.themoviedb.org/discover/movie/items"# 高分电影榜单的url(第2页)
+
+# 获取电影年份
+def get_movie_year( movie_years):
+    movie_year = movie_years[0].strip() if movie_years else ''
+    return movie_year.replace("(", "").replace(")", "")
+
+# 获取电影上映时间
+# 原None.group改为先判断匹配；缺失或不含日期时返回空串；只检查格式，不验证日历合法性。
+def get_movie_date(movie_dates):
+    text = " ".join(movie_dates).strip()
+    match = re.search(r"[0-9]{4}-[0-9]{2}-[0-9]{2}", text)
+    return match.group(0) if match else ""
+
+# 获取电影时长(统一转化为分钟)
+# 原两次search改为完整格式匹配；保留兼容函数名；2h35m仍155；支持空格、仅小时或分钟；未知不再冒充0。
+def parse_duration_minutes(text):
+    """如2h35m/2h/45m；空白或不支持格式返回None，区别0分钟。"""
+    match = re.fullmatch(r"\s*(?:(\d+)\s*h)?\s*(?:(\d+)\s*m)?\s*", text)
+    if match is None or all(part is None for part in match.groups()):
+        return None
+    hours, minutes = (int(part) if part is not None else 0 for part in match.groups())
+    return hours * 60 + minutes
+
+def get_movie_cost_time(movie_cost_times):
+    # 保留旧函数名供调用方兼容；内部用明确单位的新函数。
+    return parse_duration_minutes(" ".join(movie_cost_times))
+# 获取电影详情
+# 原固定span序号和第一个空白文本改为class语义与完整文本；导演按角色；解析缺字段留空，HTTP错误或无电影名明确失败；选择器只用离线样本验证，不保证站点未来结构。
+def _class_token(name):
+    return "contains(concat(' ', normalize-space(@class), ' '), ' " + name + " ')"
+
+def _texts(document, xpath):
+    return [text.strip() for text in document.xpath(xpath) if isinstance(text, str) and text.strip()]
+
+def parse_movie_document(movie_document):
+    """仅解析已取得的HTML树；不联网、不写文件。缺失字段留空。"""
+    header = "//*[@id='original_header']"
+    names = _texts(movie_document, header + "//h2/a/text()")
+    years = _texts(movie_document, header + "//h2/span/text()")
+    def field_text(class_name):
+        nodes = movie_document.xpath(header + "//*[" + _class_token(class_name) + "]")
+        return " ".join(node.xpath("normalize-space(string(.))") for node in nodes).strip()
+    tags = _texts(movie_document, header + "//*[" + _class_token("genres") + "]//a/text()")
+    scores = _texts(movie_document, "//*[@id='consensus_pill']//*[@data-percent]/@data-percent")
+    languages = movie_document.xpath("//*[@id='media_v4']//p[strong[contains(., '原始语言') or contains(., 'Original Language')]]")
+    language = " ".join(node.xpath("./text()")[-1].strip() for node in languages if node.xpath("./text()"))
+    crew = movie_document.xpath("//*[@id='featured_crew']/li")
+    def crew_names(roles):
+        result = []
+        for member in crew:
+            role = member.xpath("normalize-space(string(p[last()]))")
+            if any(label in role for label in roles):
+                result.extend(_texts(member, "./p[1]/a/text()"))
+        return ",".join(dict.fromkeys(result))
+    description_nodes = movie_document.xpath(header + "//*[" + _class_token("overview") + "]")
+    description = " ".join(node.xpath("normalize-space(string(.))") for node in description_nodes).strip()
+    # 纯HTML解析后调用本课三个清洗函数；年份仍为字符串；日期去地区后缀，时长变为整数分钟或None。
+    date_text, runtime_text = field_text("release"), field_text("runtime")
+    year_value = get_movie_year(years)
+    date_text = get_movie_date([date_text])
+    runtime_text = get_movie_cost_time([runtime_text])
+    return {
+        "电影名": names[0] if names else "",
+        "年份": year_value,
+        "上映时间": date_text,
+        "类型": ",".join(tags),
+        "时长": runtime_text,
+        "评分": scores[0] if scores else "",
+        "语言": language,
+        "导演": crew_names(("Director", "导演")),
+        "作者": crew_names(("Writer", "Screenplay", "Story", "作者", "编剧")),
+        "slogan": field_text("tagline"),
+        "简介": description,
+    }
+
+def get_movie_info(movie_info_url):
+    print(f"正在请求详情：{movie_info_url}", flush=True)
+    response = requests.get(movie_info_url, params={"language": "zh-CN"}, timeout=(10, 20))
+    response.raise_for_status()
+    info = parse_movie_document(html.fromstring(response.text))
+    if not info["电影名"]:
+        raise ValueError(f"未解析到电影名，请检查响应结构：{movie_info_url}")
+    print(f"详情解析完成：{info['电影名']}", flush=True)
+    return info
+
+
+# 保存电影数据,保存为csv文件
+# 原空数据也会截断输出，新增非空校验；失败或空列表不产生看似成功的空CSV。
+def save_all_movies(all_movies):
+    if not all_movies:
+        raise ValueError("没有电影数据，保留已有输出不覆盖")
+    with open(MOVIE_LIST_FILE,"w", encoding="utf-8-sig", newline="") as f:
+        writer = csv.DictWriter(f, fieldnames=["电影名", "年份", "上映时间", "类型", "时长", "评分", "语言", "导演", "作者", "slogan", "简介"])
+        writer.writeheader()# 写入表头
+        writer.writerows(all_movies)# 写入数据
+
+
+# 主函数,定义核心逻辑
+def main():
+    all_movies = []
+
+    # 循环获取电影列表(第一页到第五页)
+    for page_num in range(1, 6):
+        # 1. 发送请求,获取高分电影榜单数据
+        if page_num == 1:
+            # 原列表请求添加状态检查和显式连接/读取超时；网络或HTTP错误不继续保存空结果。
+            response = requests.get(TMDB_TOP_URL_1,params={"language": "zh-CN"}, timeout=(10, 20))
+            response.raise_for_status()
+        else:
+            # 原裸字符串请求体改为data字典，保留空表单值；请求Content-Type按表单生成；依然是原课程历史端点。
+            response = requests.post(TMDB_TOP_URL_2, data=dict(parse_qsl(f"air_date.gte=&amp;air_date.lte=&amp;certification=&amp;certification_country=US&amp;debug=&amp;first_air_date.gte=&amp;first_air_date.lte=&amp;include_adult=false&amp;include_softcore=false&amp;latest_ceremony.gte=&amp;latest_ceremony.lte=&amp;page={page_num}&amp;primary_release_date.gte=&amp;primary_release_date.lte=&amp;region=&amp;release_date.gte=&amp;release_date.lte=2027-05-30&amp;show_me=everything&amp;sort_by=vote_average.desc&amp;vote_average.gte=0&amp;vote_average.lte=10&amp;vote_count.gte=300&amp;vote_count.lte=&amp;watch_region=US&amp;with_genres=&amp;with_keywords=&amp;with_networks=&amp;with_origin_country=&amp;with_original_language=&amp;with_watch_monetization_types=&amp;with_watch_providers=&amp;with_release_type=&amp;with_runtime.gte=0&amp;with_runtime.lte=400&amp;view=&amp;discover_preset=top-rated", keep_blank_values=True)),
+                                     params={"language": "zh-CN"}, timeout=(10, 20))
+            response.raise_for_status()
+        # 2. 解析数据,获取电影列表
+        document = html.fromstring(response.text)
+        # 原精确匹配整串样式class改为token与语义节点；新增空列表失败提示，避免误把空输出当成功；不盲删div层级。
+        movielist = document.xpath("//*[" + _class_token("media-list-results") + "]/*[.//a[h2][@href]]")
+        if not movielist:
+            raise ValueError("未找到电影卡片；检查响应状态、语言及实际HTML容器")
+
+        # 3. 遍历电影列表,获取电影详情
+        for movie in movielist:
+            # 获取电影id
+            # 原名 movie_id → movie_names：实际保存的是电影名列表，不是ID；同步调用点，保留数据。
+            movie_names = movie.xpath(".//h2/text()")
+            # print(movie_id)
+            movie_urls = movie.xpath(".//a[h2]/@href")
+            # print(movie_urls)
+            if movie_urls:
+                movie_info_url = urljoin(TMDB_BASE_URL, movie_urls[0])
+                # print(movie_info_url)
+
+                # 发送请求,获取电影详情数据
+
+                movie_info = get_movie_info(movie_info_url)
+                all_movies.append(movie_info)
+
+
+    # 4. 保存数据,保存为csv文件
+    print("保存数据中...")
+    save_all_movies(all_movies)
+
+if __name__ == '__main__':
+    main()
+</code></pre>
+</details>
+<h3 id="_4">效率与验证边界</h3>
+<p>当前材料未发现值得专门优化的算法或数据结构瓶颈；命名、注释和排版不自动构成提速。未进行性能基准。</p>
+<p>本批对源码与建议脚本做语法检查；受控运行结果、输入覆盖及未测项目统一列于本批复盘。未运行的输出只作推导，不标成实测。</p>
+<h2 id="_5">参考与补漏</h2>
+<ul>
+<li><a href="../../../../../../%E5%8F%82%E8%80%83%E8%B5%84%E6%96%99/%E9%BB%91%E9%A9%ACPython-AI%E8%AF%BE%E7%A8%8B%E7%AC%94%E8%AE%B0/%E8%AE%A1%E7%AE%97%E6%9C%BA/%E7%BC%96%E7%A8%8B%E8%AF%AD%E8%A8%80/%E9%BB%91%E9%A9%AC%E7%A8%8B%E5%BA%8F%E5%91%98-Python-AI/textbooks/%E6%A8%A1%E5%9D%9721_%E7%BD%91%E7%BB%9C%E6%9C%BA%E5%99%A8%E4%BA%BA%EF%BC%9A%E8%AF%A6%E6%83%85%E6%8A%93%E5%8F%96%E3%80%81%E5%88%86%E9%A1%B5%E9%87%87%E9%9B%86%E4%B8%8E%E6%AD%A3%E5%88%99%E6%B8%85%E6%B4%97_%E7%B2%BE%E8%AF%BB%E5%85%A8%E4%B9%A6.md">模块21_网络机器人：详情抓取、分页采集与正则清洗_精读全书.md</a>：清洗流程联调与优化前后数据对比（本课P136对应内容）</li>
+<li><a href="../../../../../../%E5%8F%82%E8%80%83%E8%B5%84%E6%96%99/%E9%BB%91%E9%A9%ACPython-AI%E8%AF%BE%E7%A8%8B%E7%AC%94%E8%AE%B0/%E8%AE%A1%E7%AE%97%E6%9C%BA/%E7%BC%96%E7%A8%8B%E8%AF%AD%E8%A8%80/%E9%BB%91%E9%A9%AC%E7%A8%8B%E5%BA%8F%E5%91%98-Python-AI/notes/%E7%AC%94%E8%AE%B013_%E7%BD%91%E7%BB%9C%E6%9C%BA%E5%99%A8%E4%BA%BA%E8%AF%A6%E6%83%85%E6%8A%93%E5%8F%96%E5%88%86%E9%A1%B5%E9%87%87%E9%9B%86%E4%B8%8E%E6%AD%A3%E5%88%99%E6%B8%85%E6%B4%97_%E7%AC%94%E8%AE%B0.md">笔记13_网络机器人详情抓取分页采集与正则清洗_笔记.md</a>：字段清洗工程化重构与时长量化换算（本课P136对应内容）</li>
+<li><a href="../../../../../../%E5%8F%82%E8%80%83%E8%B5%84%E6%96%99/%E9%BB%91%E9%A9%ACPython-AI%E8%AF%BE%E7%A8%8B%E7%AC%94%E8%AE%B0/%E8%AE%A1%E7%AE%97%E6%9C%BA/%E7%BC%96%E7%A8%8B%E8%AF%AD%E8%A8%80/%E9%BB%91%E9%A9%AC%E7%A8%8B%E5%BA%8F%E5%91%98-Python-AI/subtitles/BLK20_P136-P138_%E9%80%90%E5%AD%97%E7%A8%BF.md">BLK20_P136-P138_逐字稿.md</a>：核对P136相关案例及边界；仅核对下载的转写，不声称观看原视频，转写中的代码拼写仍需源码验证。</li>
+</ul>
+<p>已对照本课概念、语法参数、执行过程、案例与边界；主线中补齐了“字段清洗与单位换算”的易混点。参考包为Video2Book二次整理，程序行为和接口边界以本稿纠正及验证为准；同模块后续章节不据此计作已学内容。图片文字版保留图片原意，补充与纠正另行标识。未声称重听原视频。</p></div><footer><a href="136 数据清洗(程序优化)-优化版.md">打开Markdown源文件</a> · 图片内嵌，无远程脚本依赖。</footer></main></body></html>

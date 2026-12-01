@@ -1,11 +1,16 @@
-"""来源：导入模块.py；配套：学习笔记-优化版.md。
-整理日期：2026-11-24；原始文件保留。
-"""
+# 原文件：导入模块.py
+# 配套笔记：学习笔记-优化版.md
+# 全量重整日期：2026-12-01（北京时间）；原始文件保持不变。
+# 导入模块 ---> 调用方式: 模块名.功能名 / 别名.功能名
+# import random
+# import random as rd
 
-# 原活动语句：from random import randint as rd；print(rd(1, 100))。
-# rd合法，但在本课另一注释中又代表random模块，容易混淆对象种类。
-# 改为直接使用randint，名称就是“随机整数”；端点仍均包含，不改变随机范围。
+# for i in range(100):
+#     print(rd.randint(1, 100))
+
+# 导入模块中的功能from ... import ... ---> 调用方式: 功能名 / 别名 ---> *:通配符
+# 原rd缩写改为直接导入randint；随机数仍在1到100之间，不保证固定输出。
 from random import randint
-
+# from random import randint
+# from random *
 print(randint(1, 100))
-# 比较语法仍可写在原文件注释中；不把全部形式同时运行造成多次随机输出。

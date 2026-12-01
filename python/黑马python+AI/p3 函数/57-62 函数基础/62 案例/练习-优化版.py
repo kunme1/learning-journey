@@ -1,67 +1,111 @@
-"""来源：练习.py；配套：62 案例-优化版.md。
-整理日期：2026-11-23；原始练习不修改。
-相关改写的原因和行为差异见就近中文说明。
+# 原文件：练习.py
+# 配套笔记：62 案例-优化版.md
+# 全量重整日期：2026-12-01（北京时间）；原始文件保持不变。
+# 练习1
 """
+1. 定义一个函数，根据传入的分数，计算对应的分数等级并返回。
+    分数 >= 90：A
+    分数 >= 75：B
+    分数 >= 60：C
+    分数 < 60：D
+"""
+def score_grade(score:float):
+    """
+    1. 定义一个函数，根据传入的分数，计算对应的分数等级并返回。
+    分数 >= 90：A
+    分数 >= 75：B
+    分数 >= 60：C
+    分数 < 60：D
 
-from math import isfinite
-
-
-def score_grade(score: float):
-    """按题目90/75/60三个阈值分类；题目未规定上下限。"""
-    # 原elif/else均在前一个return之后；早返回可去掉额外嵌套，阈值和顺序不变。
+    :param score: 传入的分数
+    :return: 对应的分数等级
+    """
     if score >= 90:
         return "A"
-    if score >= 75:
+    elif score >= 75:
         return "B"
-    if score >= 60:
+    elif score >= 60:
         return "C"
-    return "D"
+    else:
+        return "D"
 
+print(score_grade(90))
+print(score_grade(80))
+print(score_grade(65))
+print(score_grade(45))
 
+print("--------------------------------------")
+
+"""
+2. 定义一个函数，用于判断一个字符串是否是回文串，返回bool值。
+    把字符串反转，如果和原字符串相同，就是回文串。
+    如："level"、"radar"、"黄山落叶松叶落山黄"
+"""
+# def Palindrome(str: str):
+#     str_list = list(str)
+#     re_str_list = str_list
+#     str_list.reverse()
+#     if re_str_list == str_list:
+#         return "是回文串"
+#     else: 
+#         return "不是回文串"
+
+"""
+字符串反转使用字符串切片
+"""
+# 回文函数去掉临时变量及分支，直接返回比较结果；形参text避免遮蔽str；返回类型由描述文字改为bool，符合题目；调用名称同步。
 def is_palindrome(text: str) -> bool:
-    """直接比较反转串；空串按该定义为True，不忽略标点。"""
-    # 原Palindrome(str)遮蔽str，且返回文字，与题目bool要求不符。
-    # return text == text[::-1]消除可由比较直接得到的if/else，返回类型改为bool。
+    """原Palindrome(str)返回描述文字；题目要求返回bool。切片生成逆序副本。"""
     return text == text[::-1]
 
+print(is_palindrome("level"))
+print(is_palindrome("radar"))
+print(is_palindrome("黄山落叶松叶落山黄"))
 
-def time_trans(seconds: int):
-    """将非负整数秒转换为时／分／秒；保留原来的分段显示风格。"""
-    if type(seconds) is not int or seconds < 0:
-        raise ValueError("秒数须为非负整数")
-    # 原hour*60混用了小时和分钟单位，尾部%3600也不能得到秒字段。
-    # 新divmod(a,b)同时返回商与余数：先分出小时，再从余秒分出分钟和秒。
-    hour, remaining_seconds = divmod(seconds, 3600)
-    minute, second = divmod(remaining_seconds, 60)
-    if hour:
-        return f"{hour}时 {minute}分 {second}秒"
-    if minute:
-        return f"{minute}分{second}秒"
-    return f"{second}秒"
+print("----------------------------------------")
 
 
-def triangle_judge(a, b, c):
-    """有限正边长且任意两边之和大于第三边；等边优先于等腰。"""
-    # 原or已修正，不能再称当前用了|；仍只检查a+b<=c，漏其他排列与非正数。
-    if not all(isfinite(side) and side > 0 for side in (a, b, c)):
+# 3. 定义一个函数，完成时间转换功能，将传入的秒数转换为小时、分钟、秒。
+
+# 修复小时、分钟、秒单位；新增divmod及输入校验；60秒以下与纯分钟格式保持，小时以上纠正；负数明确拒绝。
+def time_trans(seconds: int) -> str:
+    """原小时扣减用了*60，秒余数用了%3600；统一单位后用divmod分解。"""
+    if isinstance(seconds, bool) or not isinstance(seconds, int):
+        raise TypeError("秒数必须是整数")
+    if seconds < 0:
+        raise ValueError("秒数不能为负")
+    hours, remainder = divmod(seconds, 3600)
+    minutes, remaining_seconds = divmod(remainder, 60)
+    if hours:
+        return f"{hours}时 {minutes}分 {remaining_seconds}秒"
+    if minutes:
+        return f"{minutes}分{remaining_seconds}秒"
+    return f"{remaining_seconds}秒"
+
+print(time_trans(50))
+print(time_trans(80))
+print(time_trans(4536345))
+print(time_trans(34243))
+
+"""
+4. 定义一个函数，根据传入的三角形三个边的边长，
+    判定三角形的类型（等边、等腰、普通，或者不能构成三角形）。
+"""
+
+# 原名 Triangle_judge → classify_triangle：函数命名使用小写下划线，表达分类结果；同步调用点，保留数据。
+def classify_triangle(a, b, c):
+    # 原只判断一条三角不等式，补齐正数与三条边界；原漏判的边长排列改为不能构成三角形。
+    if min(a, b, c) <= 0 or not (a + b > c and a + c > b and b + c > a):
         return "不能构成三角形"
-    if a + b <= c or a + c <= b or b + c <= a:
-        return "不能构成三角形"
+
     if a == b == c:
         return "等边三角形"
-    if a == b or a == c or b == c:
+    elif a == b or a == c or b == c:# 只能用or,不能用|
         return "等腰三角形"
-    return "普通三角形"
+    else: 
+        return "普通三角形"
 
-
-if __name__ == "__main__":
-    for value in (90, 80, 65, 45):
-        print(score_grade(value))
-    print("--------------------------------------")
-    for text in ("level", "radar", "黄山落叶松叶落山黄"):
-        print(is_palindrome(text))  # 行为变化：按题目返回／打印bool。
-    print("----------------------------------------")
-    for seconds in (50, 80, 4536345, 34243):
-        print(time_trans(seconds))
-    for sides in ((1, 1, 2), (0.2, 0.3, 1), (2, 2, 3), (2, 2, 2)):
-        print(triangle_judge(*sides))
+print(classify_triangle(1,1,2))
+print(classify_triangle(0.2,0.3,1))
+print(classify_triangle(2,2,3))
+print(classify_triangle(2,2,2))

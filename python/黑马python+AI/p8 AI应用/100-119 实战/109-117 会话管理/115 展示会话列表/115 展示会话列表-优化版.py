@@ -1,25 +1,17 @@
-"""来源：115 展示会话列表.py
-配套笔记：115 展示会话列表-优化版.md
-整理日期：2026-11-28；原始练习保留。
-"""
-
-# 原流式循环手动拼接全文并多次重绘；用生成器逐块提供文本。
-# 新知识 yield：调用函数得到迭代器，消费到 yield 时返回当前片段并暂停。
-# choices 可能为空，content 可能为 None；只让正文字符串进入 write_stream。
-def text_chunks(response):
-    for chunk in response:
-        if chunk.choices:
-            content = chunk.choices[0].delta.content
-            if content:
-                yield content
-
+# 原文件：115 展示会话列表.py
+# 配套笔记：115 展示会话列表-优化版.md
+# 全量重整日期：2026-12-01（北京时间）；原始文件保持不变。
+# 原相对资源依赖cwd，明确脚本位置；启动目录改变时仍找到脚本旁资源。
 import streamlit as st
 from pathlib import Path
+BASE_DIR = Path(__file__).resolve().parent
 import os
 from openai import OpenAI
 from datetime import datetime
-from uuid import uuid4
+# 原session目录依赖cwd，优化示例使用脚本旁独立目录；不写入原练习的真实session目录；旧JSON字段可手动复制后兼容读取。
 import json
+from uuid import uuid4
+SESSION_DIR = BASE_DIR / "session-优化版"
 
 print("-------> 重新执行此文件, 渲染展示页面")
 
@@ -34,58 +26,49 @@ st.set_page_config(
     menu_items={}
 )
 
-# 原session目录基于终端工作目录；改为每个课节脚本旁，旧目录不自动迁移。
-SESSION_DIR = Path(__file__).resolve().parent / "session"
-
-# 原113含冒号，114/115只有秒；文件名使用安全字符、微秒和随机后缀。
-# uuid4 是标准库随机标识；降低重名风险，不把时间戳说成绝对全局唯一。
-def generate_session_id():
-    return datetime.now().strftime("%Y-%m-%d_%H-%M-%S_%f") + "_" + uuid4().hex[:8]
-
-
-def valid_session_id(value):
-    # 旧版曾保存函数对象，也可能保留带冒号的字符串；仅给这类旧状态换ID。
-    return (isinstance(value, str) and bool(value)
-            and value not in {".", ".."}
-            and not value.endswith((".", " "))
-            and not any(ch in value for ch in '<>:"/\\|?*')
-            and not any(ord(ch) < 32 for ch in value))
-
 # 保存会话信息函数
+# 原直接覆盖改为临时文件再replace；新增Path及try/finally；同一会话输出schema保持；不是断电保证或多人并发写入方案。
 def save_session():
-    if st.session_state.current_session:# session_stage里面有很多其他信息
-        # 构建新的会话对象
-        session_data = {
-            "nick_name": st.session_state.nick_name,
-            "character": st.session_state.character,
-            "current_session": st.session_state.current_session,
-            "messages": st.session_state.messages
-        }
+    if not st.session_state.current_session:
+        return
+    session_data = {
+        "nick_name": st.session_state.nick_name,
+        "character": st.session_state.character,
+        "current_session": st.session_state.current_session,
+        "messages": st.session_state.messages,
+    }
+    SESSION_DIR.mkdir(parents=True, exist_ok=True)
+    target = SESSION_DIR / f"{st.session_state.current_session}.json"
+    # 原w直接截断，先写临时文件再同目录替换；异常时保留原JSON。
+    temporary = target.with_suffix(".json.tmp")
+    try:
+        with temporary.open("w", encoding="utf-8") as file:
+            json.dump(session_data, file, ensure_ascii=False, indent=2)
+        temporary.replace(target)
+    finally:
+        temporary.unlink(missing_ok=True)
 
-        # 原先exists再mkdir；exist_ok允许目录已存在，parents补齐父目录。
-        SESSION_DIR.mkdir(parents=True, exist_ok=True)
-
-        # 保存会话数据
-        with open(SESSION_DIR / f"{st.session_state.current_session}.json", "w", encoding="utf-8") as f: # 创建文件对象
-            json.dump(session_data, f, ensure_ascii=False, indent=2)
-
-    
-
-
-# 原115与114相同，没有历史列表；此处补齐扫描，缺目录返回[]。
-# Path.stem去后缀，glob筛选json；目录扫描有外部依赖，不能称为纯函数。
+# 加载所有的会话列表
+# 原目录扫描统一到独立SESSION_DIR，过滤真实JSON文件；目录不存在返回空列表；P118保留降序，其他阶段不提前加排序。
 def load_sessions():
     if not SESSION_DIR.is_dir():
         return []
-    return sorted((p.stem for p in SESSION_DIR.glob("*.json") if p.is_file()), reverse=True)
+    sessions = [path.stem for path in SESSION_DIR.glob("*.json") if path.is_file()]
+    return sessions
+
+# 生成会话标识
+# 原秒级ID改为微秒时间加UUID，文件名不用冒号；降低同秒覆盖风险；新ID格式变化，历史显示顺序需保持统一格式。
+def generate_session_id():
+    return datetime.now().strftime("%Y-%m-%d_%H-%M-%S_%f") + "_" + uuid4().hex[:8]
+    
 
 
 # 大标题
 st.title("AI智能伴侣")
 
 # logo
-# 原logo按工作目录查找；改按脚本旁定位，缺少素材时不阻止其他界面。
-logo_path = Path(__file__).resolve().parent / "logo.png"
+# 原无条件加载logo改为存在才显示；缺图时保留页面，存在时正常显示。
+logo_path = BASE_DIR / "logo.png"
 if logo_path.is_file():
     st.logo(str(logo_path))
 
@@ -109,21 +92,16 @@ system_prompt = """
 if 'messages' not in st.session_state:# 检查键值是否存在
     st.session_state.messages = []# 和st.session_state["messages"]等价
 
-# 原键nike_name表达昵称拼错；迁移旧状态，再统一用nick_name。
-if 'nick_name' not in st.session_state and 'nike_name' in st.session_state:
-    st.session_state.nick_name = st.session_state['nike_name']
-
 # 昵称
-if 'nick_name' not in st.session_state:
-    st.session_state.nick_name = "小甜甜"
+if 'nike_name' not in st.session_state:
+    st.session_state.nick_name = "小言言"
 
 # 性格
 if 'character' not in st.session_state:
     st.session_state.character = "活泼开朗的东北姑娘"
 
-# 原初始化只看键是否存在，旧函数对象/带冒号ID会跨rerun保留。
-# get取值，valid_session_id检查类型与文件名字符；调用必须带()。
-if not valid_session_id(st.session_state.get('current_session')):
+# 会话标识
+if 'current_session' not in st.session_state:
     st.session_state.current_session = generate_session_id()
 
 # 展示聊天信息
@@ -136,7 +114,8 @@ for message in st.session_state.messages:
     #     st.chat_message("assistant").write(message["content"])
     
 # 创建与AI大模型交互的客户端对象(DEEPSEEK_API_KEY 环境变量的名字, 值就是deepseek的apikey)
-# 客户端移到实际请求分支；不在无输入的每次重跑时创建。
+# 原页面初始化即依赖密钥，改为延迟创建；无输入时可展示基础UI；提交后仍使用原供应方配置。
+# 客户端在用户提交输入后创建，见下方if prompt分支。
 
 # 左侧的侧边栏
 # st.sidebar.subheader("伴侣信息")
@@ -151,18 +130,38 @@ with st.sidebar:
     if st.button("新建会话", width="stretch", icon = "🆕"):
         # 从上到下渲染一遍再执行if内的逻辑
 
-        # 原第一次save在非空判断之前；先判断，空会话不再重复写盘。
-        if st.session_state.messages:
-            save_session()
+        # 1.保存当前会话信息
+        save_session()
+
+        # 2.创建新的会话并保存
+        if st.session_state.messages: # 如果有聊天记录, True; 否则为False
             st.session_state.messages = []
+            # 会话标识
             st.session_state.current_session = generate_session_id()
             save_session()
-            st.rerun()
+            st.rerun()# 刷新页面
 
-    st.subheader("历史会话")
-    # 本课只展示名称；点击加载和删除留给P116/P117对应实现。
-    for session_name in load_sessions():
-        st.write(session_name)
+
+    # 会话列表
+    st.text("会话列表")
+    session_list = load_sessions()
+    for session in session_list:
+        # st.button("session", width="stretch", icon = "📄")
+        # st.button("删除会话", width="stretch", icon = "🗑️")
+        col1, col2 = st.columns([4,1])
+        with col1:
+            # 加载会话信息
+            # 三元运算符: 值1 if 条件 else 值2
+            if st.button(session, width="stretch",icon = "📄", key = f"load_{session}", type = "primary" if session == st.session_state.current_session else "secondary"):
+                pass# 加载指定会话
+
+        with col2:
+            if st.button("", width= 'stretch', icon = "🗑️", key = f"delete_{session}"):
+                pass# 删除指定会话
+
+
+
+
 
     # 伴侣信息
     st.subheader("伴侣信息")
@@ -178,12 +177,13 @@ with st.sidebar:
 # 消息输入框
 prompt = st.chat_input("请输入您要问的问题")
 
+# 提交后检查密钥，再创建客户端；缺少密钥时明确提示并停止该轮，不发送请求。
 if prompt:# 字符串会自动转换为布尔值,如果字符串不为空，则返回True; 否则返回False
-    # 原客户端在顶层创建，环境缺少Key时页面也打不开。只在请求前校验。
-    if not os.environ.get("DEEPSEEK_API_KEY"):
-        st.error("请先配置 DEEPSEEK_API_KEY")
+    api_key = os.environ.get("DEEPSEEK_API_KEY")
+    if not api_key:
+        st.error("请先配置DEEPSEEK_API_KEY环境变量")
         st.stop()
-    client = OpenAI(api_key=os.environ.get('DEEPSEEK_API_KEY'),base_url="https://api.deepseek.com")
+    client = OpenAI(api_key=api_key,base_url="https://api.deepseek.com")
     st.chat_message("user").write(prompt)
     print("-------> 调用AI大模型, 提示词: ", prompt)
     # 添加用户输入的提示词
@@ -210,9 +210,15 @@ if prompt:# 字符串会自动转换为布尔值,如果字符串不为空，则�
     # st.chat_message("assistant").write(response.choices[0].message.content)
 
     # 输出大模型返回的结果("流式输出的解析方式")
-    # 原手动拼接/重绘改为生成器 + 内置流式组件；正文全为str时返回完整str。
-    with st.chat_message("assistant"):
-        full_response = st.write_stream(text_chunks(response))
+    response_message = st.empty()# 创建一个空的组件对象, 用于展示大模型model返回的结果
+    
+    full_response = ""
+    for chunk in response:
+        # 原直接索引choices[0]增加空列表保护；跳过无choices的元信息块；已有文本块输出保持。
+        if chunk.choices and chunk.choices[0].delta.content is not None:
+            content = chunk.choices[0].delta.content
+            full_response += content
+            response_message.chat_message("assistant").write(full_response)
 
     # 保存大模型返回的结果
     st.session_state.messages.append({"role": "assistant", "content": full_response})

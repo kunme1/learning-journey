@@ -1,49 +1,92 @@
-"""来源：48 案例.py；配套：48 案例-优化版.md。
-整理日期：2026-11-23；原始练习不修改。
-相关改写的原因和行为差异见就近中文说明。
+# 原文件：48 案例.py
+# 配套笔记：48 案例-优化版.md
+# 全量重整日期：2026-12-01（北京时间）；原始文件保持不变。
 """
+根据如下提供的学生成绩单，完成如下需求：
 
+    1. 计算每个学生的总分、各科平均分，然后一并输出出来。
+    2. 统计各科成绩的最低分、最高分、平均分，并输出。
+    3. 查找成绩优秀（平均分大于90）的学生，并输出。
+
+"""
 students = (
-    ('S001', '王林', 85, 92, 78),
-    ('S002', '李慕婉', 92, 88, 95),
-    ('S003', '十三', 78, 85, 82),
-    ('S004', '曾牛', 88, 79, 91),
-    ('S005', '周佚', 95, 96, 89),
-    ('S006', '王卓', 76, 82, 77),
-    ('S007', '红蝶', 89, 91, 94),
-    ('S008', '徐立国', 75, 69, 82),
-    ('S009', '许木', 86, 89, 98),
-    ('S010', '遁天', 66, 59, 72),
+    ("S001", "王林", 85, 92, 78),
+    ("S002", "李慕婉", 92, 88, 95),
+    ("S003", "十三", 78, 85, 82),
+    ("S004", "曾牛", 88, 79, 91),
+    ("S005", "周佚", 95, 96, 89),
+    ("S006", "王卓", 76, 82, 77),
+    ("S007", "红蝶", 89, 91, 94),
+    ("S008", "徐立国", 75, 69, 82),
+    ("S009", "许木", 86, 89, 98),
+    ("S010", "遁天", 66, 59, 72)
 )
 
-from unicodedata import east_asian_width
+# 1. 计算每个学生的总分、各科平均分，然后一并输出出来。 ---> 保留一位小数{avg:.1f}
 
-# 原制表符依赖终端制表位；按本题中文／ASCII等宽显示估算列宽。
-# 改变排版并补表头，不保证表情、组合字符或比例字体的视觉宽度。
-def display_cell(value, width, right=False):
-    text = str(value)
-    used = sum(2 if east_asian_width(char) in "WF" else 1 for char in text)
-    padding = " " * max(0, width - used)
-    return padding + text if right else text + padding
+# 方式1
 
-widths = (8, 8, 6, 6, 6, 8, 8)
-headers = ("学号", "姓名", "语文", "数学", "英语", "总分", "平均分")
-print("".join(display_cell(value, width) for value, width in zip(headers, widths)))
-# 原id改student_id，避免内置名遮蔽；解包顺序和成绩数值不变。
-for student_id, name, chinese, math, english in students:
+# print("学号\t姓名\t语文\t数学\t英语\t总分\t平均分")
+
+# for s in students:
+#     total = s[2] + s[3] + s[4]
+#     avg = total / 3
+
+#     print(f"{s[0]}\t{s[1]}\t{s[2]}\t{s[3]}\t{s[4]}\t{total}\t{avg:.1f}")
+
+# 方式2:基于元组的解包操作
+
+for student_id,name,chinese,math,english in students:
     total = chinese + math + english
-    average = total / 3
-    row = (student_id, name, chinese, math, english, total, f"{average:.1f}")
-    print("".join(display_cell(value, width) for value, width in zip(row, widths)))
+    avg = total / 3
+
+    print(f"{student_id}\t{name}\t{chinese}\t{math}\t{english}\t{total}\t{avg:.1f}")
+
+
 
 print()
-# 原三科统计复制三份；改用科目／索引对照循环，减少维护重复，未测性能。
-for subject, index in (("语文", 2), ("数学", 3), ("英语", 4)):
-    scores = [student[index] for student in students]
-    print(f"{subject}最低分：{min(scores)}，最高分：{max(scores)}，平均分：{sum(scores) / len(scores):.1f}")
 
-print("优秀学生（平均分 > 90）：")
-for student_id, name, *scores in students:
-    average = sum(scores) / len(scores)
-    if average > 90:
-        print(f"学号：{student_id}，姓名：{name}，平均分：{average:.1f}")
+# 2. 统计各科成绩的最低分、最高分、平均分，并输出。
+# 2.1 获取到各科的成绩列表
+chinese_scores = [s[2] for s in students]
+math_scores = [s[3] for s in students]
+english_scores = [s[4] for s in students]
+
+# 2.2 统计各科成绩的最低分,最高分,平均分,并输出
+print(f"语文最低分: {min(chinese_scores)} 最高分: {max(chinese_scores)}" , end = "\t")
+print(f"数学最低分: {min(math_scores)} 最高分: {max(math_scores)}" , end = "\t")
+print(f"英语最低分: {min(english_scores)} 最高分: {max(english_scores)}" , end = "\n" )
+
+
+avg_chinese = sum(chinese_scores) / len(chinese_scores)
+avg_math = sum(math_scores) / len(math_scores)
+avg_english = sum(english_scores) / len(english_scores)
+print(f"语文平均分:{avg_chinese}", end = "\t\t\t")
+print(f"数学平均分:{avg_math}", end = "\t\t\t")
+print(f"英语平均分:{avg_english}",end = "\n")
+
+print()
+
+# 3. 查找成绩优秀（平均分大于90）的学生，并输出。
+# print(f"成绩优秀（平均分大于90）的学生{[s[1] for s in students if sum(s[2:]) / 3 > 90]}")
+
+# 示例方法
+# 3. 查找成绩优秀（平均分大于90）的学生，并输出。
+
+# 方式1
+
+# print("优秀学生(平均分 > 90)名单如下：")
+# for s in students:
+#     total = s[2] + s[3] + s[4]
+#     avg = total / 3
+#     if avg > 90:  # 优秀学生
+#         print(f"学号：{s[0]}，姓名：{s[1]}，平均分：{avg:.1f}")
+
+# 方式2:基于元组解包方式实现
+
+print("优秀学生(平均分 > 90)名单如下：")
+for student_id,name,chinese,math,english in students:
+    total = chinese + math + english
+    avg = total / 3
+    if avg > 90:  # 优秀学生
+        print(f"学号：{student_id}，姓名：{name}，平均分：{avg:.1f}")

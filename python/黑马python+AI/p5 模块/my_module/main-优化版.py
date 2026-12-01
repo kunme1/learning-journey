@@ -1,23 +1,20 @@
-"""来源：main.py；配套：学习笔记-优化版.md。
-整理日期：2026-11-24；原始文件保留。
-"""
-
-# 原main.py调用circle_area却没有导入，第一处调用即NameError。
-# 显式导入同目录原circle_fun.py的函数；不改3.14近似与round语义。
+# 原文件：main.py
+# 配套笔记：学习笔记-优化版.md
+# 全量重整日期：2026-12-01（北京时间）；原始文件保持不变。
+# 修复缺失导入，并保留上一稿列表/循环统一披萨计算的有效改进；由NameError变为正常输出；面积、成本、顺序与原公式一致，导入不执行入口。
+# 原main.py未导入circle_area；同目录有文件不会自动注入函数名。
 from circle_fun import circle_area
 
-# 原来小、中、大各复制一段计算与输出；循环统一规则，新增尺寸时只需改数据。
-# 新知识：列表装(label, radius)二元组，for解包；输出顺序仍是小、中、大。
-# 单价0.05是元/平方厘米，名字明确单位；不是测得速度优化。
 def main():
     print("======= 计算披萨成本 ========")
+    # 原小中大复制三套面积、成本计算；保留上一优化版有效的列表解包循环。
+    # 0.05的单位为元/平方厘米；新增尺寸只需修改数据，不声称实测提速。
     cost_per_square_cm = 0.05
     for label, radius_cm in [("小", 10), ("中", 15), ("大", 20)]:
-        area = circle_area(radius_cm)
-        cost = area * cost_per_square_cm
-        print(f"{label}披萨面积：{area} cm²，成本：{cost:.1f} 元")
+        area_cm2 = circle_area(radius_cm)
+        cost = area_cm2 * cost_per_square_cm
+        print(f"{label}披萨面积：{area_cm2} cm²，成本：{cost:.1f} 元")
 
-
-# 原顶层输出移入函数；直接执行会运行，导入本入口不再打印。
+# 原顶层调用移入入口；直接执行输出不变，被导入不再打印。
 if __name__ == "__main__":
     main()

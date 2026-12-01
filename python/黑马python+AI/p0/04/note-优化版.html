@@ -1,175 +1,55 @@
-<!doctype html>
-<html lang="zh-CN"><head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>第04课：Python 程序初体验</title>
-<style>
-:root{color-scheme:light dark;font-family:system-ui,"Microsoft YaHei","PingFang SC",sans-serif;line-height:1.8;color:#263348;background:#f3f5f8}
-body{margin:0;padding:28px 18px}
-main{max-width:1000px;box-sizing:border-box;margin:auto;padding:36px 46px;background:#fff;border:1px solid #e0e6ed;border-radius:12px}
-h1,h2,h3{color:#18314f;line-height:1.45;scroll-margin-top:20px}
-h1{font-size:1.9rem;margin-top:0}h2{font-size:1.4rem;margin-top:2rem;border-bottom:1px solid #e6ebf1;padding-bottom:.3rem}h3{font-size:1.12rem;margin-top:1.5rem}
-p,li{overflow-wrap:anywhere}li{margin:.35rem 0}a{color:#155fc0;text-underline-offset:3px}
-blockquote{margin:1rem 0;padding:.2rem 1rem;border-left:4px solid #9bb7d8;background:#f6f8fb;color:#536077}
-code{font-family:Consolas,"Microsoft YaHei",monospace;font-size:.91em;background:#eef2f6;padding:.1em .3em;border-radius:4px}
-pre{padding:16px 18px;background:#eef2f6;border-radius:8px;overflow-x:auto;line-height:1.65}pre code{padding:0;white-space:pre;overflow-wrap:normal}
-table{width:100%;border-collapse:collapse;font-size:.94rem}th,td{border:1px solid #dce3eb;padding:9px 12px;text-align:left;vertical-align:top}th{background:#eef2f6}
-@media(max-width:640px){body{padding:10px}main{padding:22px 18px}h1{font-size:1.55rem}h2{font-size:1.25rem}}
-@media(prefers-color-scheme:dark){:root{color:#dce4ef;background:#131b26}main{background:#1c2735;border-color:#3b4658}h1,h2,h3{color:#edf3fc}a{color:#91c0ff}blockquote{background:#243246;color:#c0cee0}code,pre,th{background:#29384c}th,td,h2{border-color:#46566e}}
-
-img{max-width:100%;height:auto;display:block;margin:18px auto}
-.missing-image{padding:14px 18px;border:1px solid #b78022;border-radius:8px;background:#fff8e8;color:#6e4b13}
-table{display:block;max-width:100%;overflow-x:auto}
-th,td{overflow-wrap:anywhere}
-@media(prefers-color-scheme:dark){.missing-image{background:#392e1a;color:#f2d292;border-color:#9b792f}}
-
-</style></head><body><main><h1 id="第04课python-程序初体验">第04课：Python 程序初体验</h1>
+<!doctype html><html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>04 · 优化笔记</title><style>body{margin:0;background:#f4f6fa;color:#243047;font-family:"Microsoft YaHei","Segoe UI",sans-serif;line-height:1.85}main{max-width:1080px;margin:32px auto;padding:36px 48px;background:white;border-radius:14px;box-shadow:0 5px 25px #1633540d}h1,h2,h3{line-height:1.45;color:#162c4b}h1{border-bottom:3px solid #2b7484;padding-bottom:18px}h2{margin-top:2.4em;border-left:4px solid #2b7484;padding-left:12px}a{color:#146c88;text-decoration:none}a:hover{text-decoration:underline}p{overflow-wrap:anywhere}img{display:block;max-width:100%;height:auto;margin:20px auto;border-radius:8px}pre{background:#172438;color:#ecf4ff;padding:20px;overflow:auto;border-radius:9px;font-family:Consolas,monospace;line-height:1.6}code{font-family:Consolas,monospace}p code,li code,td code{background:#edf2f7;color:#a13f5a;padding:2px 5px;border-radius:4px}table{border-collapse:collapse;width:100%;font-size:14px;display:block;overflow:auto}th,td{border:1px solid #dce3ec;padding:9px 13px;text-align:left;vertical-align:top}th{background:#edf3f7}blockquote{border-left:4px solid #7aa8b4;margin:20px 0;padding:8px 18px;background:#f1f7f9;font-size:14px;color:#526678}details{border:1px solid #dce3ec;border-radius:7px;margin:18px 0;padding:12px}summary{cursor:pointer;color:#176d83;font-weight:600}.toc{background:#f4f7fa;padding:16px;border-radius:8px}footer{font-size:13px;color:#728092;margin-top:40px}@media(max-width:700px){main{margin:0;padding:20px;border-radius:0}h1{font-size:25px}}</style></head><body><main><div><h1 id="04">04 · 优化笔记</h1>
 <blockquote>
-<p>本次整理日期：2026-11-14（北京时间）；历史资料补齐，原学习日期未确认。来源为本课同目录原笔记、代码和配图。</p>
-<p>基于 <a href="note.md">原笔记</a> 整理，配套代码：<a href="hello.py">hello.py</a>。标注为「补充」的内容用于帮助复习。</p>
-<p>排版调整：2026-11-14（北京时间）。以原笔记顺序为主线，图文和补充就近组织；沿用原有转写与验证记录，本次未修改原始材料或重新执行程序。</p>
+<p>整理日期：2026-12-01（北京时间）。本次全量重整；历史资料补齐，原学习日期未确认。可靠的问答日期另见统一复盘，不把重整日期当成原学习日期。
+来源：<a href="hello.py">hello.py</a>；<a href="note.md">note.md</a>。
+版本边界：截止时间 2026-12-01T03:57:30+08:00，采用触发后首次读取快照；无法还原消息发送瞬间版本。原始文件、配图保留。新增说明及建议不代表用户已执行或掌握。</p>
 </blockquote>
-<h2 id="1-py解释器初体验">1 py解释器，初体验</h2>
+<h3 id="_1">补充与纠正：解释器、终端与脚本</h3>
+<p>编辑器保存代码，解释器执行代码。终端中的 <code>python 文件.py</code> 是启动命令；进入 <code>&gt;&gt;&gt;</code> 后输入的是 Python 语句。复制命令时不复制提示符。<code>print()</code> 默认在末尾换行，字符串中的大小写会原样输出。</p>
+<p>当前 hello.py 只有一条 print，输出 hello world。无自定义名称，未发现需要修改的问题。</p>
+<h1 id="1-py"># 1 py解释器，初体验</h1>
 <p>cmd里面输入python进入python解释器，显示版本信息
 ‘&gt;&gt;&gt;’说明在python解释器中，'exit()'退出
-需要结合完整提示符辨认环境：PowerShell、CMD 与 Python 交互提示符的区别见本节补充。</p>
-<h3 id="补充本课目标">补充：本课目标</h3>
-<ul>
-<li>认识 Python 解释器，知道 <code>&gt;&gt;&gt;</code> 表示什么。</li>
-<li>理解 <code>print()</code> 可以输出文字。</li>
-<li>能在终端里运行一个 <code>.py</code> 文件。</li>
-</ul>
-<h3 id="补充python-解释器与两种使用方式">补充：Python 解释器与两种使用方式</h3>
-<p><strong>解释器是执行 Python 代码的程序。</strong> 编辑器负责写代码，解释器负责执行代码。</p>
-<table>
-<thead>
-<tr>
-<th>方式</th>
-<th>怎么使用</th>
-<th>适合做什么</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>交互模式</td>
-<td>在终端输入 <code>python</code>，再在 <code>&gt;&gt;&gt;</code> 后输入 Python 代码</td>
-<td>临时试验一两条代码</td>
-</tr>
-<tr>
-<td>脚本模式</td>
-<td>把代码保存在 <code>.py</code> 文件中，再运行 <code>python 文件路径</code></td>
-<td>保存、反复运行和维护程序</td>
-</tr>
-</tbody>
-</table>
-<p>在 VS Code 的 PowerShell 终端输入；<strong>运行位置：任意目录</strong>：</p>
-<pre><code class="language-powershell">python
-</code></pre>
-<p>通常会看到版本说明和 <code>&gt;&gt;&gt;</code> 提示符。在 <code>&gt;&gt;&gt;</code> 后可以输入 <code>print("hello world")</code>，输入 <code>exit()</code> 并按回车可退出交互模式。</p>
-<h3 id="补充分清终端提示符与-python-提示符">补充：分清终端提示符与 Python 提示符</h3>
-<table>
-<thead>
-<tr>
-<th>看到的提示符</th>
-<th>所在位置</th>
-<th>应该输入什么</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><code>PS D:\专业技能&gt;</code></td>
-<td>PowerShell 终端</td>
-<td><code>cd</code>、<code>python 文件路径</code>、<code>git status</code> 等终端命令</td>
-</tr>
-<tr>
-<td><code>D:\专业技能&gt;</code></td>
-<td>Windows CMD 的常见形式</td>
-<td>CMD 支持的终端命令</td>
-</tr>
-<tr>
-<td><code>&gt;&gt;&gt;</code></td>
-<td>标准 Python 交互模式</td>
-<td><code>print(...)</code> 等 Python 代码</td>
-</tr>
-</tbody>
-</table>
-<p>这些提示符是程序显示的，<strong>复制命令时不用复制提示符</strong>。不能仅凭“显示了路径”判断环境，要结合 <code>PS</code>、<code>&gt;&gt;&gt;</code> 等完整提示。</p>
-<h2 id="2-print">2 print</h2>
-<pre><code class="language-python">print (&quot;Hello World&quot;)
+显示路径说明在windows命令行中</p>
+<h1 id="2-print"># 2 print</h1>
+<pre><code class="language-python">print ("Hello World")
 </code></pre>
 <p>运行结果：</p>
 <pre><code class="language-text">Hello World
 </code></pre>
-<h3 id="补充读懂-print">补充：读懂 print()</h3>
-<pre><code class="language-python">print(&quot;hello world&quot;)
-</code></pre>
-<p>输出：</p>
-<pre><code class="language-text">hello world
-</code></pre>
-<table>
-<thead>
-<tr>
-<th>部分</th>
-<th>含义</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><code>print</code></td>
-<td>Python 内置的输出函数</td>
-</tr>
-<tr>
-<td><code>(...)</code></td>
-<td>调用函数，把括号里的内容交给函数处理</td>
-</tr>
-<tr>
-<td><code>"hello world"</code></td>
-<td>字符串，也就是用引号包住的文字</td>
-</tr>
-<tr>
-<td>引号</td>
-<td>标记字符串边界，通常不会作为输出内容显示</td>
-</tr>
-</tbody>
-</table>
-<p><code>print()</code> 默认在输出结束后换行；<code>Hello World</code> 与 <code>hello world</code> 的大小写不同，输出也不同。参见 <a href="https://docs.python.org/3.13/library/functions.html#print">Python print() 文档</a>。</p>
-<h3 id="补充直接使用绝对路径">补充：直接使用绝对路径</h3>
-<p><strong>运行位置：任意目录的 PowerShell 终端。</strong></p>
-<pre><code class="language-powershell">python &quot;D:\专业技能\learning-journey\python\黑马python+AI\p0\04\hello.py&quot;
-</code></pre>
-<p>输出仍然是 <code>hello world</code>。文件路径较长时，用英文双引号包住路径，尤其适合包含空格的目录。</p>
-<p>原笔记里“在文件资源管理器地址栏输入 <code>cmd</code>”也是进入文件所在目录的一种方式。当前使用 VS Code 时，直接使用内置终端即可，以上示例统一采用 PowerShell。</p>
-<h3 id="补充本课代码检查结论">补充：本课代码检查结论</h3>
-<p><strong>命名、表达和效率：</strong>当前可执行代码没有自定义变量，无需强行改名；未发现需要修复的语法或逻辑问题。print与引号拼写正常，无内置名称遮蔽。多个输出示例保留作教学比较；固定少量输出无值得提速的瓶颈，没有做性能基准。</p>
-<h2 id="3-多行代码放在py文件里面">3 多行代码放在.py文件里面</h2>
+<h2 id="3-py">3 多行代码放在.py文件里面</h2>
 <p>hello.py</p>
-<h3 id="方法一手动切换目录">方法一,手动切换目录</h3>
+<h2 id="_2"># 方法一,手动切换目录</h2>
 <p>执行命令行：</p>
 <pre><code class="language-cmd">cd 文件所在目录
 python hello.py
 </code></pre>
-<h3 id="方法二">方法二</h3>
+<h2 id="_3"># 方法二</h2>
 <p>在hello.py所在资源管理器地址栏输入cmd(会直接进入当前目录)
 然后运行</p>
 <pre><code class="language-cmd">python hello.py
 </code></pre>
-<h3 id="补充运行当前目录中的-hellopy">补充：运行当前目录中的 hello.py</h3>
-<p>同目录 <code>hello.py</code> 的现有内容是：</p>
-<pre><code class="language-python">print(&quot;hello world&quot;)
+<h2 id="_4">对应练习：代码、执行过程与改写</h2>
+<p>当前 hello.py 只有一条 print，输出 hello world。无自定义名称，未发现需要修改的问题。</p>
+<h3 id="_5">命名检查</h3>
+<p>已检查英文拼写、数据含义、缩写、大小写与下划线、单位、关键字与内置名遮蔽。未发现需要修改的问题；短教学名保留，不擅自改写姓名、账号等示例数据。</p>
+<h3 id="hellopy"><a href="hello.py">hello.py</a></h3>
+<p>源码中的输入由input或调用参数提供；从上到下执行活动语句，被注释的案例保留为对照，不自动启用。当前 hello.py 只有一条 print，输出 hello world。无自定义名称，未发现需要修改的问题。</p>
+<p><strong>原始代码：</strong></p>
+<pre><code class="language-python">print("hello world")
 </code></pre>
-<p><strong>运行位置：VS Code 的 PowerShell 终端。</strong> 先进入文件所在目录，再执行脚本：</p>
-<pre><code class="language-powershell">cd &quot;D:\专业技能\learning-journey\python\黑马python+AI\p0\04&quot;
-python .\hello.py
-</code></pre>
+<p><strong>表达与逻辑：</strong>未发现需要修改的问题；保留当前教学写法。没有为凑文件另造优化脚本。</p>
+<h3 id="_6">效率与验证边界</h3>
+<p>当前材料未发现值得专门优化的算法或数据结构瓶颈；命名、注释和排版不自动构成提速。未进行性能基准。</p>
+<p>本批对源码与建议脚本做语法检查；受控运行结果、输入覆盖及未测项目统一列于本批复盘。未运行的输出只作推导，不标成实测。</p>
+<h2 id="_7">参考与补漏</h2>
 <ul>
-<li><code>cd</code>：进入指定文件夹。</li>
-<li><code>python</code>：启动终端当前找到的 Python 解释器。</li>
-<li><code>.\hello.py</code>：当前目录中的 <code>hello.py</code>；<code>.\</code> 表示从当前目录开始查找。</li>
+<li><a href="../../../../../%E5%8F%82%E8%80%83%E8%B5%84%E6%96%99/%E9%BB%91%E9%A9%ACPython-AI%E8%AF%BE%E7%A8%8B%E7%AC%94%E8%AE%B0/%E8%AE%A1%E7%AE%97%E6%9C%BA/%E7%BC%96%E7%A8%8B%E8%AF%AD%E8%A8%80/%E9%BB%91%E9%A9%AC%E7%A8%8B%E5%BA%8F%E5%91%98-Python-AI/textbooks/%E6%A8%A1%E5%9D%9702_Python%20%E5%BC%80%E5%8F%91%E7%8E%AF%E5%A2%83%E6%90%AD%E5%BB%BA%E4%B8%8E%20PyCharm%20%E9%A1%B9%E7%9B%AE%E5%AE%9E%E8%B7%B5_%E7%B2%BE%E8%AF%BB%E5%85%A8%E4%B9%A6.md">模块02_Python 开发环境搭建与 PyCharm 项目实践_精读全书.md</a>：Python启航-环境准备-Python程序初体验（本课P4对应内容）</li>
+<li><a href="../../../../../%E5%8F%82%E8%80%83%E8%B5%84%E6%96%99/%E9%BB%91%E9%A9%ACPython-AI%E8%AF%BE%E7%A8%8B%E7%AC%94%E8%AE%B0/%E8%AE%A1%E7%AE%97%E6%9C%BA/%E7%BC%96%E7%A8%8B%E8%AF%AD%E8%A8%80/%E9%BB%91%E9%A9%AC%E7%A8%8B%E5%BA%8F%E5%91%98-Python-AI/notes/%E7%AC%94%E8%AE%B001_Python%20%E5%85%A5%E9%97%A8%E8%B7%AF%E7%BA%BF%E5%BC%80%E5%8F%91%E7%8E%AF%E5%A2%83%E6%90%AD%E5%BB%BA%E4%B8%8E%E5%9F%BA%E7%A1%80%E8%AF%AD%E6%B3%95%E4%BD%93%E7%B3%BB_%E7%AC%94%E8%AE%B0.md">笔记01_Python 入门路线开发环境搭建与基础语法体系_笔记.md</a>：命令行的执行方式与常见问题（本课P4对应内容）</li>
 </ul>
-<p>输出：</p>
-<pre><code class="language-text">hello world
-</code></pre>
-<h3 id="补充易错点">补充：易错点</h3>
+<p>已对照本课概念、语法参数、执行过程、案例与边界；主线中补齐了“解释器、终端与脚本”的易混点。参考包为Video2Book二次整理，程序行为和接口边界以本稿纠正及验证为准；同模块后续章节不据此计作已学内容。图片文字版保留图片原意，补充与纠正另行标识。未声称重听原视频。</p>
+<h2 id="_8">保留的复习提示</h2>
+<h3 id="_9">补充：易错点</h3>
 <table>
 <thead>
 <tr>
@@ -196,28 +76,14 @@ python .\hello.py
 </tr>
 </tbody>
 </table>
-<h2 id="5-自测与答案">5. 自测与答案</h2>
+<h2 id="5">5. 自测与答案</h2>
 <ol>
 <li>
-<p><strong><code>&gt;&gt;&gt;</code> 表示什么？如何回到终端？</strong><br />
+<p><strong><code>&gt;&gt;&gt;</code> 表示什么？如何回到终端？</strong><br>
    表示正在 Python 交互模式；输入 <code>exit()</code> 并按回车退出。</p>
 </li>
 <li>
-<p><strong>执行 <code>python .\hello.py</code> 时，<code>hello.py</code> 从哪里查找？</strong><br />
+<p><strong>执行 <code>python .\hello.py</code> 时，<code>hello.py</code> 从哪里查找？</strong><br>
    从当前工作目录查找；如果找不到，检查当前目录，或改用文件的绝对路径。</p>
 </li>
-</ol>
-<h2 id="6-本次优化与资料">6. 本次优化与资料</h2>
-<ul>
-<li>修复原笔记 <code>##3</code> 缺少空格的问题，统一标题层级。</li>
-<li>将终端、交互模式、脚本模式分开说明，运行示例与现有 <code>hello.py</code> 的输出保持一致。</li>
-<li><strong>补充：</strong>提示符辨认、路径解释和自测，未修改原代码。</li>
-<li>官方资料：<a href="https://docs.python.org/3.13/tutorial/interpreter.html">Python 解释器使用</a>、<a href="https://docs.python.org/3.13/tutorial/appendix.html#interactive-mode">交互模式</a>。</li>
-</ul>
-<h2 id="附既有源码与核验记录-当前源文件hellopy">附：既有源码与核验记录 / 当前源文件：hello.py</h2>
-<pre><code class="language-python">print(&quot;hello world&quot;)
-</code></pre>
-<p>使用内存执行实际核验，输出如下；未修改原文件：</p>
-<pre><code class="language-text">hello world
-</code></pre>
-<p><strong>命名、表达和效率：</strong>当前可执行代码没有自定义变量，无需强行改名；未发现需要修复的语法或逻辑问题。print与引号拼写正常，无内置名称遮蔽。多个输出示例保留作教学比较；固定少量输出无值得提速的瓶颈，没有做性能基准。</p></main></body></html>
+</ol></div><footer><a href="note-优化版.md">打开Markdown源文件</a> · 图片内嵌，无远程脚本依赖。</footer></main></body></html>

@@ -1,7 +1,6 @@
-"""来源：86 介绍.py；配套：86 介绍-优化版.md。
-整理日期：2026-11-27（北京时间）。原始文件保留；改写理由见就近注释。
-"""
-
+# 原文件：86 介绍.py
+# 配套笔记：86 介绍-优化版.md
+# 全量重整日期：2026-12-01（北京时间）；原始文件保持不变。
 # 以之前的EduManagement( )
 """
 采用面向对象的编程思想，完成教务管理系统的开发。教务管理系统可以管理在校学生的成绩信息，通过控制台菜单与用户交互，具体功能如下：
@@ -27,7 +26,7 @@
 """
 
 # 学生类
-# 原student合法；类名改Student，构造调用同步。
+# 原名 student, eduManagement → Student, edu_management：类名大驼峰、实例名小写下划线；同步调用点，保留数据。
 class Student:
     def __init__(self, name, chinese, math, english):
         self.name = name
@@ -36,7 +35,7 @@ class Student:
         self.english = english
 
     def __str__(self):
-        return f"姓名: {self.name} | 语文: {self.chinese} | 数学: {self.math} | 英语: {self.english} | 总分: {self.chinese + self.math + self.english}"
+        return f"姓名: {self.name} | 语文: {self.chinese} | 数学: {self.math} | 英语: {self.english} | 总分: {self. chinese + self.math + self.english}"
 
     # 修改学生的成绩
     def update_score(self, chinese = None, math = None, english = None):
@@ -67,7 +66,7 @@ class EduManagement:
         for s in self.student_list:
             if s.name == name:
                 print("该学生已存在,添加失败")
-                # 错误修复：break只退出查重for；return结束本方法，阻止重复append。
+                # 原重复姓名后break只退出循环，改为退出添加方法；重复学生不再录入和追加，其他添加流程保持。
                 return
 
         chinese = int(input("请输入学生语文成绩: "))
@@ -150,27 +149,22 @@ class EduManagement:
             print()
 
             choice = input("请选择要执行的操作,输入 1-6: ")
-            # 原方法裸int转换异常会退出整个菜单；在每轮分派处接住ValueError。
-            # 整个match缩进进try；输入格式错误取消本次操作，下一轮仍可选菜单。
-            try:
-                match choice:
-                    case "1":
-                        self.add_student()
-                    case "2":
-                        self.update_student()
-                    case "3":
-                        self.del_student()
-                    case "4":
-                        self.query_student()
-                    case "5":
-                        self.list_student()
-                    case "6":
-                        print("Bye ~")
-                        break
-                    case _:
-                        print("输入错误,请在1-6之间选择菜单功能")
-            except ValueError:
-                print("成绩必须输入整数，请重新选择操作。")
+            match choice:
+                case "1":
+                    self.add_student()
+                case "2":
+                    self.update_student()
+                case "3":
+                    self.del_student()
+                case "4":
+                    self.query_student()
+                case "5":
+                    self.list_student()
+                case "6":
+                    print("Bye ~")
+                    break
+                case _:
+                    print("输入错误,请在1-6之间选择菜单功能")
 
 
 

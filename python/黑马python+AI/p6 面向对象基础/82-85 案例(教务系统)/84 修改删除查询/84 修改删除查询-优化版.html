@@ -1,98 +1,27 @@
-<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>84 修改删除查询（优化版）</title><style>html{color-scheme:light}body{margin:0;background:#f5f7fb;color:#202b3c;font:17px/1.8 "Microsoft YaHei","Segoe UI",sans-serif}main{max-width:1100px;margin:35px auto;padding:40px 52px;background:white;border:1px solid #dde3ee;border-radius:12px}h1{font-size:30px;line-height:1.4}h2{margin-top:36px;padding-bottom:8px;border-bottom:1px solid #dde3ee;font-size:24px}h3{font-size:20px}a{color:#175bc1;overflow-wrap:anywhere}blockquote{border-left:4px solid #6090d0;margin:20px 0;padding:8px 18px;background:#f2f6fd}pre{padding:18px;background:#152235;color:#eef4ff;border-radius:8px;overflow:auto;line-height:1.55;font-size:14px}code{font-family:Consolas,"Microsoft YaHei",monospace}p>code,li>code,td>code{background:#eef2f7;padding:2px 5px;border-radius:3px}img{max-width:100%;height:auto;display:block;margin:18px auto;border:1px solid #d9e1ed}table{width:100%;border-collapse:collapse;display:block;overflow:auto;font-size:14px;line-height:1.6;margin:20px 0}th,td{border:1px solid #d5deeb;padding:10px;text-align:left;vertical-align:top;min-width:90px}th{background:#eaf0fa}tr:nth-child(even){background:#fafbfe}@media(max-width:760px){main{margin:0;padding:20px 17px;border:0}body{font-size:16px}h1{font-size:26px}}</style><main><h1>84 修改删除查询（优化版）</h1>
+<!doctype html><html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>84 修改删除查询 · 优化笔记</title><style>body{margin:0;background:#f4f6fa;color:#243047;font-family:"Microsoft YaHei","Segoe UI",sans-serif;line-height:1.85}main{max-width:1080px;margin:32px auto;padding:36px 48px;background:white;border-radius:14px;box-shadow:0 5px 25px #1633540d}h1,h2,h3{line-height:1.45;color:#162c4b}h1{border-bottom:3px solid #2b7484;padding-bottom:18px}h2{margin-top:2.4em;border-left:4px solid #2b7484;padding-left:12px}a{color:#146c88;text-decoration:none}a:hover{text-decoration:underline}p{overflow-wrap:anywhere}img{display:block;max-width:100%;height:auto;margin:20px auto;border-radius:8px}pre{background:#172438;color:#ecf4ff;padding:20px;overflow:auto;border-radius:9px;font-family:Consolas,monospace;line-height:1.6}code{font-family:Consolas,monospace}p code,li code,td code{background:#edf2f7;color:#a13f5a;padding:2px 5px;border-radius:4px}table{border-collapse:collapse;width:100%;font-size:14px;display:block;overflow:auto}th,td{border:1px solid #dce3ec;padding:9px 13px;text-align:left;vertical-align:top}th{background:#edf3f7}blockquote{border-left:4px solid #7aa8b4;margin:20px 0;padding:8px 18px;background:#f1f7f9;font-size:14px;color:#526678}details{border:1px solid #dce3ec;border-radius:7px;margin:18px 0;padding:12px}summary{cursor:pointer;color:#176d83;font-weight:600}.toc{background:#f4f7fa;padding:16px;border-radius:8px}footer{font-size:13px;color:#728092;margin-top:40px}@media(max-width:700px){main{margin:0;padding:20px;border-radius:0}h1{font-size:25px}}</style></head><body><main><div><h1 id="84">84 修改删除查询 · 优化笔记</h1>
 <blockquote>
-<p>复盘归属：2026-11-26；实际整理日期：2026-11-27（北京时间）。截止／首次扫描：2026-11-27T00:17:17+08:00。无法恢复昨天结束时的版本，按首次读取快照整理。课节首次学习日期未登记完整，历史资料补齐，原学习日期未确认；问答发生日期按共享记录单列，不把全部课节认作昨日新学。
-来源：<a href="84 修改删除查询.py">84 修改删除查询.py</a>；<a href="84 修改删除查询.md">84 修改删除查询.md</a>。原文、代码与图片保留；补充与建议不表示用户已经掌握或运行。</p>
+<p>整理日期：2026-12-01（北京时间）。本次全量重整；历史资料补齐，原学习日期未确认。可靠的问答日期另见统一复盘，不把重整日期当成原学习日期。
+来源：<a href="84%20%E4%BF%AE%E6%94%B9%E5%88%A0%E9%99%A4%E6%9F%A5%E8%AF%A2.md">84 修改删除查询.md</a>；<a href="84%20%E4%BF%AE%E6%94%B9%E5%88%A0%E9%99%A4%E6%9F%A5%E8%AF%A2.py">84 修改删除查询.py</a>。
+版本边界：截止时间 2026-12-01T03:57:30+08:00，采用触发后首次读取快照；无法还原消息发送瞬间版本。原始文件、配图保留。新增说明及建议不代表用户已执行或掌握。</p>
 </blockquote>
-<p>原笔记“见82”，完整系统见<a href="../82 准备/82 准备-优化版.html">82 准备-优化版.md</a>。</p>
-<h2>修改成绩</h2>
-<pre><code class="language-python">    def update_student(self):
-        name = input("请输入要修改的学生姓名: ")
-
-        for s in self.student_list:
-            if s.name == name:
-                # 当前成绩
-                print(f"当前成绩:{s}")
-
-                chinese = int(input("请输入修改后的学生语文成绩: "))
-                math = int(input("请输入修改后的学生数学成绩: "))
-                english = int(input("请输入修改后的学生英语成绩: "))
-
-                if 0 &lt;= chinese &lt;= 100 and 0 &lt;= math &lt;= 100 and 0 &lt;= english &lt;= 100:
-                    s.update_score(chinese, math, english)
-                    print("成绩修改成功 ~")
-                    print(f"修改后的成绩:{s}")
-                    return
-
-                else: 
-                    print("各科成绩必须在 0 - 100 之间 !")
-                    return
-
-        print("未找到该学生,修改失败!")
-</code></pre>
-<p>找到后先显示旧值，三科都读完、范围都合法才一次调用update_score。两条命中分支都return，因此“未找到”只有循环未命中时执行。异常转换尚未捕获，建议_read_scores失败返回None，由调用方return；完整代码已同步82优化版。</p>
-<h2>删除、指定查询与全部查询</h2>
-<pre><code class="language-python">    def del_student(self):
-        name = input("请输入要删除的学生姓名: ")
-
-        for s in self.student_list:
-            if s.name == name:
-                self.student_list.remove(s)
-                print("学生信息删除成功")
-                return
-
-        print("未找到该学生,删除失败!")
-</code></pre>
-<pre><code class="language-python">    def query_student(self):
-        name = input("请输入要查询的学生姓名: ")
-
-        for s in self.student_list:
-            if s.name == name:
-                print(f"当前成绩:{s}")
-                return
-
-        print("未找到该学生!")
-</code></pre>
-<pre><code class="language-python">    def list_student(self):
-        for s in self.student_list:
-            print(s)
-</code></pre>
-<p>删除后立即return，本例不会继续遍历导致跳项；若以后要批量删除才需要另设计遍历策略。查询print触发学生__str__，无需重复拼总分。全部展示不接收姓名，顺序是列表插入顺序。</p>
-<h3>原始代码：<a href="84 修改删除查询.py">84 修改删除查询.py</a></h3>
-<p>原脚本为空，无本地活动代码；不虚构运行结果。</p>
-<p><strong>补充（参考课程资料）：</strong>“未找到”提示要在for外，命中后要退出当前方法。<code>return</code>返回调用方后，菜单while会继续；它不等同于退出整个程序。按字段update_score(None)保留、update_score(chinese=0)修改为0，不用真值判断代替None判断。</p>
-<h2>代码检查、英文命名与效率</h2>
-<p>本目录.py为空，原.md“见82”；修改、删除、指定查询、全部查询按82实际源码逐段检查。当前命中后return有效，无需把已正确分支重新改坏或当历史错误。</p>
-<table>
-<thead>
-<tr>
-<th>原名</th>
-<th>建议／保留</th>
-<th>中文含义</th>
-<th>位置</th>
-<th>原因</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>s</td>
-<td>教学短循环保留</td>
-<td>当前学生对象</td>
-<td>82修改／删除／查询</td>
-<td>按s.name匹配字符串，命中后操作对象</td>
-</tr>
-<tr>
-<td>del_student</td>
-<td>可选delete_student，本批保留接口</td>
-<td>删除学生</td>
-<td>82方法</td>
-<td>合法缩写，不遮蔽del关键字</td>
-</tr>
-</tbody>
-</table>
-<p>检查涵盖拼写、含义、缩写、大小写／下划线、单位、关键字与内置名遮蔽。除表列项，未发现需要修改的问题；样本数据不擅改。没有性能计时，不把改名或少几行说成提速。</p>
-<h2>参考与补漏</h2>
-<p>本次实际核对下载课程 BV1sHU9BmEne 的对应小节；Video2Book二次整理仅作线索，纠正另行标明，不把整册后续内容算本课遗漏。未观看原视频。</p>
+<h3 id="_1">补充与纠正：修改、删除和查询的早返回</h3>
+<p>找到目标后完成操作并return，可避免继续扫描或再次输出未找到。更新单项分数应区分“没有提供”None与“提供了0分”；用if score会把0误判为未提供。</p>
+<p>本课原py为空，保留这一事实。实际代码审查依据P82/P85源文件，不因标题写有功能就声称本课有独立实现。</p>
+<p>见82</p>
+<h2 id="_2">对应练习：代码、执行过程与改写</h2>
+<p>本课原py为空，保留这一事实。实际代码审查依据P82/P85源文件，不因标题写有功能就声称本课有独立实现。</p>
+<h3 id="_3">命名检查</h3>
+<p>已检查英文拼写、数据含义、缩写、大小写与下划线、单位、关键字与内置名遮蔽。未发现需要修改的问题；短教学名保留，不擅自改写姓名、账号等示例数据。</p>
+<h3 id="84-py"><a href="84%20%E4%BF%AE%E6%94%B9%E5%88%A0%E9%99%A4%E6%9F%A5%E8%AF%A2.py">84 修改删除查询.py</a></h3>
+<p>当前没有活动语句；注释中的练习不执行。原稿代码照录，不假称已有运行结果。</p>
+<p>原始文件为空，没有可执行代码。</p>
+<p><strong>表达与逻辑：</strong>未发现需要修改的问题；保留当前教学写法。没有为凑文件另造优化脚本。</p>
+<h3 id="_4">效率与验证边界</h3>
+<p>当前材料未发现值得专门优化的算法或数据结构瓶颈；命名、注释和排版不自动构成提速。未进行性能基准。</p>
+<p>本批对源码与建议脚本做语法检查；受控运行结果、输入覆盖及未测项目统一列于本批复盘。未运行的输出只作推导，不标成实测。</p>
+<h2 id="_5">参考与补漏</h2>
 <ul>
-<li><a href="../../../../../../参考资料/黑马Python-AI课程笔记/计算机/编程语言/黑马程序员-Python-AI/textbooks/模块15_面向对象综合案例：教务管理系统全流程实现_精读全书.md">模块15_面向对象综合案例：教务管理系统全流程实现_精读全书.md</a>：P84，445—624行；修改、删除与查询。</li>
-<li><a href="../../../../../../参考资料/黑马Python-AI课程笔记/计算机/编程语言/黑马程序员-Python-AI/notes/笔记08_面向对象综合项目教务管理系统与异常处理_笔记.md">笔记08_面向对象综合项目教务管理系统与异常处理_笔记.md</a>：133—176行，对应业务方法。</li>
-</ul></main></html>
+<li><a href="../../../../../../%E5%8F%82%E8%80%83%E8%B5%84%E6%96%99/%E9%BB%91%E9%A9%ACPython-AI%E8%AF%BE%E7%A8%8B%E7%AC%94%E8%AE%B0/%E8%AE%A1%E7%AE%97%E6%9C%BA/%E7%BC%96%E7%A8%8B%E8%AF%AD%E8%A8%80/%E9%BB%91%E9%A9%AC%E7%A8%8B%E5%BA%8F%E5%91%98-Python-AI/textbooks/%E6%A8%A1%E5%9D%9715_%E9%9D%A2%E5%90%91%E5%AF%B9%E8%B1%A1%E7%BB%BC%E5%90%88%E6%A1%88%E4%BE%8B%EF%BC%9A%E6%95%99%E5%8A%A1%E7%AE%A1%E7%90%86%E7%B3%BB%E7%BB%9F%E5%85%A8%E6%B5%81%E7%A8%8B%E5%AE%9E%E7%8E%B0_%E7%B2%BE%E8%AF%BB%E5%85%A8%E4%B9%A6.md">模块15_面向对象综合案例：教务管理系统全流程实现_精读全书.md</a>：核心语法-面向对象基础-案例(教务系统-修改删除查询)（本课P84对应内容）</li>
+<li><a href="../../../../../../%E5%8F%82%E8%80%83%E8%B5%84%E6%96%99/%E9%BB%91%E9%A9%ACPython-AI%E8%AF%BE%E7%A8%8B%E7%AC%94%E8%AE%B0/%E8%AE%A1%E7%AE%97%E6%9C%BA/%E7%BC%96%E7%A8%8B%E8%AF%AD%E8%A8%80/%E9%BB%91%E9%A9%AC%E7%A8%8B%E5%BA%8F%E5%91%98-Python-AI/notes/%E7%AC%94%E8%AE%B008_%E9%9D%A2%E5%90%91%E5%AF%B9%E8%B1%A1%E7%BB%BC%E5%90%88%E9%A1%B9%E7%9B%AE%E6%95%99%E5%8A%A1%E7%AE%A1%E7%90%86%E7%B3%BB%E7%BB%9F%E4%B8%8E%E5%BC%82%E5%B8%B8%E5%A4%84%E7%90%86_%E7%AC%94%E8%AE%B0.md">笔记08_面向对象综合项目教务管理系统与异常处理_笔记.md</a>：业务方法的实现与入口交互（本课P84对应内容）</li>
+</ul>
+<p>已对照本课概念、语法参数、执行过程、案例与边界；主线中补齐了“修改、删除和查询的早返回”的易混点。参考包为Video2Book二次整理，程序行为和接口边界以本稿纠正及验证为准；同模块后续章节不据此计作已学内容。图片文字版保留图片原意，补充与纠正另行标识。未声称重听原视频。</p></div><footer><a href="84 修改删除查询-优化版.md">打开Markdown源文件</a> · 图片内嵌，无远程脚本依赖。</footer></main></body></html>

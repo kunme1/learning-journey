@@ -1,8 +1,7 @@
-"""来源：练习.Py；配套：85 运行测试-优化版.md。
-复盘归属：2026-11-26；整理日期：2026-11-27（北京时间）。原始文件保留。
-"""
-
-# 原goods合法；类名按大驼峰改为Goods，构造位置同步。
+# 原文件：练习.Py
+# 配套笔记：85 运行测试-优化版.md
+# 全量重整日期：2026-12-01（北京时间）；原始文件保持不变。
+# 原名 goods, shopping_Cart → Goods, shopping_cart：商品类与购物车实例采用各自命名规范；同步调用点，保留数据。
 class Goods:
     def __init__(self, name, price, num):
         self.name = name
@@ -22,16 +21,6 @@ class ShoppingCart:
     def __init__(self):
         self.goods_list = []
 
-    def _read_price_quantity(self):
-        """前瞻：try/except捕获ValueError；此练习继续只允许正整数价格与数量。"""
-        try:
-            price = int(input("请输入商品价格: "))
-            num = int(input("请输入商品数量: "))
-        except ValueError:
-            print("价格和数量必须是整数，本次操作取消。")
-            return None
-        return price, num
-
     def add_goods(self):
         name = input("请输入要添加的商品名称: ")
 
@@ -40,11 +29,8 @@ class ShoppingCart:
                 print("该商品已存在,无法重复添加!")
                 return
         
-        # 原直接转换，非整数会结束菜单；先统一读取、捕获错误，再追加商品对象。
-        values = self._read_price_quantity()
-        if values is None:
-            return
-        price, num = values
+        price = int(input("请输入商品价格: "))
+        num = int(input("请输入商品数量: "))
 
         if price > 0 and num > 0:
             good = Goods(name, price, num)
@@ -59,14 +45,19 @@ class ShoppingCart:
         
         for g in self.goods_list:
             if g.name == name:
-                values = self._read_price_quantity()
-                if values is None:
-                    return
-                price, num = values
+                price = int(input("请输入商品价格: "))
+                num = int(input("请输入商品数量: "))
 
+                '''
+                try:
+                    price = int(input("请输入商品价格: "))
+                    num = int(input("请输入商品数量: "))
+                except ValueError:
+                    print("价格和数量必须是整数!")
+                    return
+                '''
+                
                 if price > 0 and num > 0:
-                    # 此前原版两次直接赋值正确；本轮原文件已采用g.update_goods，保留这项改进。
-                    # 复用商品对象已有方法，把更新规则集中在一处。
                     g.update_goods(price, num)
                     return
 
@@ -118,8 +109,7 @@ class ShoppingCart:
                 case _:
                     print("输入错误,请在1-5之间选择菜单功能")
 
-# 原shopping_Cart混用大小写；改为shopping_cart。
-# 原顶层直接启动菜单；加入口保护后，导入本文件不会要求输入。
+# 原导入即进入菜单，添加独立运行入口；直接执行行为保持；导入只定义类，不再阻塞输入。
 if __name__ == "__main__":
     shopping_cart = ShoppingCart()
     shopping_cart.run()

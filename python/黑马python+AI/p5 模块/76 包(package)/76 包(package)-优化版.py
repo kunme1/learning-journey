@@ -1,21 +1,35 @@
-"""来源：76 包(package).py；配套：76 包(package)-优化版.md。
-整理日期：2026-11-24；原始文件保留。
-"""
+# 原文件：76 包(package).py
+# 配套笔记：76 包(package)-优化版.md
+# 全量重整日期：2026-12-01（北京时间）；原始文件保持不变。
+# 1. 导入模块
+# 形式1
+# import utils.my_fun
 
+# utils.my_fun.log_separator1()
+# utils.my_fun.log_separator2()
+
+# from utils import my_fun
+
+# my_fun.log_separator1()
+
+# 注意：如果要通过 from utils import * 导入包下的所有模块，需要在 __init__.py 文件中添加 __all__=[]
+
+# from utils import *
+# my_fun.log_separator1()
+# my_fun.log_separator3()
+
+# print(my_var.PI)
+# print(my_var.NAME)
+
+# 2. 导入模块中的功能
+# from 绝对路径:从项目的根目录下找,相对路径: 在.py的同文件夹下
+# 原直接运行编号目录脚本找不到相邻utils；明确加入课程模块根目录；直接运行可找到原utils；这是教学脚本的路径修复，包项目宜使用-m入口。
 from pathlib import Path
 import sys
-
-# 原文件直接from utils.my_fun导入；utils是本脚本父目录中的同级文件夹，
-# 单独启动脚本时该父目录通常不在搜索路径，可能ModuleNotFoundError。
-# 新知识：__file__给当前文件位置；parents[1]是p5模块目录，与启动时cwd无关。
-# 仅影响当前进程搜索路径，不修改环境变量或系统配置；加入的是已检查的本地课程目录。
 module_root = str(Path(__file__).resolve().parents[1])
 if module_root not in sys.path:
     sys.path.insert(0, module_root)
-
 from utils.my_fun import log_separator1, log_separator3
 
-# 原两个调用在顶层，导入也会打印；移入入口保护后只有直接运行才打印。
-if __name__ == "__main__":
-    log_separator1()
-    log_separator3()
+log_separator1()
+log_separator3()

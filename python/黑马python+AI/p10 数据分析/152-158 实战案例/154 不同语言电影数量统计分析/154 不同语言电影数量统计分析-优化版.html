@@ -1,0 +1,185 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>学习复盘阅读版</title><style>
+body{margin:auto;max-width:1040px;padding:32px 26px 90px;font:17px/1.85 "Microsoft YaHei",sans-serif;color:#243247;background:#f9fbfd}h1,h2,h3{color:#123b59;line-height:1.4;margin-top:1.7em}a{color:#08688a;overflow-wrap:anywhere}p,li{overflow-wrap:anywhere}img{display:block;max-width:100%;height:auto;margin:20px auto;border:1px solid #dce5ed;border-radius:6px}table{border-collapse:collapse;width:100%;display:block;overflow-x:auto;margin:20px 0}td,th{border:1px solid #cad7e2;padding:8px 12px;text-align:left}th{background:#eaf2f8}pre{background:#142c3e;color:#e8f3ff;overflow:auto;padding:18px;border-radius:8px;font:14px/1.7 Consolas,monospace}code{font-family:Consolas,monospace}p code,li code,td code{background:#eaf0f4;padding:2px 4px}blockquote{border-left:4px solid #5592aa;margin-left:0;padding-left:16px;color:#4a6072}@media(max-width:600px){body{padding:16px;font-size:16px}}</style><main><h1>154 不同语言电影数量统计分析 · 优化笔记</h1>
+<p>整理日期：2026-12-02（北京时间）。历史资料补齐，原学习日期未确认；相关12月1日／2日问答日期只代表该次交流，不证明整课在该日新学。</p>
+<p>来源：<a href="154 不同语言电影数量统计分析.md">154 不同语言电影数量统计分析.md</a>；本课原Notebook、脚本及配图见下文。采用本批首次读取快照，无法还原你发送结束消息瞬间的历史版本。</p>
+<h2>本课理解与代码解释：语言计数与降序柱图</h2>
+<p>前半保留年份案例，再按语言计数并sort_values(ascending=False)。语言缺失默认不进分组；本列完整时count与size相同，size表达的是每组行数。旋转x刻度和hspace用于处理排版，不改变统计值。</p>
+<h3>原Notebook代码与执行顺序</h3>
+<p>来源：<a href="154 不同语言电影数量统计分析.ipynb">154 不同语言电影数量统计分析.ipynb</a>。以下按单元格原顺序完整收录代码与注释；不复制已保存输出作为本次运行证据。</p>
+<p><strong>单元格0（从0开始计数）</strong></p>
+<pre><code class="language-python">import pandas as pd
+import matplotlib.pyplot as plt
+
+from matplotlib.axes import Axes
+
+# 展示中文
+plt.rcParams['font.sans-serif'] = ['SimHei']
+
+# 创建子图
+fig, axes = plt.subplots(ncols = 2, nrows = 2, figsize = (20, 12), dpi = 100)
+fig.suptitle('TMDB-TOP300 电影榜单数据统计', fontsize = 23, x = 0.5, y =0.95)# 添加画布标题 - x = 0.5 : x轴位置, y =0.95: y轴位置
+plt.subplots_adjust(hspace=0.3, wspace=0.2)   # hsapce值越大，上下间距越大，默认约 0.2, wspace: 宽间距
+
+# 获取子图
+axes1: Axes = axes[0, 0]
+axes2: Axes = axes[0, 1]
+axes3: Axes = axes[1, 0]
+axes4: Axes = axes[1, 1]
+
+# 加载数据
+# int64: 整型数字(不支持空值);
+# Int64: 整型数字(支持空值);
+# float64: 浮点型数字(支持空值);
+data = pd.read_csv('movies.csv', usecols = ['电影名','年份','上映时间','类型','时长','评分','语言'], dtype = {'年份': 'Int64'})
+
+
+# 1. 需求一：统计TOP300的电影中，每一年上映的电影数量的变化。（折线图）
+
+# 1.1 缺失值, 异常值处理
+# data.isnull().sum()# Flase ---&gt; 0; True ---&gt; 1
+data['年份'] = data['年份'].fillna(data['上映时间'].str[:4])
+
+# 1.2 分组统计
+year_count= data.groupby('年份')['年份'].count()# 返回Series ,年份作为Index
+# series是 pandas 定义的一种数据类型，表示“带索引的一维数据”。 它和 list、`dict` 一样可以存放数据，但由 pandas 提供。
+
+# 1.3 组装数据
+# x轴数据
+min_year = year_count.index.min()
+max_year = year_count.index.max()
+x = [i for i in range(min_year, max_year + 1)]
+
+
+# y轴数据
+y = [int(year_count.get(i, 0)) for i in x]
+y
+
+# 1.4 绘制折线图
+axes1.plot(x, y, color = 'g')
+axes1.set_title('每年电影数量变化折线图', fontsize = 20)
+axes1.set_xlabel('年份', fontsize = 15)
+axes1.set_ylabel('电影数量', fontsize = 15)
+
+axes1.set_xticks(x[::10])
+
+y_ticks = [i for i in range(0,31,3) ]
+axes1.set_yticks(y_ticks)
+
+axes1.grid(linestyle = '--', alpha = 0.5)
+
+
+# 2. 需求二：统计对比不同语言的电影数量。（柱状图）
+# 2.1 获取不同语言对应的电影数量
+language_count = data.groupby('语言')['语言'].count().sort_values(ascending = False)
+
+
+# 2.2 绘制柱状图
+axes2.bar(language_count.index, language_count, color = 'g', width = 0.7)# 柱状图
+axes2.set_title('不同语言电影数量柱状图', fontsize = 20)# 添加子图标题
+axes2.set_xlabel('语言', fontsize = 15)# 添加x轴标签
+axes2.set_ylabel('电影数量', fontsize = 15)# 添加y轴标签
+axes2.grid(linestyle = '--', alpha = 0.5)# 添加网格
+axes2.tick_params(axis = 'x', labelrotation = 90)# 旋转x轴标签
+</code></pre>
+<h3>改写对照与独立Python优化版</h3>
+<p><a href="154 不同语言电影数量统计分析-优化版.py">154 不同语言电影数量统计分析-优化版.py</a>。Notebook导出版本沿用原单元格顺序；新增print/show只为脚本可见输出，和Notebook默认仅展示末表达式的行为有差异。没有运行原Notebook的写文件语句。</p>
+<p><strong>位置：1.1—1.3节。</strong> 数值化补年份、空结果保护、reindex对齐，正常年份结果相同；无效日期保留缺失。</p>
+<p>原写法：</p>
+<pre><code class="language-python">y = [int(year_count.get(i, 0)) for i in x]
+</code></pre>
+<p>建议：</p>
+<pre><code class="language-python">y = year_count.reindex(x, fill_value=0).tolist() # 原逐项get；按完整年份索引一次对齐。
+</code></pre>
+<p>完整优化代码（与配套.py同步；其中新语法和取舍见旁注）：</p>
+<pre><code class="language-python">&quot;&quot;&quot;来源：154 不同语言电影数量统计分析.ipynb；配套：154 不同语言电影数量统计分析-优化版.md。
+整理日期：2026-12-02。保留原文件，旁注说明各项改写及行为差异。
+&quot;&quot;&quot;
+import pandas as pd
+from pathlib import Path
+import matplotlib.pyplot as plt
+
+from matplotlib.axes import Axes
+
+# 展示中文
+plt.rcParams['font.sans-serif'] = ['SimHei']
+
+# 创建子图
+fig, axes = plt.subplots(ncols = 2, nrows = 2, figsize = (20, 12), dpi = 100)
+fig.suptitle('TMDB-TOP300 电影榜单数据统计', fontsize = 23, x = 0.5, y =0.95)# 添加画布标题 - x = 0.5 : x轴位置, y =0.95: y轴位置
+plt.subplots_adjust(hspace=0.3, wspace=0.2)   # hsapce值越大，上下间距越大，默认约 0.2, wspace: 宽间距
+
+# 获取子图
+axes1: Axes = axes[0, 0]
+axes2: Axes = axes[0, 1]
+axes3: Axes = axes[1, 0]
+axes4: Axes = axes[1, 1]
+
+# 加载数据
+# int64: 整型数字(不支持空值);
+# Int64: 整型数字(支持空值);
+# float64: 浮点型数字(支持空值);
+data = pd.read_csv(Path(__file__).with_name('movies.csv'), usecols = ['电影名','年份','上映时间','类型','时长','评分','语言'], dtype = {'年份': 'Int64'})
+
+
+# 1. 需求一：统计TOP300的电影中，每一年上映的电影数量的变化。（折线图）
+
+# 1.1 缺失值, 异常值处理
+# data.isnull().sum()# Flase ---&gt; 0; True ---&gt; 1
+# 原1.1直接用字符串补Int64；先数值化使类型明确，无效日期变缺失而非猜年份。
+release_year = pd.to_numeric(data['上映时间'].str[:4], errors='coerce').astype('Int64')
+data['年份'] = data['年份'].fillna(release_year)
+
+# 1.2 分组统计
+year_count= data.groupby('年份')['年份'].count()# 返回Series ,年份作为Index
+# series是 pandas 定义的一种数据类型，表示“带索引的一维数据”。 它和 list、`dict` 一样可以存放数据，但由 pandas 提供。
+
+# 1.3 组装数据
+# x轴数据
+# 原1.3节直接min/max；空分组没有有效年份，改为空坐标而不强制转整数。
+if year_count.empty:
+    x = []
+else:
+    x = list(range(int(year_count.index.min()), int(year_count.index.max()) + 1))
+
+
+# y轴数据
+y = year_count.reindex(x, fill_value=0).tolist() # 原逐项get；按完整年份索引一次对齐。
+y
+
+# 1.4 绘制折线图
+axes1.plot(x, y, color = 'g')
+axes1.set_title('每年电影数量变化折线图', fontsize = 20)
+axes1.set_xlabel('年份', fontsize = 15)
+axes1.set_ylabel('电影数量', fontsize = 15)
+
+axes1.set_xticks(x[::10])
+
+y_ticks = [i for i in range(0,31,3) ]
+axes1.set_yticks(y_ticks)
+
+axes1.grid(linestyle = '--', alpha = 0.5)
+
+
+# 2. 需求二：统计对比不同语言的电影数量。（柱状图）
+# 2.1 获取不同语言对应的电影数量
+language_count = data.groupby('语言')['语言'].count().sort_values(ascending = False)
+
+
+# 2.2 绘制柱状图
+axes2.bar(language_count.index, language_count, color = 'g', width = 0.7)# 柱状图
+axes2.set_title('不同语言电影数量柱状图', fontsize = 20)# 添加子图标题
+axes2.set_xlabel('语言', fontsize = 15)# 添加x轴标签
+axes2.set_ylabel('电影数量', fontsize = 15)# 添加y轴标签
+axes2.grid(linestyle = '--', alpha = 0.5)# 添加网格
+axes2.tick_params(axis = 'x', labelrotation = 90)# 旋转x轴标签
+
+# Notebook可隐式显示；独立脚本用show展示，未加入保存文件动作。
+plt.show()
+</code></pre>
+<h2>命名、效率与复习</h2>
+<p>已检查英文拼写、含义、缩写、大小写下划线、单位、关键字及内置名。<code>df1—df4</code>、<code>s1—s4</code>、<code>ax/axes</code>等是可保留的教学名；需更明确业务含义时再命名，不机械替换。未发现阻止运行的命名问题。</p>
+<p>类型统计按标签总数T遍历，排序K类约O(K log K)，其余groupby依数据量处理；reindex按年份跨度补位。向量展开需额外中间内存，不能仅凭更短声称更快。本批未测性能；排序与容错属于结果和可维护性改进。</p>
+<p>复习建议：不用看原代码，解释本课输入→中间对象→统计或绘图输出，并说明至少一个边界条件。展示过优化写法不代表已掌握或已运行。</p>
+<h2>参考与补漏</h2>
+<p>本次实际对照：<a href="../../../../../../参考资料/黑马Python-AI课程笔记/计算机/编程语言/黑马程序员-Python-AI/textbooks/模块23_数据分析：Matplotlib数据可视化与电影综合实战_精读全书.md">模块23_数据分析：Matplotlib数据可视化与电影综合实战_精读全书.md</a>、<a href="../../../../../../参考资料/黑马Python-AI课程笔记/计算机/编程语言/黑马程序员-Python-AI/notes/笔记15_数据分析Matplotlib数据可视化与电影综合实战_笔记.md">笔记15_数据分析Matplotlib数据可视化与电影综合实战_笔记.md</a>；核对小节：语言频次降序与排版；P154。</p>
+<p>对照结果：已把该小节的概念、语法、案例步骤和边界纳入上文；原材料已覆盖的保留，纠错与前瞻单独标注。课程资料为Video2Book二次整理；此处只核对本课，不把整册后续知识列作你已学内容。固定版本、绝对性能和编辑器行为不照搬为普遍事实。本批未重测IDE现场问题。</p></main></html>

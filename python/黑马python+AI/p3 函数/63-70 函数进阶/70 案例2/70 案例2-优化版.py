@@ -1,37 +1,39 @@
-"""来源：70 案例2.py；配套：70 案例2-优化版.md。
-整理日期：2026-11-24；原始练习不修改。
-相关改写的原因和行为差异见就近中文说明。
+# 原文件：70 案例2.py
+# 配套笔记：70 案例2-优化版.md
+# 全量重整日期：2026-12-01（北京时间）；原始文件保持不变。
+"""
+案例2：定义一个用于根据传入的一批商品信息（商品名、价格、数量）、优惠（优惠券、积分抵扣）、运费信息计算订单的总金额的函数。
+
+具体规则如下：
+    1. 优惠券需要商品金额满5000才可以使用，且优惠券金额不能超过商品总价。
+    2. 积分抵扣需要商品总金额满5000才可以使用，100积分抵扣1元（且抵扣金额不能超过商品总价，积分只能整百抵扣）。
 """
 
-# 同步原文件本轮默认值0→0.0；未传运费且总价全为整数时，返回值由int变float，数值不变。
+# 原复用total作资格门槛改为subtotal与payable分离；新增生成器与校验；修复满额扣券后失去积分资格；新增叠加不为负约定，正常原样例保持。
 def calc_order_cost(*args, coupon=0, score=0, express=0.0):
-    """沿用课程顺序：扣券后余额再判断积分门槛；假定数值有限、非负，积分为整数。"""
-    # 原先先建商品金额列表再sum；sum消费生成器，省去临时金额列表。
-    # 解包使price/quantity含义明确。只改变表达式，保留课程扣减顺序与金额结果。
-    total_cost = sum(price * quantity for name, price, quantity in args)
-    if total_cost >= 5000 and coupon <= total_cost:
-        total_cost -= coupon
-    points_discount = score // 100  # 原重复score//100，命名说明单位是元而非积分。
-    if total_cost >= 5000 and points_discount <= total_cost:
-        total_cost -= points_discount
-    return total_cost + express
+    """按原商品小计判断满5000；券和积分分开核对资格。"""
+    if coupon < 0 or score < 0 or express < 0:
+        raise ValueError("优惠、积分和运费不能为负")
+    if any(price < 0 or quantity < 0 for _, price, quantity in args):
+        raise ValueError("价格和数量不能为负")
+    # 原金额列表只用于sum；生成器不创建一次性中间列表，时间仍O(n)。
+    subtotal = sum(price * quantity for _, price, quantity in args)
+    payable = subtotal
+    # 原total扣券后再判断积分门槛，会错误失去资格；门槛固定依据subtotal。
+    if subtotal >= 5000:
+        if coupon <= subtotal:
+            payable -= coupon
+        points_discount = score // 100
+        if points_discount <= subtotal:
+            # 补充约定：优惠叠加不产生负货款；最多抵扣剩余待付。
+            payable -= min(points_discount, payable)
+    return payable + express
 
+# 测试
+total = calc_order_cost(("鼠标", 188, 2), ("键盘", 388, 1), ("手机", 3999, 1), coupon=10, score=4000, express=9.9)
+print(total)
 
-def calc_order_cost_by_subtotal(*args, coupon=0, score=0, express=0.0):
-    """前瞻口径示例：两次资格均按优惠前金额判断，不自动取代课程版本。"""
-    # 行为变化：原价5000、券10、积分4000时，此版4950；课程顺序版4990。
-    # 同时防止叠加抵扣为负：只有本次抵扣不超过当前余额才使用，与原“超额不使用”一致。
-    subtotal = sum(price * quantity for name, price, quantity in args)
-    remaining = subtotal
-    if subtotal >= 5000 and coupon <= remaining:
-        remaining -= coupon
-    points_discount = score // 100
-    if subtotal >= 5000 and points_discount <= remaining:
-        remaining -= points_discount
-    return remaining + express
-
-
-if __name__ == "__main__":
-    print(calc_order_cost(("鼠标",188,2),("键盘",388,1),("手机",3999,1),coupon=10,score=4000,express=9.9))
-    print(calc_order_cost(("鼠标",188,2),("键盘",388,1),("手机",6999,1),coupon=10,score=4000,express=9.9))
-    print(calc_order_cost(("鼠标",188,2),("键盘",388,1),("手机",6999,1),express=9.9))
+total = calc_order_cost(("鼠标", 188, 2), ("键盘", 388, 1), ("手机", 6999, 1), coupon=10, score=4000, express=9.9)
+print(total)
+total = calc_order_cost(("鼠标", 188, 2), ("键盘", 388, 1), ("手机", 6999, 1), express=9.9)
+print(total)

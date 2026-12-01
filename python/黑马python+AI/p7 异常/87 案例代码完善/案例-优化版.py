@@ -1,7 +1,6 @@
-"""来源：案例.py；配套：87 案例代码完善-优化版.md。
-整理日期：2026-11-27（北京时间）。原始文件保留；改写理由见就近注释。
-"""
-
+# 原文件：案例.py
+# 配套笔记：87 案例代码完善-优化版.md
+# 全量重整日期：2026-12-01（北京时间）；原始文件保持不变。
 # 以之前的EduManagement( )
 """
 采用面向对象的编程思想，完成教务管理系统的开发。教务管理系统可以管理在校学生的成绩信息，通过控制台菜单与用户交互，具体功能如下：
@@ -27,7 +26,7 @@
 """
 
 # 学生类
-# 原student合法；类名改Student，构造调用同步。
+# 原名 student, eduManagement → Student, edu_management：类名大驼峰、实例名小写下划线；同步调用点，保留数据。
 class Student:
     def __init__(self, name, chinese, math, english):
         self.name = name
@@ -36,7 +35,7 @@ class Student:
         self.english = english
 
     def __str__(self):
-        return f"姓名: {self.name} | 语文: {self.chinese} | 数学: {self.math} | 英语: {self.english} | 总分: {self.chinese + self.math + self.english}"
+        return f"姓名: {self.name} | 语文: {self.chinese} | 数学: {self.math} | 英语: {self.english} | 总分: {self. chinese + self.math + self.english}"
 
     # 修改学生的成绩
     def update_score(self, chinese = None, math = None, english = None):
@@ -67,7 +66,7 @@ class EduManagement:
         for s in self.student_list:
             if s.name == name:
                 print("该学生已存在,添加失败")
-                # 错误修复：break只退出查重for；return结束本方法，阻止重复append。
+                # 原重复姓名后break只退出循环，改为退出添加方法；重复学生不再录入和追加，其他添加流程保持。
                 return
 
         chinese = int(input("请输入学生语文成绩: "))
@@ -150,6 +149,7 @@ class EduManagement:
             print()
 
             choice = input("请选择要执行的操作,输入 1-6: ")
+            # 原未知异常无细节，保留可诊断信息；仍保持菜单可继续，但现在输出异常类型与信息。
             try:
                 match choice:
                     case "1":
@@ -170,10 +170,7 @@ class EduManagement:
             except ValueError :
                 print("输入的数据有问题, 请检查, 然后重新输入 !!!")
             except Exception as error:
-                # 原兜底隐藏错误后继续菜单；开发版显示类型并重新抛出保留调用栈。
-                # 新知识：裸raise重抛当前异常。ValueError仍按上个分支恢复，其他bug不伪装正常。
-                print(f"发生未预期错误：{type(error).__name__}，停止以便排查。")
-                raise
+                print("程序运行出错了, 请重新选择 ~", repr(error))
 
 if __name__ == "__main__":
     edu_management = EduManagement()
