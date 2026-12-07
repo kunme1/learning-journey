@@ -1,0 +1,183 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>62 稀疏向量和稠密向量</title><style>body{margin:0;background:#f3f5f9;color:#243146;font:17px/1.85 system-ui,"Microsoft YaHei",sans-serif}main{max-width:1080px;margin:28px auto;padding:34px 42px;background:white;border-radius:12px}h1,h2,h3,h4{line-height:1.45;color:#142b47}h2{border-bottom:1px solid #dde4ee;padding-bottom:8px;margin-top:2em}a{color:#155fb8;overflow-wrap:anywhere}table{border-collapse:collapse;display:block;overflow:auto;margin:20px 0}td,th{border:1px solid #d6deea;padding:9px 14px;min-width:70px;text-align:left}th{background:#edf3fa}pre{background:#172335;color:#edf3ff;border-radius:8px;padding:18px;overflow:auto;font:14px/1.65 Consolas,monospace}code{font-family:Consolas,monospace}img{max-width:100%;height:auto}blockquote{border-left:4px solid #779bc8;background:#eef4fc;padding:10px 18px;margin:18px 0}li{margin:5px 0}nav{font-size:15px} @media(max-width:700px){main{margin:0;padding:20px;border-radius:0}body{font-size:16px}}</style></head><body><main><nav><a href="../../../%E9%A3%9E%E4%B9%A6%E8%B5%84%E6%96%99%E5%AF%BC%E5%85%A5%E7%B4%A2%E5%BC%95.html">课程导入索引</a> · <a href="62%20%E7%A8%80%E7%96%8F%E5%90%91%E9%87%8F%E5%92%8C%E7%A8%A0%E5%AF%86%E5%90%91%E9%87%8F.md">Markdown 源文件</a></nav><h1 id="62">62 稀疏向量和稠密向量</h1>
+<blockquote>
+<p>资料导入：2026-12-03（北京时间）。以下为用户下载的飞书课程导出正文，按课节主题拆分；不代表已经学习或执行其中代码。原件另有完整归档。</p>
+</blockquote>
+<!-- feishu-source: 第2节 Milvus向量库; lines: 227-390 -->
+<blockquote>
+<p>来源：<a href="../../../../../%E5%8F%82%E8%80%83%E8%B5%84%E6%96%99/%E9%BB%91%E9%A9%ACLangChain-LangGraph%E8%AF%BE%E7%A8%8B%E7%AC%94%E8%AE%B0/04-%E9%A3%9E%E4%B9%A6%E5%8E%9F%E5%A7%8B%E5%AF%BC%E5%87%BA-2026-12-03/%E8%A7%A3%E5%8E%8B%E5%8E%9F%E6%96%87/%E7%AC%AC2%E8%8A%82%20Milvus%E5%90%91%E9%87%8F%E5%BA%93/%E7%AC%AC2%E8%8A%82%20Milvus%E5%90%91%E9%87%8F%E5%BA%93.md">第2节 Milvus向量库</a>，导出文件第 227—390 行。</p>
+</blockquote>
+<h4 id="_1">稠密向量</h4>
+<p>学习RAG时，我们使用 Embedding 模型将文本转换成向量，再根据向量相似度检索语义相近的文档。这里生成的就是<strong>稠密向量</strong>。</p>
+<pre><code class="language-python">[0.12, -0.35, 0.67, 0.28, ...]
+</code></pre>
+<p>稠密向量的维度是固定的，例如<code>qwen3-embedding:0.6b</code>生成的是1024维的向量。并且大部分位置都有数值，所以称为“稠密”。</p>
+<p>稠密向量中的数值共同表示文本的语义，基于稠密向量的相似度检索就是根据<strong>语义检索</strong>，即使用户使用了不同的表达方式，只要含义相近，哪怕是写错字也可能检索到相关内容。</p>
+<p>例如：</p>
+<ul>
+<li>
+<p>原始文档：<code>2.1.免责声明：遇到以下情形之一，不予理赔...</code></p>
+</li>
+<li>
+<p>用户问题：<code>什么情况下保险不能赔？</code></p>
+</li>
+</ul>
+<p>两句话用词不同，但语义接近，稠密向量检索通常能够找到对应文档。</p>
+<h4 id="_2">稀疏向量</h4>
+<p>如果说稠密向量是基于语义的检索，那<strong>稀疏向量</strong>则是基于<strong>关键词</strong>的检索。</p>
+<p>稠密向量擅长理解语义，但在产品名称、疾病名称、条款编号等需要精确匹配的场景中不一定稳定。特别是一些专业词汇，一字之差意思就完全不同。</p>
+<p>例如，知识库中有两份保险条款：</p>
+<blockquote>
+<ul>
+<li>
+<p>文档 A：本产品保障甲状腺乳头状癌。</p>
+</li>
+<li>
+<p>文档 B：本产品保障甲状腺髓样癌。</p>
+</li>
+</ul>
+</blockquote>
+<p>用户询问：“甲状腺髓样癌是否可以赔付？”</p>
+<p>两份文档都包含“甲状腺”和“癌”，整体语义也非常接近。稠密向量检索可能认为它们都与问题高度相关，甚至把错误的文档 A 排在前面。</p>
+<p>稀疏向量检索则会重点关注“髓样癌”这个关键词，使包含完全匹配词语的文档 B 获得更高分。</p>
+<p>那么问题来了：</p>
+<blockquote>
+<p>什么是稀疏向量呢？它如何实现关键词检索呢？</p>
+</blockquote>
+<p>稀疏向量通常会有一份人类语言的<strong>词表</strong>。词表就是系统能够识别的所有词语集合，一个词表通常有几万到几十万词语，每个词语在向量中都有一个固定位置。例如下面这个简化的词表：</p>
+<table>
+<thead>
+<tr>
+<th>0</th>
+<th>1</th>
+<th>2</th>
+<th>3</th>
+<th>4</th>
+<th>5</th>
+<th>6</th>
+<th>7</th>
+<th>8</th>
+<th>9</th>
+<th>...</th>
+<th>100000</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>医疗险</td>
+<td>重疾险</td>
+<td>意外险</td>
+<td>被保人</td>
+<td>等待期</td>
+<td>保险金</td>
+<td>投保年龄</td>
+<td>保费</td>
+<td>免责条款</td>
+<td>续保</td>
+<td>...</td>
+<td>xxx</td>
+</tr>
+</tbody>
+</table>
+<p>文档转为稀疏向量，就是把文档中出现的重要词语在词表对应位置上给权重值，其他位置则是 <code>0</code>。示例文档含有：<em>被保人</em>、<em>等待期</em>、<em>保险金</em>，等词语，转换后的稀疏向量可以简化表示为：</p>
+<pre><code class="language-python">[0, 0, 0, 0.9, 0.6, 0.7, 0, 0, 0, ......, 0]
+</code></pre>
+<p>实际系统中的词表可能包含几万甚至几十万词语，因此稀疏向量的维度通常很高。但是，一段文档只会涉及词表中的少量词语，所以绝大多数位置都是 <code>0</code>，这就是“<strong>稀疏</strong>”的含义。</p>
+<p>为了节省存储空间，实际使用时不需要保存大量的 <code>0</code>，只需要记录非零位置和对应的权重：</p>
+<pre><code class="language-python">{
+    3: 0.9,
+    4: 0.6,
+    5: 0.7
+}
+</code></pre>
+<p>比较稀疏向量相似度，就是看关键词的出现位置和权重等是否接近，所以<strong>稀疏向量检索更擅长关键词的精确匹配检索</strong>。例如：地名、人名、医疗词汇等专有名词或者编号。</p>
+<p><strong>说明</strong>：</p>
+<p>稀疏向量的词条权重有两种获取方式：</p>
+<ul>
+<li>
+<p><strong>统计式</strong>：<code>BM25</code>算法、<code>TF/IDF</code>算法等都是基于词频统计的稀疏检索算法，需要的计算资源较少，速度快</p>
+</li>
+<li>
+<p><strong>学习式</strong>：<code>BGE-M3</code>、<code>SPLADE</code>，是基于神经网络模型训练实现稀疏检索，需要的计算资源多（GPU），速度慢，但理解能力会更强（带有一定的语义分析）</p>
+</li>
+</ul>
+<p>具体可以参考资料:</p>
+<ul>
+<li>官方文档：https://milvus.io/docs/zh/v2.6.x/sparse_vector.md</li>
+</ul>
+<h4 id="_3">索引类型</h4>
+<p>由于稀疏向量、稠密向量、普通字段，在数据格式上有很大差别，因此建立索引的方式也不同。</p>
+<table>
+<thead>
+<tr>
+<th>数据类型</th>
+<th>保存的内容</th>
+<th>常见索引</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>稠密向量</td>
+<td>文本的语义特征</td>
+<td><code>AUTOINDEX</code>、<code>HNSW</code>、<code>IVF_FLAT</code></td>
+</tr>
+<tr>
+<td>稀疏向量</td>
+<td>关键词及其权重</td>
+<td><code>SPARSE_INVERTED_INDEX</code></td>
+</tr>
+<tr>
+<td>普通字段</td>
+<td>名称、分类、状态等业务数据</td>
+<td><code>INVERTED</code>、<code>BITMAP</code></td>
+</tr>
+</tbody>
+</table>
+<p>实际检索时，三类索引可以配合使用：</p>
+<ul>
+<li>
+<p>先用普通字段索引过滤数据，缩小数据检索范围，</p>
+</li>
+<li>
+<p>再用稠密向量索引匹配语义，稀疏向量索引匹配关键词。</p>
+</li>
+</ul>
+<p>稠密向量和稀疏向量不是替代关系，而是互补关系，实际中经常会同时使用两种检索方式，也就是<strong>混合检索</strong>。</p>
+<p><strong>说明</strong>：</p>
+<ul>
+<li>
+<p>在Milvus中内置了BM25的稀疏向量实现，所以等一会儿我们会直接使用基于BM25的稀疏向量来演示。</p>
+</li>
+<li>
+<p>想要了解更多 Milvus 的索引信息，可以参考官方文档：<a href="https://milvus.io/docs/zh/index-explained.md">Index Explained | Milvus Documentation</a></p>
+</li>
+</ul>
+<h3 id="_4">总结</h3>
+<p>Milvus 是面向向量检索的数据库。除了向量之外，它也可以保存字符串、数字、数组等普通字段，并支持对这些字段创建索引和进行条件过滤。</p>
+<p>Milvus的概念与MySQL很相似：</p>
+<ul>
+<li>
+<p>MySQL 使用 Table 组织数据，Milvus 使用 Collection；</p>
+</li>
+<li>
+<p>MySQL 表有列，也就是字段；Milvus 的Collection有Field；</p>
+</li>
+<li>
+<p>MySQL 创建表时需要定义列，Milvus 通过 Schema 定义 Field；</p>
+</li>
+<li>
+<p>MySQL 和 Milvus 都可以通过索引提高检索效率，但 Milvus 需要根据向量字段和普通字段选择不同的 Index。</p>
+</li>
+</ul>
+<p>所以，我们要使用Milvus，也和使用MySQL的步骤类似：</p>
+<ol>
+<li>
+<p>定义 Collection 的字段结构，也就是 Schema；<em>（MySQL定义表中每一个列的约束）</em></p>
+</li>
+<li>
+<p>配置字段索引，也就是 Index；<em>（MySQL的字段索引）</em></p>
+</li>
+<li>
+<p>根据 Schema 和 Index 创建 Collection。<em>（MySQL创建表）</em></p>
+</li>
+</ol>
+<!-- 参考与补漏：本次仅迁移上述飞书导出原文，不额外进行课程知识补写或学习完成判定。 --></main></body></html>

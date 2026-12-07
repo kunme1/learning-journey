@@ -1,0 +1,233 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>52 常见向量模型和基础API</title><style>body{margin:0;background:#f3f5f9;color:#243146;font:17px/1.85 system-ui,"Microsoft YaHei",sans-serif}main{max-width:1080px;margin:28px auto;padding:34px 42px;background:white;border-radius:12px}h1,h2,h3,h4{line-height:1.45;color:#142b47}h2{border-bottom:1px solid #dde4ee;padding-bottom:8px;margin-top:2em}a{color:#155fb8;overflow-wrap:anywhere}table{border-collapse:collapse;display:block;overflow:auto;margin:20px 0}td,th{border:1px solid #d6deea;padding:9px 14px;min-width:70px;text-align:left}th{background:#edf3fa}pre{background:#172335;color:#edf3ff;border-radius:8px;padding:18px;overflow:auto;font:14px/1.65 Consolas,monospace}code{font-family:Consolas,monospace}img{max-width:100%;height:auto}blockquote{border-left:4px solid #779bc8;background:#eef4fc;padding:10px 18px;margin:18px 0}li{margin:5px 0}nav{font-size:15px} @media(max-width:700px){main{margin:0;padding:20px;border-radius:0}body{font-size:16px}}</style></head><body><main><nav><a href="../../../%E9%A3%9E%E4%B9%A6%E8%B5%84%E6%96%99%E5%AF%BC%E5%85%A5%E7%B4%A2%E5%BC%95.html">课程导入索引</a> · <a href="52%20%E5%B8%B8%E8%A7%81%E5%90%91%E9%87%8F%E6%A8%A1%E5%9E%8B%E5%92%8C%E5%9F%BA%E7%A1%80API.md">Markdown 源文件</a></nav><h1 id="52-api">52 常见向量模型和基础API</h1>
+<blockquote>
+<p>资料导入：2026-12-03（北京时间）。以下为用户下载的飞书课程导出正文，按课节主题拆分；不代表已经学习或执行其中代码。原件另有完整归档。</p>
+</blockquote>
+<!-- feishu-source: 第1节 RAG Agent; lines: 1191-1299 -->
+<blockquote>
+<p>来源：<a href="../../../../../%E5%8F%82%E8%80%83%E8%B5%84%E6%96%99/%E9%BB%91%E9%A9%ACLangChain-LangGraph%E8%AF%BE%E7%A8%8B%E7%AC%94%E8%AE%B0/04-%E9%A3%9E%E4%B9%A6%E5%8E%9F%E5%A7%8B%E5%AF%BC%E5%87%BA-2026-12-03/%E8%A7%A3%E5%8E%8B%E5%8E%9F%E6%96%87/%E7%AC%AC1%E8%8A%82%20RAG%20Agent/%E7%AC%AC1%E8%8A%82%20RAG%20Agent.md">第1节 RAG Agent</a>，导出文件第 1191—1299 行。</p>
+</blockquote>
+<h3 id="embeddings">向量化（Embeddings）</h3>
+<p>文档切分成块后，下一步就是把文本向量化了。</p>
+<p>向量化是将文本转换为高维向量的过程。语义相似的文本在向量空间中距离更近，这是语义检索的基础。</p>
+<p>目前比较常见的<strong>小规模、开源</strong>文本向量模型有：</p>
+<table>
+<thead>
+<tr>
+<th>模型</th>
+<th>参数量</th>
+<th>维度</th>
+<th>最大长度</th>
+<th>核心特点</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Qwen3-Embedding-0.6B</td>
+<td>0.6B</td>
+<td>1024</td>
+<td>32K</td>
+<td>MTEB多语言榜64.34分，支持MRL维度压缩，多语言能力强</td>
+</tr>
+<tr>
+<td>jina-code-embeddings-0.5B</td>
+<td>0.5B</td>
+<td>896</td>
+<td>32K</td>
+<td>代码检索SOTA，MTEB Code平均78.72%，支持15+编程语言，Last-token池化</td>
+</tr>
+<tr>
+<td>jina-embeddings-v5-omni-nano</td>
+<td>\~1.0B</td>
+<td>768</td>
+<td>8K</td>
+<td>全模态(文本/图像/音频/视频/PDF)，冻结底座仅训练0.35%参数，支持MRL维度压缩</td>
+</tr>
+<tr>
+<td>jina-embeddings-v5-omni-small</td>
+<td>\~1.6B</td>
+<td>1024</td>
+<td>32K</td>
+<td>全模态四模态平均53.93分，文本侧与v5-text逐字节兼容，MMTEB文本67.0分</td>
+</tr>
+<tr>
+<td>jina-code-embeddings-1.5B</td>
+<td>1.5B</td>
+<td>1536</td>
+<td>32K</td>
+<td>代码检索AVG 79.04%，匹配voyage-code-3闭源模型，支持GGUF量化</td>
+</tr>
+<tr>
+<td>BGE-M3</td>
+<td>0.56B</td>
+<td>1024</td>
+<td>8K</td>
+<td>支持稠密+稀疏+多向量混合检索，MIT协议，多语言表现优异</td>
+</tr>
+<tr>
+<td>all-MiniLM-L6-v2</td>
+<td>\~0.08B</td>
+<td>384</td>
+<td>512</td>
+<td>纯英文优化，仅80M参数，推理速度比12层快50%，STS英文表现优</td>
+</tr>
+</tbody>
+</table>
+<p>还有一些<strong>参数规模大</strong>一点的向量模型，性能更强：</p>
+<table>
+<thead>
+<tr>
+<th>模型名称</th>
+<th>开发方</th>
+<th>参数量</th>
+<th>维度</th>
+<th>最大长度</th>
+<th>权威基准表现 (MTEB)</th>
+<th>核心特点与适用场景</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Llama-Embed-Nemotron-8B<br/></td>
+<td>NVIDIA</td>
+<td>8B</td>
+<td>4096</td>
+<td>32K</td>
+<td>MMTEB 排名第 1 (截至2025.10)</td>
+<td>当前的性能之王。基于Llama-3.1-8B，采用了创新的注意力池化机制，在多语言和跨语言任务上表现极佳。</td>
+</tr>
+<tr>
+<td>Qwen3-Embedding-8B</td>
+<td>阿里通义</td>
+<td>8B</td>
+<td>4096</td>
+<td>32K</td>
+<td>MMTEB 排名第 3 (70.58分)</td>
+<td>综合性能极强，紧随NVIDIA之后，是目前开源社区最流行、最成熟的顶级模型之一。</td>
+</tr>
+<tr>
+<td>C2LLM-7B</td>
+<td>蚂蚁集团 \&amp; 上海交大</td>
+<td>7B</td>
+<td>-</td>
+<td>-</td>
+<td>MTEB-Code榜单第 1 (80.75分)</td>
+<td>代码检索专用，专为代码理解和检索设计，号称“代码检索新王”。</td>
+</tr>
+<tr>
+<td>gte-Qwen2-7B-instruct</td>
+<td>阿里达摩院</td>
+<td>7B</td>
+<td>3584</td>
+<td>8K</td>
+<td>优秀 (62.51分)</td>
+<td>阿里上一个世代的代表作，性能依然强劲且成熟稳定。</td>
+</tr>
+<tr>
+<td>Gemini Embedding 2</td>
+<td>Google DeepMind</td>
+<td>未公开<br/></td>
+<td>-</td>
+<td>-</td>
+<td>MMTEB 69.9分 (纯文本)</td>
+<td>谷歌官方多模态王牌。原生支持文本、图像、视频、音频的统一向量化，多模态检索能力最强。</td>
+</tr>
+<tr>
+<td>OpenAI text-embedding-3-large</td>
+<td>OpenAI</td>
+<td>-</td>
+<td>3072</td>
+<td>8K</td>
+<td>MTEB约64.8分</td>
+<td>商业API首选，性能强大且稳定，按量付费，适合不想自己部署、追求省心的团队。</td>
+</tr>
+</tbody>
+</table>
+<p>其中的开源模型我们可以本地部署，也可以使用模型平台提供的服务。</p>
+<p>LangChain支持多种Embedding模型平台，你可以自由选择：</p>
+<table>
+<thead>
+<tr>
+<th>模型</th>
+<th>提供方</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>OpenAIEmbeddings</code></td>
+<td>OpenAI</td>
+</tr>
+<tr>
+<td><code>DashScopeEmbeddings</code></td>
+<td>阿里云百炼</td>
+</tr>
+<tr>
+<td><code>HuggingFaceEmbeddings</code></td>
+<td>本地开源模型</td>
+</tr>
+<tr>
+<td><code>OllamaEmbeddings</code></td>
+<td>本地开源模型</td>
+</tr>
+</tbody>
+</table>
+<p>更多LangChain支持的向量模型参考官方文档：https://docs.langchain.com/oss/python/integrations/embeddings</p>
+<p><strong>注意</strong>：</p>
+<p>生产中本地模型通常采用vLLM部署，不过由于vLLM只支持Linux系统，所以我们就不用了，本地暂时用Ollama代替。</p>
+<h4 id="api">基础API</h4>
+<p>为了便于开发，降低学习成本，LangChain提供了向量化模型的统一接口<code>Embeddings</code>，并且提供了向量化的两个核心方法：</p>
+<pre><code class="language-Python">class Embeddings(ABC):
+    *"""Interface for embedding models."""*
+
+*    *@abstractmethod
+    def embed_documents(self, texts: list[str]) -&gt; list[list[float]]:
+        *"""Embed search docs.*
+
+*        Args:*
+*            texts: List of text to embed.*
+
+*        Returns:*
+*            List of embeddings.*
+*        """*
+
+*    *@abstractmethod
+    def embed_query(self, text: str) -&gt; list[float]:
+        *"""Embed query text.*
+
+*        Args:*
+*            text: Text to embed.*
+
+*        Returns:*
+*            Embedding.*
+*        """*
+</code></pre>
+<p>其中：</p>
+<ul>
+<li>
+<p><code>embed_query</code>：问题向量化函数，一次处理一个字符串</p>
+<ul>
+<li>
+<p>参数：接收一个字符串（一个问题）</p>
+</li>
+<li>
+<p>返回值：一个浮点数数组（多维向量）</p>
+</li>
+</ul>
+</li>
+<li>
+<p><code>embed_documents</code>：是文档向量化函数，一次处理多个字符串</p>
+<ul>
+<li>
+<p>参数：接收一个字符串列表（一批文档片段）</p>
+</li>
+<li>
+<p>返回值：一个浮点数数组的列表（多个多维向量）</p>
+</li>
+</ul>
+</li>
+</ul>
+<p>后续学习的所有向量模型，都具备这两个函数，操作方式也都统一。</p>
+<h2 id="_1">相关资料</h2>
+<ul>
+<li><a href="../../../%E8%A1%A5%E5%85%85%E8%B5%84%E6%96%99/%E6%9E%84%E5%BB%BA%E7%9F%A5%E8%AF%86%E5%BA%93%EF%BC%88%E6%97%A7%EF%BC%89.html">构建知识库（旧）</a></li>
+</ul>
+<!-- 参考与补漏：本次仅迁移上述飞书导出原文，不额外进行课程知识补写或学习完成判定。 --></main></body></html>

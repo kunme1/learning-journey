@@ -1,0 +1,855 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>黑马 LangChain + LangGraph 学习目录</title><style>body{margin:0;background:#f3f5f9;color:#243146;font:17px/1.85 system-ui,"Microsoft YaHei",sans-serif}main{max-width:1080px;margin:28px auto;padding:34px 42px;background:white;border-radius:12px}h1,h2,h3,h4{line-height:1.45;color:#142b47}h2{border-bottom:1px solid #dde4ee;padding-bottom:8px;margin-top:2em}a{color:#155fb8;overflow-wrap:anywhere}table{border-collapse:collapse;display:block;overflow:auto;margin:20px 0}td,th{border:1px solid #d6deea;padding:9px 14px;min-width:70px;text-align:left}th{background:#edf3fa}pre{background:#172335;color:#edf3ff;border-radius:8px;padding:18px;overflow:auto;font:14px/1.65 Consolas,monospace}code{font-family:Consolas,monospace}img{max-width:100%;height:auto}blockquote{border-left:4px solid #779bc8;background:#eef4fc;padding:10px 18px;margin:18px 0}li{margin:5px 0}nav{font-size:15px} @media(max-width:700px){main{margin:0;padding:20px;border-radius:0}body{font-size:16px}}</style></head><body><main><nav><a href="%E9%A3%9E%E4%B9%A6%E8%B5%84%E6%96%99%E5%AF%BC%E5%85%A5%E7%B4%A2%E5%BC%95.html">课程导入索引</a> · <a href="README.md">Markdown 源文件</a></nav><h1 id="langchain-langgraph">黑马 LangChain + LangGraph 学习目录</h1>
+<p>课程：黑马程序员2026最新版LangChain+LangGraph开发实战全套视频课程，从Agent开发，到LangSmith的监控、调试、评估一套搞定</p>
+<p>根据用户提供的目录建档，共 87 节（00—86），视频总时长 22 小时 30 分 02 秒。2026-12-03 已将用户下载的飞书课程资料填入 84 节笔记，另存 9 份补充资料；00、28、86 暂缺对应正文，保留标题占位。资料导入不代表已观看或掌握。</p>
+<p>沿用之前的分组与命名：<code>p编号 模块名 / 起止课号 主题 / 课号 标题 / 同名.md、同名.py</code>。独立课节直接放在模块下；Python 练习文件保持原样。每份已填入笔记配有同名 HTML 阅读版。</p>
+<p>资料入口：<a href="%E9%A3%9E%E4%B9%A6%E8%B5%84%E6%96%99%E5%AF%BC%E5%85%A5%E7%B4%A2%E5%BC%95.html">逐课导入索引</a> · <a href="飞书资料导入索引.html">HTML 阅读版</a>。索引列有每课来源、目录外补充、原件归档和校验结果。</p>
+<h2 id="p0">p0 课程介绍</h2>
+<table>
+<thead>
+<tr>
+<th>课节</th>
+<th>时长</th>
+<th>笔记</th>
+<th>练习</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>00 课程介绍</td>
+<td>07:06</td>
+<td><a href="p0%20%E8%AF%BE%E7%A8%8B%E4%BB%8B%E7%BB%8D/00%20%E8%AF%BE%E7%A8%8B%E4%BB%8B%E7%BB%8D/00%20%E8%AF%BE%E7%A8%8B%E4%BB%8B%E7%BB%8D.md">Markdown</a></td>
+<td><a href="p0%20%E8%AF%BE%E7%A8%8B%E4%BB%8B%E7%BB%8D/00%20%E8%AF%BE%E7%A8%8B%E4%BB%8B%E7%BB%8D/00%20%E8%AF%BE%E7%A8%8B%E4%BB%8B%E7%BB%8D.py">Python</a></td>
+</tr>
+</tbody>
+</table>
+<h2 id="p1-ai">p1 AI通识与基础</h2>
+<h3 id="01-04-ai">01-04 AI基础</h3>
+<table>
+<thead>
+<tr>
+<th>课节</th>
+<th>时长</th>
+<th>笔记</th>
+<th>练习</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>01 认识人工智能</td>
+<td>04:57</td>
+<td><a href="p1%20AI%E9%80%9A%E8%AF%86%E4%B8%8E%E5%9F%BA%E7%A1%80/01-04%20AI%E5%9F%BA%E7%A1%80/01%20%E8%AE%A4%E8%AF%86%E4%BA%BA%E5%B7%A5%E6%99%BA%E8%83%BD/01%20%E8%AE%A4%E8%AF%86%E4%BA%BA%E5%B7%A5%E6%99%BA%E8%83%BD.html">Markdown</a></td>
+<td><a href="p1%20AI%E9%80%9A%E8%AF%86%E4%B8%8E%E5%9F%BA%E7%A1%80/01-04%20AI%E5%9F%BA%E7%A1%80/01%20%E8%AE%A4%E8%AF%86%E4%BA%BA%E5%B7%A5%E6%99%BA%E8%83%BD/01%20%E8%AE%A4%E8%AF%86%E4%BA%BA%E5%B7%A5%E6%99%BA%E8%83%BD.py">Python</a></td>
+</tr>
+<tr>
+<td>02 神经网络原理</td>
+<td>16:15</td>
+<td><a href="p1%20AI%E9%80%9A%E8%AF%86%E4%B8%8E%E5%9F%BA%E7%A1%80/01-04%20AI%E5%9F%BA%E7%A1%80/02%20%E7%A5%9E%E7%BB%8F%E7%BD%91%E7%BB%9C%E5%8E%9F%E7%90%86/02%20%E7%A5%9E%E7%BB%8F%E7%BD%91%E7%BB%9C%E5%8E%9F%E7%90%86.html">Markdown</a></td>
+<td><a href="p1%20AI%E9%80%9A%E8%AF%86%E4%B8%8E%E5%9F%BA%E7%A1%80/01-04%20AI%E5%9F%BA%E7%A1%80/02%20%E7%A5%9E%E7%BB%8F%E7%BD%91%E7%BB%9C%E5%8E%9F%E7%90%86/02%20%E7%A5%9E%E7%BB%8F%E7%BD%91%E7%BB%9C%E5%8E%9F%E7%90%86.py">Python</a></td>
+</tr>
+<tr>
+<td>03 大语言模型</td>
+<td>22:43</td>
+<td><a href="p1%20AI%E9%80%9A%E8%AF%86%E4%B8%8E%E5%9F%BA%E7%A1%80/01-04%20AI%E5%9F%BA%E7%A1%80/03%20%E5%A4%A7%E8%AF%AD%E8%A8%80%E6%A8%A1%E5%9E%8B/03%20%E5%A4%A7%E8%AF%AD%E8%A8%80%E6%A8%A1%E5%9E%8B.html">Markdown</a></td>
+<td><a href="p1%20AI%E9%80%9A%E8%AF%86%E4%B8%8E%E5%9F%BA%E7%A1%80/01-04%20AI%E5%9F%BA%E7%A1%80/03%20%E5%A4%A7%E8%AF%AD%E8%A8%80%E6%A8%A1%E5%9E%8B/03%20%E5%A4%A7%E8%AF%AD%E8%A8%80%E6%A8%A1%E5%9E%8B.py">Python</a></td>
+</tr>
+<tr>
+<td>04 大模型应用</td>
+<td>12:33</td>
+<td><a href="p1%20AI%E9%80%9A%E8%AF%86%E4%B8%8E%E5%9F%BA%E7%A1%80/01-04%20AI%E5%9F%BA%E7%A1%80/04%20%E5%A4%A7%E6%A8%A1%E5%9E%8B%E5%BA%94%E7%94%A8/04%20%E5%A4%A7%E6%A8%A1%E5%9E%8B%E5%BA%94%E7%94%A8.html">Markdown</a></td>
+<td><a href="p1%20AI%E9%80%9A%E8%AF%86%E4%B8%8E%E5%9F%BA%E7%A1%80/01-04%20AI%E5%9F%BA%E7%A1%80/04%20%E5%A4%A7%E6%A8%A1%E5%9E%8B%E5%BA%94%E7%94%A8/04%20%E5%A4%A7%E6%A8%A1%E5%9E%8B%E5%BA%94%E7%94%A8.py">Python</a></td>
+</tr>
+</tbody>
+</table>
+<h3 id="05-08">05-08 大模型服务</h3>
+<table>
+<thead>
+<tr>
+<th>课节</th>
+<th>时长</th>
+<th>笔记</th>
+<th>练习</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>05 大模型服务</td>
+<td>05:53</td>
+<td><a href="p1%20AI%E9%80%9A%E8%AF%86%E4%B8%8E%E5%9F%BA%E7%A1%80/05-08%20%E5%A4%A7%E6%A8%A1%E5%9E%8B%E6%9C%8D%E5%8A%A1/05%20%E5%A4%A7%E6%A8%A1%E5%9E%8B%E6%9C%8D%E5%8A%A1/05%20%E5%A4%A7%E6%A8%A1%E5%9E%8B%E6%9C%8D%E5%8A%A1.html">Markdown</a></td>
+<td><a href="p1%20AI%E9%80%9A%E8%AF%86%E4%B8%8E%E5%9F%BA%E7%A1%80/05-08%20%E5%A4%A7%E6%A8%A1%E5%9E%8B%E6%9C%8D%E5%8A%A1/05%20%E5%A4%A7%E6%A8%A1%E5%9E%8B%E6%9C%8D%E5%8A%A1/05%20%E5%A4%A7%E6%A8%A1%E5%9E%8B%E6%9C%8D%E5%8A%A1.py">Python</a></td>
+</tr>
+<tr>
+<td>06 注册DeepSeek</td>
+<td>07:27</td>
+<td><a href="p1%20AI%E9%80%9A%E8%AF%86%E4%B8%8E%E5%9F%BA%E7%A1%80/05-08%20%E5%A4%A7%E6%A8%A1%E5%9E%8B%E6%9C%8D%E5%8A%A1/06%20%E6%B3%A8%E5%86%8CDeepSeek/06%20%E6%B3%A8%E5%86%8CDeepSeek.html">Markdown</a></td>
+<td><a href="p1%20AI%E9%80%9A%E8%AF%86%E4%B8%8E%E5%9F%BA%E7%A1%80/05-08%20%E5%A4%A7%E6%A8%A1%E5%9E%8B%E6%9C%8D%E5%8A%A1/06%20%E6%B3%A8%E5%86%8CDeepSeek/06%20%E6%B3%A8%E5%86%8CDeepSeek.py">Python</a></td>
+</tr>
+<tr>
+<td>07 注册阿里云百炼</td>
+<td>07:10</td>
+<td><a href="p1%20AI%E9%80%9A%E8%AF%86%E4%B8%8E%E5%9F%BA%E7%A1%80/05-08%20%E5%A4%A7%E6%A8%A1%E5%9E%8B%E6%9C%8D%E5%8A%A1/07%20%E6%B3%A8%E5%86%8C%E9%98%BF%E9%87%8C%E4%BA%91%E7%99%BE%E7%82%BC/07%20%E6%B3%A8%E5%86%8C%E9%98%BF%E9%87%8C%E4%BA%91%E7%99%BE%E7%82%BC.html">Markdown</a></td>
+<td><a href="p1%20AI%E9%80%9A%E8%AF%86%E4%B8%8E%E5%9F%BA%E7%A1%80/05-08%20%E5%A4%A7%E6%A8%A1%E5%9E%8B%E6%9C%8D%E5%8A%A1/07%20%E6%B3%A8%E5%86%8C%E9%98%BF%E9%87%8C%E4%BA%91%E7%99%BE%E7%82%BC/07%20%E6%B3%A8%E5%86%8C%E9%98%BF%E9%87%8C%E4%BA%91%E7%99%BE%E7%82%BC.py">Python</a></td>
+</tr>
+<tr>
+<td>08 Ollama</td>
+<td>15:54</td>
+<td><a href="p1%20AI%E9%80%9A%E8%AF%86%E4%B8%8E%E5%9F%BA%E7%A1%80/05-08%20%E5%A4%A7%E6%A8%A1%E5%9E%8B%E6%9C%8D%E5%8A%A1/08%20Ollama/08%20Ollama.html">Markdown</a></td>
+<td><a href="p1%20AI%E9%80%9A%E8%AF%86%E4%B8%8E%E5%9F%BA%E7%A1%80/05-08%20%E5%A4%A7%E6%A8%A1%E5%9E%8B%E6%9C%8D%E5%8A%A1/08%20Ollama/08%20Ollama.py">Python</a></td>
+</tr>
+</tbody>
+</table>
+<h3 id="09-12-api">09-12 大模型API</h3>
+<table>
+<thead>
+<tr>
+<th>课节</th>
+<th>时长</th>
+<th>笔记</th>
+<th>练习</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>09 接口规范</td>
+<td>18:23</td>
+<td><a href="p1%20AI%E9%80%9A%E8%AF%86%E4%B8%8E%E5%9F%BA%E7%A1%80/09-12%20%E5%A4%A7%E6%A8%A1%E5%9E%8BAPI/09%20%E6%8E%A5%E5%8F%A3%E8%A7%84%E8%8C%83/09%20%E6%8E%A5%E5%8F%A3%E8%A7%84%E8%8C%83.html">Markdown</a></td>
+<td><a href="p1%20AI%E9%80%9A%E8%AF%86%E4%B8%8E%E5%9F%BA%E7%A1%80/09-12%20%E5%A4%A7%E6%A8%A1%E5%9E%8BAPI/09%20%E6%8E%A5%E5%8F%A3%E8%A7%84%E8%8C%83/09%20%E6%8E%A5%E5%8F%A3%E8%A7%84%E8%8C%83.py">Python</a></td>
+</tr>
+<tr>
+<td>10 会话记忆</td>
+<td>08:33</td>
+<td><a href="p1%20AI%E9%80%9A%E8%AF%86%E4%B8%8E%E5%9F%BA%E7%A1%80/09-12%20%E5%A4%A7%E6%A8%A1%E5%9E%8BAPI/10%20%E4%BC%9A%E8%AF%9D%E8%AE%B0%E5%BF%86/10%20%E4%BC%9A%E8%AF%9D%E8%AE%B0%E5%BF%86.html">Markdown</a></td>
+<td><a href="p1%20AI%E9%80%9A%E8%AF%86%E4%B8%8E%E5%9F%BA%E7%A1%80/09-12%20%E5%A4%A7%E6%A8%A1%E5%9E%8BAPI/10%20%E4%BC%9A%E8%AF%9D%E8%AE%B0%E5%BF%86/10%20%E4%BC%9A%E8%AF%9D%E8%AE%B0%E5%BF%86.py">Python</a></td>
+</tr>
+<tr>
+<td>11 开发环境</td>
+<td>12:53</td>
+<td><a href="p1%20AI%E9%80%9A%E8%AF%86%E4%B8%8E%E5%9F%BA%E7%A1%80/09-12%20%E5%A4%A7%E6%A8%A1%E5%9E%8BAPI/11%20%E5%BC%80%E5%8F%91%E7%8E%AF%E5%A2%83/11%20%E5%BC%80%E5%8F%91%E7%8E%AF%E5%A2%83.html">Markdown</a></td>
+<td><a href="p1%20AI%E9%80%9A%E8%AF%86%E4%B8%8E%E5%9F%BA%E7%A1%80/09-12%20%E5%A4%A7%E6%A8%A1%E5%9E%8BAPI/11%20%E5%BC%80%E5%8F%91%E7%8E%AF%E5%A2%83/11%20%E5%BC%80%E5%8F%91%E7%8E%AF%E5%A2%83.py">Python</a></td>
+</tr>
+<tr>
+<td>12 编程调用大模型</td>
+<td>17:59</td>
+<td><a href="p1%20AI%E9%80%9A%E8%AF%86%E4%B8%8E%E5%9F%BA%E7%A1%80/09-12%20%E5%A4%A7%E6%A8%A1%E5%9E%8BAPI/12%20%E7%BC%96%E7%A8%8B%E8%B0%83%E7%94%A8%E5%A4%A7%E6%A8%A1%E5%9E%8B/12%20%E7%BC%96%E7%A8%8B%E8%B0%83%E7%94%A8%E5%A4%A7%E6%A8%A1%E5%9E%8B.html">Markdown</a></td>
+<td><a href="p1%20AI%E9%80%9A%E8%AF%86%E4%B8%8E%E5%9F%BA%E7%A1%80/09-12%20%E5%A4%A7%E6%A8%A1%E5%9E%8BAPI/12%20%E7%BC%96%E7%A8%8B%E8%B0%83%E7%94%A8%E5%A4%A7%E6%A8%A1%E5%9E%8B/12%20%E7%BC%96%E7%A8%8B%E8%B0%83%E7%94%A8%E5%A4%A7%E6%A8%A1%E5%9E%8B.py">Python</a></td>
+</tr>
+</tbody>
+</table>
+<h2 id="p2-langchain">p2 LangChain入门</h2>
+<h3 id="13-20">13-20 基础与工具</h3>
+<table>
+<thead>
+<tr>
+<th>课节</th>
+<th>时长</th>
+<th>笔记</th>
+<th>练习</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>13 认识LangChain</td>
+<td>12:52</td>
+<td><a href="p2%20LangChain%E5%85%A5%E9%97%A8/13-20%20%E5%9F%BA%E7%A1%80%E4%B8%8E%E5%B7%A5%E5%85%B7/13%20%E8%AE%A4%E8%AF%86LangChain/13%20%E8%AE%A4%E8%AF%86LangChain.html">Markdown</a></td>
+<td><a href="p2%20LangChain%E5%85%A5%E9%97%A8/13-20%20%E5%9F%BA%E7%A1%80%E4%B8%8E%E5%B7%A5%E5%85%B7/13%20%E8%AE%A4%E8%AF%86LangChain/13%20%E8%AE%A4%E8%AF%86LangChain.py">Python</a></td>
+</tr>
+<tr>
+<td>14 快速入门和Agent原理</td>
+<td>22:46</td>
+<td><a href="p2%20LangChain%E5%85%A5%E9%97%A8/13-20%20%E5%9F%BA%E7%A1%80%E4%B8%8E%E5%B7%A5%E5%85%B7/14%20%E5%BF%AB%E9%80%9F%E5%85%A5%E9%97%A8%E5%92%8CAgent%E5%8E%9F%E7%90%86/14%20%E5%BF%AB%E9%80%9F%E5%85%A5%E9%97%A8%E5%92%8CAgent%E5%8E%9F%E7%90%86.html">Markdown</a></td>
+<td><a href="p2%20LangChain%E5%85%A5%E9%97%A8/13-20%20%E5%9F%BA%E7%A1%80%E4%B8%8E%E5%B7%A5%E5%85%B7/14%20%E5%BF%AB%E9%80%9F%E5%85%A5%E9%97%A8%E5%92%8CAgent%E5%8E%9F%E7%90%86/14%20%E5%BF%AB%E9%80%9F%E5%85%A5%E9%97%A8%E5%92%8CAgent%E5%8E%9F%E7%90%86.py">Python</a></td>
+</tr>
+<tr>
+<td>15 初始化模型</td>
+<td>18:58</td>
+<td><a href="p2%20LangChain%E5%85%A5%E9%97%A8/13-20%20%E5%9F%BA%E7%A1%80%E4%B8%8E%E5%B7%A5%E5%85%B7/15%20%E5%88%9D%E5%A7%8B%E5%8C%96%E6%A8%A1%E5%9E%8B/15%20%E5%88%9D%E5%A7%8B%E5%8C%96%E6%A8%A1%E5%9E%8B.html">Markdown</a></td>
+<td><a href="p2%20LangChain%E5%85%A5%E9%97%A8/13-20%20%E5%9F%BA%E7%A1%80%E4%B8%8E%E5%B7%A5%E5%85%B7/15%20%E5%88%9D%E5%A7%8B%E5%8C%96%E6%A8%A1%E5%9E%8B/15%20%E5%88%9D%E5%A7%8B%E5%8C%96%E6%A8%A1%E5%9E%8B.py">Python</a></td>
+</tr>
+<tr>
+<td>16 模型-调用模型</td>
+<td>17:23</td>
+<td><a href="p2%20LangChain%E5%85%A5%E9%97%A8/13-20%20%E5%9F%BA%E7%A1%80%E4%B8%8E%E5%B7%A5%E5%85%B7/16%20%E6%A8%A1%E5%9E%8B-%E8%B0%83%E7%94%A8%E6%A8%A1%E5%9E%8B/16%20%E6%A8%A1%E5%9E%8B-%E8%B0%83%E7%94%A8%E6%A8%A1%E5%9E%8B.html">Markdown</a></td>
+<td><a href="p2%20LangChain%E5%85%A5%E9%97%A8/13-20%20%E5%9F%BA%E7%A1%80%E4%B8%8E%E5%B7%A5%E5%85%B7/16%20%E6%A8%A1%E5%9E%8B-%E8%B0%83%E7%94%A8%E6%A8%A1%E5%9E%8B/16%20%E6%A8%A1%E5%9E%8B-%E8%B0%83%E7%94%A8%E6%A8%A1%E5%9E%8B.py">Python</a></td>
+</tr>
+<tr>
+<td>17 消息（Message）</td>
+<td>24:48</td>
+<td><a href="p2%20LangChain%E5%85%A5%E9%97%A8/13-20%20%E5%9F%BA%E7%A1%80%E4%B8%8E%E5%B7%A5%E5%85%B7/17%20%E6%B6%88%E6%81%AF%EF%BC%88Message%EF%BC%89/17%20%E6%B6%88%E6%81%AF%EF%BC%88Message%EF%BC%89.html">Markdown</a></td>
+<td><a href="p2%20LangChain%E5%85%A5%E9%97%A8/13-20%20%E5%9F%BA%E7%A1%80%E4%B8%8E%E5%B7%A5%E5%85%B7/17%20%E6%B6%88%E6%81%AF%EF%BC%88Message%EF%BC%89/17%20%E6%B6%88%E6%81%AF%EF%BC%88Message%EF%BC%89.py">Python</a></td>
+</tr>
+<tr>
+<td>18 提示词工程</td>
+<td>20:17</td>
+<td><a href="p2%20LangChain%E5%85%A5%E9%97%A8/13-20%20%E5%9F%BA%E7%A1%80%E4%B8%8E%E5%B7%A5%E5%85%B7/18%20%E6%8F%90%E7%A4%BA%E8%AF%8D%E5%B7%A5%E7%A8%8B/18%20%E6%8F%90%E7%A4%BA%E8%AF%8D%E5%B7%A5%E7%A8%8B.html">Markdown</a></td>
+<td><a href="p2%20LangChain%E5%85%A5%E9%97%A8/13-20%20%E5%9F%BA%E7%A1%80%E4%B8%8E%E5%B7%A5%E5%85%B7/18%20%E6%8F%90%E7%A4%BA%E8%AF%8D%E5%B7%A5%E7%A8%8B/18%20%E6%8F%90%E7%A4%BA%E8%AF%8D%E5%B7%A5%E7%A8%8B.py">Python</a></td>
+</tr>
+<tr>
+<td>19 工具（Tools）</td>
+<td>23:34</td>
+<td><a href="p2%20LangChain%E5%85%A5%E9%97%A8/13-20%20%E5%9F%BA%E7%A1%80%E4%B8%8E%E5%B7%A5%E5%85%B7/19%20%E5%B7%A5%E5%85%B7%EF%BC%88Tools%EF%BC%89/19%20%E5%B7%A5%E5%85%B7%EF%BC%88Tools%EF%BC%89.html">Markdown</a></td>
+<td><a href="p2%20LangChain%E5%85%A5%E9%97%A8/13-20%20%E5%9F%BA%E7%A1%80%E4%B8%8E%E5%B7%A5%E5%85%B7/19%20%E5%B7%A5%E5%85%B7%EF%BC%88Tools%EF%BC%89/19%20%E5%B7%A5%E5%85%B7%EF%BC%88Tools%EF%BC%89.py">Python</a></td>
+</tr>
+<tr>
+<td>20 预定义工具Tavily</td>
+<td>16:31</td>
+<td><a href="p2%20LangChain%E5%85%A5%E9%97%A8/13-20%20%E5%9F%BA%E7%A1%80%E4%B8%8E%E5%B7%A5%E5%85%B7/20%20%E9%A2%84%E5%AE%9A%E4%B9%89%E5%B7%A5%E5%85%B7Tavily/20%20%E9%A2%84%E5%AE%9A%E4%B9%89%E5%B7%A5%E5%85%B7Tavily.html">Markdown</a></td>
+<td><a href="p2%20LangChain%E5%85%A5%E9%97%A8/13-20%20%E5%9F%BA%E7%A1%80%E4%B8%8E%E5%B7%A5%E5%85%B7/20%20%E9%A2%84%E5%AE%9A%E4%B9%89%E5%B7%A5%E5%85%B7Tavily/20%20%E9%A2%84%E5%AE%9A%E4%B9%89%E5%B7%A5%E5%85%B7Tavily.py">Python</a></td>
+</tr>
+</tbody>
+</table>
+<h3 id="21-23">21-23 记忆管理</h3>
+<table>
+<thead>
+<tr>
+<th>课节</th>
+<th>时长</th>
+<th>笔记</th>
+<th>练习</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>21 短期记忆</td>
+<td>16:07</td>
+<td><a href="p2%20LangChain%E5%85%A5%E9%97%A8/21-23%20%E8%AE%B0%E5%BF%86%E7%AE%A1%E7%90%86/21%20%E7%9F%AD%E6%9C%9F%E8%AE%B0%E5%BF%86/21%20%E7%9F%AD%E6%9C%9F%E8%AE%B0%E5%BF%86.html">Markdown</a></td>
+<td><a href="p2%20LangChain%E5%85%A5%E9%97%A8/21-23%20%E8%AE%B0%E5%BF%86%E7%AE%A1%E7%90%86/21%20%E7%9F%AD%E6%9C%9F%E8%AE%B0%E5%BF%86/21%20%E7%9F%AD%E6%9C%9F%E8%AE%B0%E5%BF%86.py">Python</a></td>
+</tr>
+<tr>
+<td>22 短期记忆-持久存储</td>
+<td>11:43</td>
+<td><a href="p2%20LangChain%E5%85%A5%E9%97%A8/21-23%20%E8%AE%B0%E5%BF%86%E7%AE%A1%E7%90%86/22%20%E7%9F%AD%E6%9C%9F%E8%AE%B0%E5%BF%86-%E6%8C%81%E4%B9%85%E5%AD%98%E5%82%A8/22%20%E7%9F%AD%E6%9C%9F%E8%AE%B0%E5%BF%86-%E6%8C%81%E4%B9%85%E5%AD%98%E5%82%A8.html">Markdown</a></td>
+<td><a href="p2%20LangChain%E5%85%A5%E9%97%A8/21-23%20%E8%AE%B0%E5%BF%86%E7%AE%A1%E7%90%86/22%20%E7%9F%AD%E6%9C%9F%E8%AE%B0%E5%BF%86-%E6%8C%81%E4%B9%85%E5%AD%98%E5%82%A8/22%20%E7%9F%AD%E6%9C%9F%E8%AE%B0%E5%BF%86-%E6%8C%81%E4%B9%85%E5%AD%98%E5%82%A8.py">Python</a></td>
+</tr>
+<tr>
+<td>23 记忆管理策略</td>
+<td>17:49</td>
+<td><a href="p2%20LangChain%E5%85%A5%E9%97%A8/21-23%20%E8%AE%B0%E5%BF%86%E7%AE%A1%E7%90%86/23%20%E8%AE%B0%E5%BF%86%E7%AE%A1%E7%90%86%E7%AD%96%E7%95%A5/23%20%E8%AE%B0%E5%BF%86%E7%AE%A1%E7%90%86%E7%AD%96%E7%95%A5.html">Markdown</a></td>
+<td><a href="p2%20LangChain%E5%85%A5%E9%97%A8/21-23%20%E8%AE%B0%E5%BF%86%E7%AE%A1%E7%90%86/23%20%E8%AE%B0%E5%BF%86%E7%AE%A1%E7%90%86%E7%AD%96%E7%95%A5/23%20%E8%AE%B0%E5%BF%86%E7%AE%A1%E7%90%86%E7%AD%96%E7%95%A5.py">Python</a></td>
+</tr>
+</tbody>
+</table>
+<h3 id="24-27-ai">24-27 AI私厨实战</h3>
+<table>
+<thead>
+<tr>
+<th>课节</th>
+<th>时长</th>
+<th>笔记</th>
+<th>练习</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>24 需求分析与功能验证</td>
+<td>14:39</td>
+<td><a href="p2%20LangChain%E5%85%A5%E9%97%A8/24-27%20AI%E7%A7%81%E5%8E%A8%E5%AE%9E%E6%88%98/24%20%E9%9C%80%E6%B1%82%E5%88%86%E6%9E%90%E4%B8%8E%E5%8A%9F%E8%83%BD%E9%AA%8C%E8%AF%81/24%20%E9%9C%80%E6%B1%82%E5%88%86%E6%9E%90%E4%B8%8E%E5%8A%9F%E8%83%BD%E9%AA%8C%E8%AF%81.html">Markdown</a></td>
+<td><a href="p2%20LangChain%E5%85%A5%E9%97%A8/24-27%20AI%E7%A7%81%E5%8E%A8%E5%AE%9E%E6%88%98/24%20%E9%9C%80%E6%B1%82%E5%88%86%E6%9E%90%E4%B8%8E%E5%8A%9F%E8%83%BD%E9%AA%8C%E8%AF%81/24%20%E9%9C%80%E6%B1%82%E5%88%86%E6%9E%90%E4%B8%8E%E5%8A%9F%E8%83%BD%E9%AA%8C%E8%AF%81.py">Python</a></td>
+</tr>
+<tr>
+<td>25 对接LangSmith</td>
+<td>20:09</td>
+<td><a href="p2%20LangChain%E5%85%A5%E9%97%A8/24-27%20AI%E7%A7%81%E5%8E%A8%E5%AE%9E%E6%88%98/25%20%E5%AF%B9%E6%8E%A5LangSmith/25%20%E5%AF%B9%E6%8E%A5LangSmith.html">Markdown</a></td>
+<td><a href="p2%20LangChain%E5%85%A5%E9%97%A8/24-27%20AI%E7%A7%81%E5%8E%A8%E5%AE%9E%E6%88%98/25%20%E5%AF%B9%E6%8E%A5LangSmith/25%20%E5%AF%B9%E6%8E%A5LangSmith.py">Python</a></td>
+</tr>
+<tr>
+<td>26 搭建服务端并对接OSS</td>
+<td>20:10</td>
+<td><a href="p2%20LangChain%E5%85%A5%E9%97%A8/24-27%20AI%E7%A7%81%E5%8E%A8%E5%AE%9E%E6%88%98/26%20%E6%90%AD%E5%BB%BA%E6%9C%8D%E5%8A%A1%E7%AB%AF%E5%B9%B6%E5%AF%B9%E6%8E%A5OSS/26%20%E6%90%AD%E5%BB%BA%E6%9C%8D%E5%8A%A1%E7%AB%AF%E5%B9%B6%E5%AF%B9%E6%8E%A5OSS.html">Markdown</a></td>
+<td><a href="p2%20LangChain%E5%85%A5%E9%97%A8/24-27%20AI%E7%A7%81%E5%8E%A8%E5%AE%9E%E6%88%98/26%20%E6%90%AD%E5%BB%BA%E6%9C%8D%E5%8A%A1%E7%AB%AF%E5%B9%B6%E5%AF%B9%E6%8E%A5OSS/26%20%E6%90%AD%E5%BB%BA%E6%9C%8D%E5%8A%A1%E7%AB%AF%E5%B9%B6%E5%AF%B9%E6%8E%A5OSS.py">Python</a></td>
+</tr>
+<tr>
+<td>27 完成Agent开发</td>
+<td>22:51</td>
+<td><a href="p2%20LangChain%E5%85%A5%E9%97%A8/24-27%20AI%E7%A7%81%E5%8E%A8%E5%AE%9E%E6%88%98/27%20%E5%AE%8C%E6%88%90Agent%E5%BC%80%E5%8F%91/27%20%E5%AE%8C%E6%88%90Agent%E5%BC%80%E5%8F%91.html">Markdown</a></td>
+<td><a href="p2%20LangChain%E5%85%A5%E9%97%A8/24-27%20AI%E7%A7%81%E5%8E%A8%E5%AE%9E%E6%88%98/27%20%E5%AE%8C%E6%88%90Agent%E5%BC%80%E5%8F%91/27%20%E5%AE%8C%E6%88%90Agent%E5%BC%80%E5%8F%91.py">Python</a></td>
+</tr>
+</tbody>
+</table>
+<h2 id="p3-agent">p3 Agent进阶</h2>
+<table>
+<thead>
+<tr>
+<th>课节</th>
+<th>时长</th>
+<th>笔记</th>
+<th>练习</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>28 版本升级</td>
+<td>14:31</td>
+<td><a href="p3%20Agent%E8%BF%9B%E9%98%B6/28%20%E7%89%88%E6%9C%AC%E5%8D%87%E7%BA%A7/28%20%E7%89%88%E6%9C%AC%E5%8D%87%E7%BA%A7.md">Markdown</a></td>
+<td><a href="p3%20Agent%E8%BF%9B%E9%98%B6/28%20%E7%89%88%E6%9C%AC%E5%8D%87%E7%BA%A7/28%20%E7%89%88%E6%9C%AC%E5%8D%87%E7%BA%A7.py">Python</a></td>
+</tr>
+</tbody>
+</table>
+<h3 id="29-31-runtime">29-31 Runtime</h3>
+<table>
+<thead>
+<tr>
+<th>课节</th>
+<th>时长</th>
+<th>笔记</th>
+<th>练习</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>29 Context</td>
+<td>23:57</td>
+<td><a href="p3%20Agent%E8%BF%9B%E9%98%B6/29-31%20Runtime/29%20Context/29%20Context.html">Markdown</a></td>
+<td><a href="p3%20Agent%E8%BF%9B%E9%98%B6/29-31%20Runtime/29%20Context/29%20Context.py">Python</a></td>
+</tr>
+<tr>
+<td>30 State</td>
+<td>25:27</td>
+<td><a href="p3%20Agent%E8%BF%9B%E9%98%B6/29-31%20Runtime/30%20State/30%20State.html">Markdown</a></td>
+<td><a href="p3%20Agent%E8%BF%9B%E9%98%B6/29-31%20Runtime/30%20State/30%20State.py">Python</a></td>
+</tr>
+<tr>
+<td>31 Store</td>
+<td>28:38</td>
+<td><a href="p3%20Agent%E8%BF%9B%E9%98%B6/29-31%20Runtime/31%20Store/31%20Store.html">Markdown</a></td>
+<td><a href="p3%20Agent%E8%BF%9B%E9%98%B6/29-31%20Runtime/31%20Store/31%20Store.py">Python</a></td>
+</tr>
+</tbody>
+</table>
+<h3 id="32-37-middleware">32-37 Middleware</h3>
+<table>
+<thead>
+<tr>
+<th>课节</th>
+<th>时长</th>
+<th>笔记</th>
+<th>练习</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>32 什么是Middleware</td>
+<td>08:17</td>
+<td><a href="p3%20Agent%E8%BF%9B%E9%98%B6/32-37%20Middleware/32%20%E4%BB%80%E4%B9%88%E6%98%AFMiddleware/32%20%E4%BB%80%E4%B9%88%E6%98%AFMiddleware.html">Markdown</a></td>
+<td><a href="p3%20Agent%E8%BF%9B%E9%98%B6/32-37%20Middleware/32%20%E4%BB%80%E4%B9%88%E6%98%AFMiddleware/32%20%E4%BB%80%E4%B9%88%E6%98%AFMiddleware.py">Python</a></td>
+</tr>
+<tr>
+<td>33 预定义Middleware</td>
+<td>14:19</td>
+<td><a href="p3%20Agent%E8%BF%9B%E9%98%B6/32-37%20Middleware/33%20%E9%A2%84%E5%AE%9A%E4%B9%89Middleware/33%20%E9%A2%84%E5%AE%9A%E4%B9%89Middleware.html">Markdown</a></td>
+<td><a href="p3%20Agent%E8%BF%9B%E9%98%B6/32-37%20Middleware/33%20%E9%A2%84%E5%AE%9A%E4%B9%89Middleware/33%20%E9%A2%84%E5%AE%9A%E4%B9%89Middleware.py">Python</a></td>
+</tr>
+<tr>
+<td>34 人工审核HITL</td>
+<td>24:39</td>
+<td><a href="p3%20Agent%E8%BF%9B%E9%98%B6/32-37%20Middleware/34%20%E4%BA%BA%E5%B7%A5%E5%AE%A1%E6%A0%B8HITL/34%20%E4%BA%BA%E5%B7%A5%E5%AE%A1%E6%A0%B8HITL.html">Markdown</a></td>
+<td><a href="p3%20Agent%E8%BF%9B%E9%98%B6/32-37%20Middleware/34%20%E4%BA%BA%E5%B7%A5%E5%AE%A1%E6%A0%B8HITL/34%20%E4%BA%BA%E5%B7%A5%E5%AE%A1%E6%A0%B8HITL.py">Python</a></td>
+</tr>
+<tr>
+<td>35 自定义Middleware</td>
+<td>24:09</td>
+<td><a href="p3%20Agent%E8%BF%9B%E9%98%B6/32-37%20Middleware/35%20%E8%87%AA%E5%AE%9A%E4%B9%89Middleware/35%20%E8%87%AA%E5%AE%9A%E4%B9%89Middleware.html">Markdown</a></td>
+<td><a href="p3%20Agent%E8%BF%9B%E9%98%B6/32-37%20Middleware/35%20%E8%87%AA%E5%AE%9A%E4%B9%89Middleware/35%20%E8%87%AA%E5%AE%9A%E4%B9%89Middleware.py">Python</a></td>
+</tr>
+<tr>
+<td>36 动态修改模型请求参数</td>
+<td>12:41</td>
+<td><a href="p3%20Agent%E8%BF%9B%E9%98%B6/32-37%20Middleware/36%20%E5%8A%A8%E6%80%81%E4%BF%AE%E6%94%B9%E6%A8%A1%E5%9E%8B%E8%AF%B7%E6%B1%82%E5%8F%82%E6%95%B0/36%20%E5%8A%A8%E6%80%81%E4%BF%AE%E6%94%B9%E6%A8%A1%E5%9E%8B%E8%AF%B7%E6%B1%82%E5%8F%82%E6%95%B0.html">Markdown</a></td>
+<td><a href="p3%20Agent%E8%BF%9B%E9%98%B6/32-37%20Middleware/36%20%E5%8A%A8%E6%80%81%E4%BF%AE%E6%94%B9%E6%A8%A1%E5%9E%8B%E8%AF%B7%E6%B1%82%E5%8F%82%E6%95%B0/36%20%E5%8A%A8%E6%80%81%E4%BF%AE%E6%94%B9%E6%A8%A1%E5%9E%8B%E8%AF%B7%E6%B1%82%E5%8F%82%E6%95%B0.py">Python</a></td>
+</tr>
+<tr>
+<td>37 条件跳转</td>
+<td>19:24</td>
+<td><a href="p3%20Agent%E8%BF%9B%E9%98%B6/32-37%20Middleware/37%20%E6%9D%A1%E4%BB%B6%E8%B7%B3%E8%BD%AC/37%20%E6%9D%A1%E4%BB%B6%E8%B7%B3%E8%BD%AC.html">Markdown</a></td>
+<td><a href="p3%20Agent%E8%BF%9B%E9%98%B6/32-37%20Middleware/37%20%E6%9D%A1%E4%BB%B6%E8%B7%B3%E8%BD%AC/37%20%E6%9D%A1%E4%BB%B6%E8%B7%B3%E8%BD%AC.py">Python</a></td>
+</tr>
+</tbody>
+</table>
+<h3 id="38-40-mcp">38-40 MCP</h3>
+<table>
+<thead>
+<tr>
+<th>课节</th>
+<th>时长</th>
+<th>笔记</th>
+<th>练习</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>38 什么是MCP</td>
+<td>16:52</td>
+<td><a href="p3%20Agent%E8%BF%9B%E9%98%B6/38-40%20MCP/38%20%E4%BB%80%E4%B9%88%E6%98%AFMCP/38%20%E4%BB%80%E4%B9%88%E6%98%AFMCP.html">Markdown</a></td>
+<td><a href="p3%20Agent%E8%BF%9B%E9%98%B6/38-40%20MCP/38%20%E4%BB%80%E4%B9%88%E6%98%AFMCP/38%20%E4%BB%80%E4%B9%88%E6%98%AFMCP.py">Python</a></td>
+</tr>
+<tr>
+<td>39 连接MCPServer</td>
+<td>23:23</td>
+<td><a href="p3%20Agent%E8%BF%9B%E9%98%B6/38-40%20MCP/39%20%E8%BF%9E%E6%8E%A5MCPServer/39%20%E8%BF%9E%E6%8E%A5MCPServer.html">Markdown</a></td>
+<td><a href="p3%20Agent%E8%BF%9B%E9%98%B6/38-40%20MCP/39%20%E8%BF%9E%E6%8E%A5MCPServer/39%20%E8%BF%9E%E6%8E%A5MCPServer.py">Python</a></td>
+</tr>
+<tr>
+<td>40 自定义MCP</td>
+<td>11:49</td>
+<td><a href="p3%20Agent%E8%BF%9B%E9%98%B6/38-40%20MCP/40%20%E8%87%AA%E5%AE%9A%E4%B9%89MCP/40%20%E8%87%AA%E5%AE%9A%E4%B9%89MCP.html">Markdown</a></td>
+<td><a href="p3%20Agent%E8%BF%9B%E9%98%B6/38-40%20MCP/40%20%E8%87%AA%E5%AE%9A%E4%B9%89MCP/40%20%E8%87%AA%E5%AE%9A%E4%B9%89MCP.py">Python</a></td>
+</tr>
+</tbody>
+</table>
+<h3 id="41-42-multiagent">41-42 MultiAgent</h3>
+<table>
+<thead>
+<tr>
+<th>课节</th>
+<th>时长</th>
+<th>笔记</th>
+<th>练习</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>41 Agent合作模式</td>
+<td>10:36</td>
+<td><a href="p3%20Agent%E8%BF%9B%E9%98%B6/41-42%20MultiAgent/41%20Agent%E5%90%88%E4%BD%9C%E6%A8%A1%E5%BC%8F/41%20Agent%E5%90%88%E4%BD%9C%E6%A8%A1%E5%BC%8F.html">Markdown</a></td>
+<td><a href="p3%20Agent%E8%BF%9B%E9%98%B6/41-42%20MultiAgent/41%20Agent%E5%90%88%E4%BD%9C%E6%A8%A1%E5%BC%8F/41%20Agent%E5%90%88%E4%BD%9C%E6%A8%A1%E5%BC%8F.py">Python</a></td>
+</tr>
+<tr>
+<td>42 婚礼策划Agent</td>
+<td>31:37</td>
+<td><a href="p3%20Agent%E8%BF%9B%E9%98%B6/41-42%20MultiAgent/42%20%E5%A9%9A%E7%A4%BC%E7%AD%96%E5%88%92Agent/42%20%E5%A9%9A%E7%A4%BC%E7%AD%96%E5%88%92Agent.html">Markdown</a></td>
+<td><a href="p3%20Agent%E8%BF%9B%E9%98%B6/41-42%20MultiAgent/42%20%E5%A9%9A%E7%A4%BC%E7%AD%96%E5%88%92Agent/42%20%E5%A9%9A%E7%A4%BC%E7%AD%96%E5%88%92Agent.py">Python</a></td>
+</tr>
+</tbody>
+</table>
+<h2 id="p4-rag">p4 RAG</h2>
+<h3 id="43-45-rag">43-45 认识RAG</h3>
+<table>
+<thead>
+<tr>
+<th>课节</th>
+<th>时长</th>
+<th>笔记</th>
+<th>练习</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>43 基本原理</td>
+<td>12:16</td>
+<td><a href="p4%20RAG/43-45%20%E8%AE%A4%E8%AF%86RAG/43%20%E5%9F%BA%E6%9C%AC%E5%8E%9F%E7%90%86/43%20%E5%9F%BA%E6%9C%AC%E5%8E%9F%E7%90%86.html">Markdown</a></td>
+<td><a href="p4%20RAG/43-45%20%E8%AE%A4%E8%AF%86RAG/43%20%E5%9F%BA%E6%9C%AC%E5%8E%9F%E7%90%86/43%20%E5%9F%BA%E6%9C%AC%E5%8E%9F%E7%90%86.py">Python</a></td>
+</tr>
+<tr>
+<td>44 向量检索技术</td>
+<td>11:24</td>
+<td><a href="p4%20RAG/43-45%20%E8%AE%A4%E8%AF%86RAG/44%20%E5%90%91%E9%87%8F%E6%A3%80%E7%B4%A2%E6%8A%80%E6%9C%AF/44%20%E5%90%91%E9%87%8F%E6%A3%80%E7%B4%A2%E6%8A%80%E6%9C%AF.html">Markdown</a></td>
+<td><a href="p4%20RAG/43-45%20%E8%AE%A4%E8%AF%86RAG/44%20%E5%90%91%E9%87%8F%E6%A3%80%E7%B4%A2%E6%8A%80%E6%9C%AF/44%20%E5%90%91%E9%87%8F%E6%A3%80%E7%B4%A2%E6%8A%80%E6%9C%AF.py">Python</a></td>
+</tr>
+<tr>
+<td>45 RAG完整流程</td>
+<td>08:07</td>
+<td><a href="p4%20RAG/43-45%20%E8%AE%A4%E8%AF%86RAG/45%20RAG%E5%AE%8C%E6%95%B4%E6%B5%81%E7%A8%8B/45%20RAG%E5%AE%8C%E6%95%B4%E6%B5%81%E7%A8%8B.html">Markdown</a></td>
+<td><a href="p4%20RAG/43-45%20%E8%AE%A4%E8%AF%86RAG/45%20RAG%E5%AE%8C%E6%95%B4%E6%B5%81%E7%A8%8B/45%20RAG%E5%AE%8C%E6%95%B4%E6%B5%81%E7%A8%8B.py">Python</a></td>
+</tr>
+</tbody>
+</table>
+<h3 id="46-48">46-48 文档加载器</h3>
+<table>
+<thead>
+<tr>
+<th>课节</th>
+<th>时长</th>
+<th>笔记</th>
+<th>练习</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>46 基础API介绍</td>
+<td>09:19</td>
+<td><a href="p4%20RAG/46-48%20%E6%96%87%E6%A1%A3%E5%8A%A0%E8%BD%BD%E5%99%A8/46%20%E5%9F%BA%E7%A1%80API%E4%BB%8B%E7%BB%8D/46%20%E5%9F%BA%E7%A1%80API%E4%BB%8B%E7%BB%8D.html">Markdown</a></td>
+<td><a href="p4%20RAG/46-48%20%E6%96%87%E6%A1%A3%E5%8A%A0%E8%BD%BD%E5%99%A8/46%20%E5%9F%BA%E7%A1%80API%E4%BB%8B%E7%BB%8D/46%20%E5%9F%BA%E7%A1%80API%E4%BB%8B%E7%BB%8D.py">Python</a></td>
+</tr>
+<tr>
+<td>47 PyPDFLoader</td>
+<td>13:11</td>
+<td><a href="p4%20RAG/46-48%20%E6%96%87%E6%A1%A3%E5%8A%A0%E8%BD%BD%E5%99%A8/47%20PyPDFLoader/47%20PyPDFLoader.html">Markdown</a></td>
+<td><a href="p4%20RAG/46-48%20%E6%96%87%E6%A1%A3%E5%8A%A0%E8%BD%BD%E5%99%A8/47%20PyPDFLoader/47%20PyPDFLoader.py">Python</a></td>
+</tr>
+<tr>
+<td>48 MinerU</td>
+<td>24:48</td>
+<td><a href="p4%20RAG/46-48%20%E6%96%87%E6%A1%A3%E5%8A%A0%E8%BD%BD%E5%99%A8/48%20MinerU/48%20MinerU.html">Markdown</a></td>
+<td><a href="p4%20RAG/46-48%20%E6%96%87%E6%A1%A3%E5%8A%A0%E8%BD%BD%E5%99%A8/48%20MinerU/48%20MinerU.py">Python</a></td>
+</tr>
+</tbody>
+</table>
+<h3 id="49-51">49-51 文档切分器</h3>
+<table>
+<thead>
+<tr>
+<th>课节</th>
+<th>时长</th>
+<th>笔记</th>
+<th>练习</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>49 文档切分策略和基础API</td>
+<td>17:33</td>
+<td><a href="p4%20RAG/49-51%20%E6%96%87%E6%A1%A3%E5%88%87%E5%88%86%E5%99%A8/49%20%E6%96%87%E6%A1%A3%E5%88%87%E5%88%86%E7%AD%96%E7%95%A5%E5%92%8C%E5%9F%BA%E7%A1%80API/49%20%E6%96%87%E6%A1%A3%E5%88%87%E5%88%86%E7%AD%96%E7%95%A5%E5%92%8C%E5%9F%BA%E7%A1%80API.html">Markdown</a></td>
+<td><a href="p4%20RAG/49-51%20%E6%96%87%E6%A1%A3%E5%88%87%E5%88%86%E5%99%A8/49%20%E6%96%87%E6%A1%A3%E5%88%87%E5%88%86%E7%AD%96%E7%95%A5%E5%92%8C%E5%9F%BA%E7%A1%80API/49%20%E6%96%87%E6%A1%A3%E5%88%87%E5%88%86%E7%AD%96%E7%95%A5%E5%92%8C%E5%9F%BA%E7%A1%80API.py">Python</a></td>
+</tr>
+<tr>
+<td>50 固定长度切分和递归切分</td>
+<td>17:35</td>
+<td><a href="p4%20RAG/49-51%20%E6%96%87%E6%A1%A3%E5%88%87%E5%88%86%E5%99%A8/50%20%E5%9B%BA%E5%AE%9A%E9%95%BF%E5%BA%A6%E5%88%87%E5%88%86%E5%92%8C%E9%80%92%E5%BD%92%E5%88%87%E5%88%86/50%20%E5%9B%BA%E5%AE%9A%E9%95%BF%E5%BA%A6%E5%88%87%E5%88%86%E5%92%8C%E9%80%92%E5%BD%92%E5%88%87%E5%88%86.html">Markdown</a></td>
+<td><a href="p4%20RAG/49-51%20%E6%96%87%E6%A1%A3%E5%88%87%E5%88%86%E5%99%A8/50%20%E5%9B%BA%E5%AE%9A%E9%95%BF%E5%BA%A6%E5%88%87%E5%88%86%E5%92%8C%E9%80%92%E5%BD%92%E5%88%87%E5%88%86/50%20%E5%9B%BA%E5%AE%9A%E9%95%BF%E5%BA%A6%E5%88%87%E5%88%86%E5%92%8C%E9%80%92%E5%BD%92%E5%88%87%E5%88%86.py">Python</a></td>
+</tr>
+<tr>
+<td>51 Markdown结构感知切分</td>
+<td>16:23</td>
+<td><a href="p4%20RAG/49-51%20%E6%96%87%E6%A1%A3%E5%88%87%E5%88%86%E5%99%A8/51%20Markdown%E7%BB%93%E6%9E%84%E6%84%9F%E7%9F%A5%E5%88%87%E5%88%86/51%20Markdown%E7%BB%93%E6%9E%84%E6%84%9F%E7%9F%A5%E5%88%87%E5%88%86.html">Markdown</a></td>
+<td><a href="p4%20RAG/49-51%20%E6%96%87%E6%A1%A3%E5%88%87%E5%88%86%E5%99%A8/51%20Markdown%E7%BB%93%E6%9E%84%E6%84%9F%E7%9F%A5%E5%88%87%E5%88%86/51%20Markdown%E7%BB%93%E6%9E%84%E6%84%9F%E7%9F%A5%E5%88%87%E5%88%86.py">Python</a></td>
+</tr>
+</tbody>
+</table>
+<h3 id="52-54">52-54 向量化模型</h3>
+<table>
+<thead>
+<tr>
+<th>课节</th>
+<th>时长</th>
+<th>笔记</th>
+<th>练习</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>52 常见向量模型和基础API</td>
+<td>10:20</td>
+<td><a href="p4%20RAG/52-54%20%E5%90%91%E9%87%8F%E5%8C%96%E6%A8%A1%E5%9E%8B/52%20%E5%B8%B8%E8%A7%81%E5%90%91%E9%87%8F%E6%A8%A1%E5%9E%8B%E5%92%8C%E5%9F%BA%E7%A1%80API/52%20%E5%B8%B8%E8%A7%81%E5%90%91%E9%87%8F%E6%A8%A1%E5%9E%8B%E5%92%8C%E5%9F%BA%E7%A1%80API.html">Markdown</a></td>
+<td><a href="p4%20RAG/52-54%20%E5%90%91%E9%87%8F%E5%8C%96%E6%A8%A1%E5%9E%8B/52%20%E5%B8%B8%E8%A7%81%E5%90%91%E9%87%8F%E6%A8%A1%E5%9E%8B%E5%92%8C%E5%9F%BA%E7%A1%80API/52%20%E5%B8%B8%E8%A7%81%E5%90%91%E9%87%8F%E6%A8%A1%E5%9E%8B%E5%92%8C%E5%9F%BA%E7%A1%80API.py">Python</a></td>
+</tr>
+<tr>
+<td>53 Ollama平台</td>
+<td>10:47</td>
+<td><a href="p4%20RAG/52-54%20%E5%90%91%E9%87%8F%E5%8C%96%E6%A8%A1%E5%9E%8B/53%20Ollama%E5%B9%B3%E5%8F%B0/53%20Ollama%E5%B9%B3%E5%8F%B0.html">Markdown</a></td>
+<td><a href="p4%20RAG/52-54%20%E5%90%91%E9%87%8F%E5%8C%96%E6%A8%A1%E5%9E%8B/53%20Ollama%E5%B9%B3%E5%8F%B0/53%20Ollama%E5%B9%B3%E5%8F%B0.py">Python</a></td>
+</tr>
+<tr>
+<td>54 阿里云百炼平台</td>
+<td>07:50</td>
+<td><a href="p4%20RAG/52-54%20%E5%90%91%E9%87%8F%E5%8C%96%E6%A8%A1%E5%9E%8B/54%20%E9%98%BF%E9%87%8C%E4%BA%91%E7%99%BE%E7%82%BC%E5%B9%B3%E5%8F%B0/54%20%E9%98%BF%E9%87%8C%E4%BA%91%E7%99%BE%E7%82%BC%E5%B9%B3%E5%8F%B0.html">Markdown</a></td>
+<td><a href="p4%20RAG/52-54%20%E5%90%91%E9%87%8F%E5%8C%96%E6%A8%A1%E5%9E%8B/54%20%E9%98%BF%E9%87%8C%E4%BA%91%E7%99%BE%E7%82%BC%E5%B9%B3%E5%8F%B0/54%20%E9%98%BF%E9%87%8C%E4%BA%91%E7%99%BE%E7%82%BC%E5%B9%B3%E5%8F%B0.py">Python</a></td>
+</tr>
+</tbody>
+</table>
+<h3 id="55-56">55-56 向量数据库</h3>
+<table>
+<thead>
+<tr>
+<th>课节</th>
+<th>时长</th>
+<th>笔记</th>
+<th>练习</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>55 认识VectorStore</td>
+<td>04:54</td>
+<td><a href="p4%20RAG/55-56%20%E5%90%91%E9%87%8F%E6%95%B0%E6%8D%AE%E5%BA%93/55%20%E8%AE%A4%E8%AF%86VectorStore/55%20%E8%AE%A4%E8%AF%86VectorStore.html">Markdown</a></td>
+<td><a href="p4%20RAG/55-56%20%E5%90%91%E9%87%8F%E6%95%B0%E6%8D%AE%E5%BA%93/55%20%E8%AE%A4%E8%AF%86VectorStore/55%20%E8%AE%A4%E8%AF%86VectorStore.py">Python</a></td>
+</tr>
+<tr>
+<td>56 文档的增、删、检索</td>
+<td>19:37</td>
+<td><a href="p4%20RAG/55-56%20%E5%90%91%E9%87%8F%E6%95%B0%E6%8D%AE%E5%BA%93/56%20%E6%96%87%E6%A1%A3%E7%9A%84%E5%A2%9E%E3%80%81%E5%88%A0%E3%80%81%E6%A3%80%E7%B4%A2/56%20%E6%96%87%E6%A1%A3%E7%9A%84%E5%A2%9E%E3%80%81%E5%88%A0%E3%80%81%E6%A3%80%E7%B4%A2.html">Markdown</a></td>
+<td><a href="p4%20RAG/55-56%20%E5%90%91%E9%87%8F%E6%95%B0%E6%8D%AE%E5%BA%93/56%20%E6%96%87%E6%A1%A3%E7%9A%84%E5%A2%9E%E3%80%81%E5%88%A0%E3%80%81%E6%A3%80%E7%B4%A2/56%20%E6%96%87%E6%A1%A3%E7%9A%84%E5%A2%9E%E3%80%81%E5%88%A0%E3%80%81%E6%A3%80%E7%B4%A2.py">Python</a></td>
+</tr>
+</tbody>
+</table>
+<h3 id="57-59-rag">57-59 RAG智能体</h3>
+<table>
+<thead>
+<tr>
+<th>课节</th>
+<th>时长</th>
+<th>笔记</th>
+<th>练习</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>57 RAGAgent的架构设计</td>
+<td>08:42</td>
+<td><a href="p4%20RAG/57-59%20RAG%E6%99%BA%E8%83%BD%E4%BD%93/57%20RAGAgent%E7%9A%84%E6%9E%B6%E6%9E%84%E8%AE%BE%E8%AE%A1/57%20RAGAgent%E7%9A%84%E6%9E%B6%E6%9E%84%E8%AE%BE%E8%AE%A1.html">Markdown</a></td>
+<td><a href="p4%20RAG/57-59%20RAG%E6%99%BA%E8%83%BD%E4%BD%93/57%20RAGAgent%E7%9A%84%E6%9E%B6%E6%9E%84%E8%AE%BE%E8%AE%A1/57%20RAGAgent%E7%9A%84%E6%9E%B6%E6%9E%84%E8%AE%BE%E8%AE%A1.py">Python</a></td>
+</tr>
+<tr>
+<td>58 2Step架构</td>
+<td>20:59</td>
+<td><a href="p4%20RAG/57-59%20RAG%E6%99%BA%E8%83%BD%E4%BD%93/58%202Step%E6%9E%B6%E6%9E%84/58%202Step%E6%9E%B6%E6%9E%84.html">Markdown</a></td>
+<td><a href="p4%20RAG/57-59%20RAG%E6%99%BA%E8%83%BD%E4%BD%93/58%202Step%E6%9E%B6%E6%9E%84/58%202Step%E6%9E%B6%E6%9E%84.py">Python</a></td>
+</tr>
+<tr>
+<td>59 AgenticRAG架构</td>
+<td>14:09</td>
+<td><a href="p4%20RAG/57-59%20RAG%E6%99%BA%E8%83%BD%E4%BD%93/59%20AgenticRAG%E6%9E%B6%E6%9E%84/59%20AgenticRAG%E6%9E%B6%E6%9E%84.html">Markdown</a></td>
+<td><a href="p4%20RAG/57-59%20RAG%E6%99%BA%E8%83%BD%E4%BD%93/59%20AgenticRAG%E6%9E%B6%E6%9E%84/59%20AgenticRAG%E6%9E%B6%E6%9E%84.py">Python</a></td>
+</tr>
+</tbody>
+</table>
+<h3 id="60-69-milvus">60-69 Milvus</h3>
+<table>
+<thead>
+<tr>
+<th>课节</th>
+<th>时长</th>
+<th>笔记</th>
+<th>练习</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>60 认识Milvus并安装部署</td>
+<td>11:15</td>
+<td><a href="p4%20RAG/60-69%20Milvus/60%20%E8%AE%A4%E8%AF%86Milvus%E5%B9%B6%E5%AE%89%E8%A3%85%E9%83%A8%E7%BD%B2/60%20%E8%AE%A4%E8%AF%86Milvus%E5%B9%B6%E5%AE%89%E8%A3%85%E9%83%A8%E7%BD%B2.html">Markdown</a></td>
+<td><a href="p4%20RAG/60-69%20Milvus/60%20%E8%AE%A4%E8%AF%86Milvus%E5%B9%B6%E5%AE%89%E8%A3%85%E9%83%A8%E7%BD%B2/60%20%E8%AE%A4%E8%AF%86Milvus%E5%B9%B6%E5%AE%89%E8%A3%85%E9%83%A8%E7%BD%B2.py">Python</a></td>
+</tr>
+<tr>
+<td>61 基本概念</td>
+<td>15:45</td>
+<td><a href="p4%20RAG/60-69%20Milvus/61%20%E5%9F%BA%E6%9C%AC%E6%A6%82%E5%BF%B5/61%20%E5%9F%BA%E6%9C%AC%E6%A6%82%E5%BF%B5.html">Markdown</a></td>
+<td><a href="p4%20RAG/60-69%20Milvus/61%20%E5%9F%BA%E6%9C%AC%E6%A6%82%E5%BF%B5/61%20%E5%9F%BA%E6%9C%AC%E6%A6%82%E5%BF%B5.py">Python</a></td>
+</tr>
+<tr>
+<td>62 稀疏向量和稠密向量</td>
+<td>19:33</td>
+<td><a href="p4%20RAG/60-69%20Milvus/62%20%E7%A8%80%E7%96%8F%E5%90%91%E9%87%8F%E5%92%8C%E7%A8%A0%E5%AF%86%E5%90%91%E9%87%8F/62%20%E7%A8%80%E7%96%8F%E5%90%91%E9%87%8F%E5%92%8C%E7%A8%A0%E5%AF%86%E5%90%91%E9%87%8F.html">Markdown</a></td>
+<td><a href="p4%20RAG/60-69%20Milvus/62%20%E7%A8%80%E7%96%8F%E5%90%91%E9%87%8F%E5%92%8C%E7%A8%A0%E5%AF%86%E5%90%91%E9%87%8F/62%20%E7%A8%80%E7%96%8F%E5%90%91%E9%87%8F%E5%92%8C%E7%A8%A0%E5%AF%86%E5%90%91%E9%87%8F.py">Python</a></td>
+</tr>
+<tr>
+<td>63 准备工作</td>
+<td>04:25</td>
+<td><a href="p4%20RAG/60-69%20Milvus/63%20%E5%87%86%E5%A4%87%E5%B7%A5%E4%BD%9C/63%20%E5%87%86%E5%A4%87%E5%B7%A5%E4%BD%9C.html">Markdown</a></td>
+<td><a href="p4%20RAG/60-69%20Milvus/63%20%E5%87%86%E5%A4%87%E5%B7%A5%E4%BD%9C/63%20%E5%87%86%E5%A4%87%E5%B7%A5%E4%BD%9C.py">Python</a></td>
+</tr>
+<tr>
+<td>64 Collection操作</td>
+<td>27:52</td>
+<td><a href="p4%20RAG/60-69%20Milvus/64%20Collection%E6%93%8D%E4%BD%9C/64%20Collection%E6%93%8D%E4%BD%9C.html">Markdown</a></td>
+<td><a href="p4%20RAG/60-69%20Milvus/64%20Collection%E6%93%8D%E4%BD%9C/64%20Collection%E6%93%8D%E4%BD%9C.py">Python</a></td>
+</tr>
+<tr>
+<td>65 Entity操作</td>
+<td>16:52</td>
+<td><a href="p4%20RAG/60-69%20Milvus/65%20Entity%E6%93%8D%E4%BD%9C/65%20Entity%E6%93%8D%E4%BD%9C.html">Markdown</a></td>
+<td><a href="p4%20RAG/60-69%20Milvus/65%20Entity%E6%93%8D%E4%BD%9C/65%20Entity%E6%93%8D%E4%BD%9C.py">Python</a></td>
+</tr>
+<tr>
+<td>66 Search实现稠密和稀疏检索</td>
+<td>20:29</td>
+<td><a href="p4%20RAG/60-69%20Milvus/66%20Search%E5%AE%9E%E7%8E%B0%E7%A8%A0%E5%AF%86%E5%92%8C%E7%A8%80%E7%96%8F%E6%A3%80%E7%B4%A2/66%20Search%E5%AE%9E%E7%8E%B0%E7%A8%A0%E5%AF%86%E5%92%8C%E7%A8%80%E7%96%8F%E6%A3%80%E7%B4%A2.html">Markdown</a></td>
+<td><a href="p4%20RAG/60-69%20Milvus/66%20Search%E5%AE%9E%E7%8E%B0%E7%A8%A0%E5%AF%86%E5%92%8C%E7%A8%80%E7%96%8F%E6%A3%80%E7%B4%A2/66%20Search%E5%AE%9E%E7%8E%B0%E7%A8%A0%E5%AF%86%E5%92%8C%E7%A8%80%E7%96%8F%E6%A3%80%E7%B4%A2.py">Python</a></td>
+</tr>
+<tr>
+<td>67 混合检索之加权融合策略</td>
+<td>18:22</td>
+<td><a href="p4%20RAG/60-69%20Milvus/67%20%E6%B7%B7%E5%90%88%E6%A3%80%E7%B4%A2%E4%B9%8B%E5%8A%A0%E6%9D%83%E8%9E%8D%E5%90%88%E7%AD%96%E7%95%A5/67%20%E6%B7%B7%E5%90%88%E6%A3%80%E7%B4%A2%E4%B9%8B%E5%8A%A0%E6%9D%83%E8%9E%8D%E5%90%88%E7%AD%96%E7%95%A5.html">Markdown</a></td>
+<td><a href="p4%20RAG/60-69%20Milvus/67%20%E6%B7%B7%E5%90%88%E6%A3%80%E7%B4%A2%E4%B9%8B%E5%8A%A0%E6%9D%83%E8%9E%8D%E5%90%88%E7%AD%96%E7%95%A5/67%20%E6%B7%B7%E5%90%88%E6%A3%80%E7%B4%A2%E4%B9%8B%E5%8A%A0%E6%9D%83%E8%9E%8D%E5%90%88%E7%AD%96%E7%95%A5.py">Python</a></td>
+</tr>
+<tr>
+<td>68 混合检索之RRF融合策略</td>
+<td>05:51</td>
+<td><a href="p4%20RAG/60-69%20Milvus/68%20%E6%B7%B7%E5%90%88%E6%A3%80%E7%B4%A2%E4%B9%8BRRF%E8%9E%8D%E5%90%88%E7%AD%96%E7%95%A5/68%20%E6%B7%B7%E5%90%88%E6%A3%80%E7%B4%A2%E4%B9%8BRRF%E8%9E%8D%E5%90%88%E7%AD%96%E7%95%A5.html">Markdown</a></td>
+<td><a href="p4%20RAG/60-69%20Milvus/68%20%E6%B7%B7%E5%90%88%E6%A3%80%E7%B4%A2%E4%B9%8BRRF%E8%9E%8D%E5%90%88%E7%AD%96%E7%95%A5/68%20%E6%B7%B7%E5%90%88%E6%A3%80%E7%B4%A2%E4%B9%8BRRF%E8%9E%8D%E5%90%88%E7%AD%96%E7%95%A5.py">Python</a></td>
+</tr>
+<tr>
+<td>69 混合检索之Reranker模型</td>
+<td>15:54</td>
+<td><a href="p4%20RAG/60-69%20Milvus/69%20%E6%B7%B7%E5%90%88%E6%A3%80%E7%B4%A2%E4%B9%8BReranker%E6%A8%A1%E5%9E%8B/69%20%E6%B7%B7%E5%90%88%E6%A3%80%E7%B4%A2%E4%B9%8BReranker%E6%A8%A1%E5%9E%8B.html">Markdown</a></td>
+<td><a href="p4%20RAG/60-69%20Milvus/69%20%E6%B7%B7%E5%90%88%E6%A3%80%E7%B4%A2%E4%B9%8BReranker%E6%A8%A1%E5%9E%8B/69%20%E6%B7%B7%E5%90%88%E6%A3%80%E7%B4%A2%E4%B9%8BReranker%E6%A8%A1%E5%9E%8B.py">Python</a></td>
+</tr>
+</tbody>
+</table>
+<h2 id="p5-langgraph">p5 LangGraph</h2>
+<table>
+<thead>
+<tr>
+<th>课节</th>
+<th>时长</th>
+<th>笔记</th>
+<th>练习</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>70 本篇内容介绍</td>
+<td>00:57</td>
+<td><a href="p5%20LangGraph/70%20%E6%9C%AC%E7%AF%87%E5%86%85%E5%AE%B9%E4%BB%8B%E7%BB%8D/70%20%E6%9C%AC%E7%AF%87%E5%86%85%E5%AE%B9%E4%BB%8B%E7%BB%8D.html">Markdown</a></td>
+<td><a href="p5%20LangGraph/70%20%E6%9C%AC%E7%AF%87%E5%86%85%E5%AE%B9%E4%BB%8B%E7%BB%8D/70%20%E6%9C%AC%E7%AF%87%E5%86%85%E5%AE%B9%E4%BB%8B%E7%BB%8D.py">Python</a></td>
+</tr>
+</tbody>
+</table>
+<h3 id="71-72-langgraph">71-72 认识LangGraph</h3>
+<table>
+<thead>
+<tr>
+<th>课节</th>
+<th>时长</th>
+<th>笔记</th>
+<th>练习</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>71 AI应用发展历程</td>
+<td>10:25</td>
+<td><a href="p5%20LangGraph/71-72%20%E8%AE%A4%E8%AF%86LangGraph/71%20AI%E5%BA%94%E7%94%A8%E5%8F%91%E5%B1%95%E5%8E%86%E7%A8%8B/71%20AI%E5%BA%94%E7%94%A8%E5%8F%91%E5%B1%95%E5%8E%86%E7%A8%8B.html">Markdown</a></td>
+<td><a href="p5%20LangGraph/71-72%20%E8%AE%A4%E8%AF%86LangGraph/71%20AI%E5%BA%94%E7%94%A8%E5%8F%91%E5%B1%95%E5%8E%86%E7%A8%8B/71%20AI%E5%BA%94%E7%94%A8%E5%8F%91%E5%B1%95%E5%8E%86%E7%A8%8B.py">Python</a></td>
+</tr>
+<tr>
+<td>72 LangGraph的作用</td>
+<td>09:14</td>
+<td><a href="p5%20LangGraph/71-72%20%E8%AE%A4%E8%AF%86LangGraph/72%20LangGraph%E7%9A%84%E4%BD%9C%E7%94%A8/72%20LangGraph%E7%9A%84%E4%BD%9C%E7%94%A8.html">Markdown</a></td>
+<td><a href="p5%20LangGraph/71-72%20%E8%AE%A4%E8%AF%86LangGraph/72%20LangGraph%E7%9A%84%E4%BD%9C%E7%94%A8/72%20LangGraph%E7%9A%84%E4%BD%9C%E7%94%A8.py">Python</a></td>
+</tr>
+</tbody>
+</table>
+<h3 id="73-78">73-78 基本概念</h3>
+<table>
+<thead>
+<tr>
+<th>课节</th>
+<th>时长</th>
+<th>笔记</th>
+<th>练习</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>73 核心概念介绍</td>
+<td>04:55</td>
+<td><a href="p5%20LangGraph/73-78%20%E5%9F%BA%E6%9C%AC%E6%A6%82%E5%BF%B5/73%20%E6%A0%B8%E5%BF%83%E6%A6%82%E5%BF%B5%E4%BB%8B%E7%BB%8D/73%20%E6%A0%B8%E5%BF%83%E6%A6%82%E5%BF%B5%E4%BB%8B%E7%BB%8D.html">Markdown</a></td>
+<td><a href="p5%20LangGraph/73-78%20%E5%9F%BA%E6%9C%AC%E6%A6%82%E5%BF%B5/73%20%E6%A0%B8%E5%BF%83%E6%A6%82%E5%BF%B5%E4%BB%8B%E7%BB%8D/73%20%E6%A0%B8%E5%BF%83%E6%A6%82%E5%BF%B5%E4%BB%8B%E7%BB%8D.py">Python</a></td>
+</tr>
+<tr>
+<td>74 Node</td>
+<td>25:01</td>
+<td><a href="p5%20LangGraph/73-78%20%E5%9F%BA%E6%9C%AC%E6%A6%82%E5%BF%B5/74%20Node/74%20Node.html">Markdown</a></td>
+<td><a href="p5%20LangGraph/73-78%20%E5%9F%BA%E6%9C%AC%E6%A6%82%E5%BF%B5/74%20Node/74%20Node.py">Python</a></td>
+</tr>
+<tr>
+<td>75 State自定义Reducer</td>
+<td>13:43</td>
+<td><a href="p5%20LangGraph/73-78%20%E5%9F%BA%E6%9C%AC%E6%A6%82%E5%BF%B5/75%20State%E8%87%AA%E5%AE%9A%E4%B9%89Reducer/75%20State%E8%87%AA%E5%AE%9A%E4%B9%89Reducer.html">Markdown</a></td>
+<td><a href="p5%20LangGraph/73-78%20%E5%9F%BA%E6%9C%AC%E6%A6%82%E5%BF%B5/75%20State%E8%87%AA%E5%AE%9A%E4%B9%89Reducer/75%20State%E8%87%AA%E5%AE%9A%E4%B9%89Reducer.py">Python</a></td>
+</tr>
+<tr>
+<td>76 Edge-普通边定义并行工作流</td>
+<td>18:35</td>
+<td><a href="p5%20LangGraph/73-78%20%E5%9F%BA%E6%9C%AC%E6%A6%82%E5%BF%B5/76%20Edge-%E6%99%AE%E9%80%9A%E8%BE%B9%E5%AE%9A%E4%B9%89%E5%B9%B6%E8%A1%8C%E5%B7%A5%E4%BD%9C%E6%B5%81/76%20Edge-%E6%99%AE%E9%80%9A%E8%BE%B9%E5%AE%9A%E4%B9%89%E5%B9%B6%E8%A1%8C%E5%B7%A5%E4%BD%9C%E6%B5%81.html">Markdown</a></td>
+<td><a href="p5%20LangGraph/73-78%20%E5%9F%BA%E6%9C%AC%E6%A6%82%E5%BF%B5/76%20Edge-%E6%99%AE%E9%80%9A%E8%BE%B9%E5%AE%9A%E4%B9%89%E5%B9%B6%E8%A1%8C%E5%B7%A5%E4%BD%9C%E6%B5%81/76%20Edge-%E6%99%AE%E9%80%9A%E8%BE%B9%E5%AE%9A%E4%B9%89%E5%B9%B6%E8%A1%8C%E5%B7%A5%E4%BD%9C%E6%B5%81.py">Python</a></td>
+</tr>
+<tr>
+<td>77 Edge-条件边</td>
+<td>13:13</td>
+<td><a href="p5%20LangGraph/73-78%20%E5%9F%BA%E6%9C%AC%E6%A6%82%E5%BF%B5/77%20Edge-%E6%9D%A1%E4%BB%B6%E8%BE%B9/77%20Edge-%E6%9D%A1%E4%BB%B6%E8%BE%B9.html">Markdown</a></td>
+<td><a href="p5%20LangGraph/73-78%20%E5%9F%BA%E6%9C%AC%E6%A6%82%E5%BF%B5/77%20Edge-%E6%9D%A1%E4%BB%B6%E8%BE%B9/77%20Edge-%E6%9D%A1%E4%BB%B6%E8%BE%B9.py">Python</a></td>
+</tr>
+<tr>
+<td>78 Edge-Command实现路由节点</td>
+<td>11:55</td>
+<td><a href="p5%20LangGraph/73-78%20%E5%9F%BA%E6%9C%AC%E6%A6%82%E5%BF%B5/78%20Edge-Command%E5%AE%9E%E7%8E%B0%E8%B7%AF%E7%94%B1%E8%8A%82%E7%82%B9/78%20Edge-Command%E5%AE%9E%E7%8E%B0%E8%B7%AF%E7%94%B1%E8%8A%82%E7%82%B9.html">Markdown</a></td>
+<td><a href="p5%20LangGraph/73-78%20%E5%9F%BA%E6%9C%AC%E6%A6%82%E5%BF%B5/78%20Edge-Command%E5%AE%9E%E7%8E%B0%E8%B7%AF%E7%94%B1%E8%8A%82%E7%82%B9/78%20Edge-Command%E5%AE%9E%E7%8E%B0%E8%B7%AF%E7%94%B1%E8%8A%82%E7%82%B9.py">Python</a></td>
+</tr>
+</tbody>
+</table>
+<h3 id="79-82-agent">79-82 Agent</h3>
+<table>
+<thead>
+<tr>
+<th>课节</th>
+<th>时长</th>
+<th>笔记</th>
+<th>练习</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>79 带模型调用的工作流</td>
+<td>10:16</td>
+<td><a href="p5%20LangGraph/79-82%20Agent/79%20%E5%B8%A6%E6%A8%A1%E5%9E%8B%E8%B0%83%E7%94%A8%E7%9A%84%E5%B7%A5%E4%BD%9C%E6%B5%81/79%20%E5%B8%A6%E6%A8%A1%E5%9E%8B%E8%B0%83%E7%94%A8%E7%9A%84%E5%B7%A5%E4%BD%9C%E6%B5%81.html">Markdown</a></td>
+<td><a href="p5%20LangGraph/79-82%20Agent/79%20%E5%B8%A6%E6%A8%A1%E5%9E%8B%E8%B0%83%E7%94%A8%E7%9A%84%E5%B7%A5%E4%BD%9C%E6%B5%81/79%20%E5%B8%A6%E6%A8%A1%E5%9E%8B%E8%B0%83%E7%94%A8%E7%9A%84%E5%B7%A5%E4%BD%9C%E6%B5%81.py">Python</a></td>
+</tr>
+<tr>
+<td>80 消息历史state</td>
+<td>19:36</td>
+<td><a href="p5%20LangGraph/79-82%20Agent/80%20%E6%B6%88%E6%81%AF%E5%8E%86%E5%8F%B2state/80%20%E6%B6%88%E6%81%AF%E5%8E%86%E5%8F%B2state.html">Markdown</a></td>
+<td><a href="p5%20LangGraph/79-82%20Agent/80%20%E6%B6%88%E6%81%AF%E5%8E%86%E5%8F%B2state/80%20%E6%B6%88%E6%81%AF%E5%8E%86%E5%8F%B2state.py">Python</a></td>
+</tr>
+<tr>
+<td>81 会话记忆</td>
+<td>10:24</td>
+<td><a href="p5%20LangGraph/79-82%20Agent/81%20%E4%BC%9A%E8%AF%9D%E8%AE%B0%E5%BF%86/81%20%E4%BC%9A%E8%AF%9D%E8%AE%B0%E5%BF%86.html">Markdown</a></td>
+<td><a href="p5%20LangGraph/79-82%20Agent/81%20%E4%BC%9A%E8%AF%9D%E8%AE%B0%E5%BF%86/81%20%E4%BC%9A%E8%AF%9D%E8%AE%B0%E5%BF%86.py">Python</a></td>
+</tr>
+<tr>
+<td>82 工具调用</td>
+<td>29:17</td>
+<td><a href="p5%20LangGraph/79-82%20Agent/82%20%E5%B7%A5%E5%85%B7%E8%B0%83%E7%94%A8/82%20%E5%B7%A5%E5%85%B7%E8%B0%83%E7%94%A8.html">Markdown</a></td>
+<td><a href="p5%20LangGraph/79-82%20Agent/82%20%E5%B7%A5%E5%85%B7%E8%B0%83%E7%94%A8/82%20%E5%B7%A5%E5%85%B7%E8%B0%83%E7%94%A8.py">Python</a></td>
+</tr>
+</tbody>
+</table>
+<h3 id="83-85-workflow">83-85 Workflow</h3>
+<table>
+<thead>
+<tr>
+<th>课节</th>
+<th>时长</th>
+<th>笔记</th>
+<th>练习</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>83 常见工作流介绍</td>
+<td>17:50</td>
+<td><a href="p5%20LangGraph/83-85%20Workflow/83%20%E5%B8%B8%E8%A7%81%E5%B7%A5%E4%BD%9C%E6%B5%81%E4%BB%8B%E7%BB%8D/83%20%E5%B8%B8%E8%A7%81%E5%B7%A5%E4%BD%9C%E6%B5%81%E4%BB%8B%E7%BB%8D.html">Markdown</a></td>
+<td><a href="p5%20LangGraph/83-85%20Workflow/83%20%E5%B8%B8%E8%A7%81%E5%B7%A5%E4%BD%9C%E6%B5%81%E4%BB%8B%E7%BB%8D/83%20%E5%B8%B8%E8%A7%81%E5%B7%A5%E4%BD%9C%E6%B5%81%E4%BB%8B%E7%BB%8D.py">Python</a></td>
+</tr>
+<tr>
+<td>84 路由模式</td>
+<td>18:31</td>
+<td><a href="p5%20LangGraph/83-85%20Workflow/84%20%E8%B7%AF%E7%94%B1%E6%A8%A1%E5%BC%8F/84%20%E8%B7%AF%E7%94%B1%E6%A8%A1%E5%BC%8F.html">Markdown</a></td>
+<td><a href="p5%20LangGraph/83-85%20Workflow/84%20%E8%B7%AF%E7%94%B1%E6%A8%A1%E5%BC%8F/84%20%E8%B7%AF%E7%94%B1%E6%A8%A1%E5%BC%8F.py">Python</a></td>
+</tr>
+<tr>
+<td>85 子图嵌套</td>
+<td>20:43</td>
+<td><a href="p5%20LangGraph/83-85%20Workflow/85%20%E5%AD%90%E5%9B%BE%E5%B5%8C%E5%A5%97/85%20%E5%AD%90%E5%9B%BE%E5%B5%8C%E5%A5%97.html">Markdown</a></td>
+<td><a href="p5%20LangGraph/83-85%20Workflow/85%20%E5%AD%90%E5%9B%BE%E5%B5%8C%E5%A5%97/85%20%E5%AD%90%E5%9B%BE%E5%B5%8C%E5%A5%97.py">Python</a></td>
+</tr>
+</tbody>
+</table>
+<h2 id="p6">p6 课程结束</h2>
+<table>
+<thead>
+<tr>
+<th>课节</th>
+<th>时长</th>
+<th>笔记</th>
+<th>练习</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>86 完结撒花</td>
+<td>02:33</td>
+<td><a href="p6%20%E8%AF%BE%E7%A8%8B%E7%BB%93%E6%9D%9F/86%20%E5%AE%8C%E7%BB%93%E6%92%92%E8%8A%B1/86%20%E5%AE%8C%E7%BB%93%E6%92%92%E8%8A%B1.md">Markdown</a></td>
+<td><a href="p6%20%E8%AF%BE%E7%A8%8B%E7%BB%93%E6%9D%9F/86%20%E5%AE%8C%E7%BB%93%E6%92%92%E8%8A%B1/86%20%E5%AE%8C%E7%BB%93%E6%92%92%E8%8A%B1.py">Python</a></td>
+</tr>
+</tbody>
+</table></main></body></html>

@@ -1,0 +1,619 @@
+{
+  "course_title": "黑马程序员2026最新版LangChain+LangGraph开发实战全套视频课程，从Agent开发，到LangSmith的监控、调试、评估一套搞定",
+  "source": "用户在本对话提供的目录与时长",
+  "registered_at": "2026-12-02T19:24:02.3065727+08:00",
+  "purpose": "新一轮学习的课程索引；不代表已观看或掌握，未核实视频链接、课程版本与配套材料",
+  "lesson_count": 87,
+  "total_duration_seconds": 81002,
+  "lessons": [
+    {
+      "number": "00",
+      "title": "课程介绍",
+      "duration": "07:06",
+      "duration_seconds": 426,
+      "study_status": "未确认学习"
+    },
+    {
+      "number": "01",
+      "title": "AI通识与基础-认识人工智能",
+      "duration": "04:57",
+      "duration_seconds": 297,
+      "study_status": "未确认学习"
+    },
+    {
+      "number": "02",
+      "title": "AI通识与基础-神经网络原理",
+      "duration": "16:15",
+      "duration_seconds": 975,
+      "study_status": "未确认学习"
+    },
+    {
+      "number": "03",
+      "title": "AI通识与基础-大语言模型",
+      "duration": "22:43",
+      "duration_seconds": 1363,
+      "study_status": "未确认学习"
+    },
+    {
+      "number": "04",
+      "title": "AI通识-大模型应用",
+      "duration": "12:33",
+      "duration_seconds": 753,
+      "study_status": "未确认学习"
+    },
+    {
+      "number": "05",
+      "title": "AI通识-大模型服务",
+      "duration": "05:53",
+      "duration_seconds": 353,
+      "study_status": "未确认学习"
+    },
+    {
+      "number": "06",
+      "title": "AI通识-大模型服务-注册DeepSeek",
+      "duration": "07:27",
+      "duration_seconds": 447,
+      "study_status": "未确认学习"
+    },
+    {
+      "number": "07",
+      "title": "AI通识-大模型服务-注册阿里云百炼",
+      "duration": "07:10",
+      "duration_seconds": 430,
+      "study_status": "未确认学习"
+    },
+    {
+      "number": "08",
+      "title": "AI通识-大模型服务-Ollama",
+      "duration": "15:54",
+      "duration_seconds": 954,
+      "study_status": "未确认学习"
+    },
+    {
+      "number": "09",
+      "title": "AI通识-大模型API-接口规范",
+      "duration": "18:23",
+      "duration_seconds": 1103,
+      "study_status": "未确认学习"
+    },
+    {
+      "number": "10",
+      "title": "AI通识-大模型API-会话记忆",
+      "duration": "08:33",
+      "duration_seconds": 513,
+      "study_status": "未确认学习"
+    },
+    {
+      "number": "11",
+      "title": "AI通识-大模型API-开发环境",
+      "duration": "12:53",
+      "duration_seconds": 773,
+      "study_status": "未确认学习"
+    },
+    {
+      "number": "12",
+      "title": "AI通识-大模型API-编程调用大模型",
+      "duration": "17:59",
+      "duration_seconds": 1079,
+      "study_status": "未确认学习"
+    },
+    {
+      "number": "13",
+      "title": "LangChain入门-认识LangChain",
+      "duration": "12:52",
+      "duration_seconds": 772,
+      "study_status": "未确认学习"
+    },
+    {
+      "number": "14",
+      "title": "LangChain入门-快速入门和Agent原理",
+      "duration": "22:46",
+      "duration_seconds": 1366,
+      "study_status": "未确认学习"
+    },
+    {
+      "number": "15",
+      "title": "LangChain入门-初始化模型",
+      "duration": "18:58",
+      "duration_seconds": 1138,
+      "study_status": "未确认学习"
+    },
+    {
+      "number": "16",
+      "title": "LangChain入门-模型-调用模型",
+      "duration": "17:23",
+      "duration_seconds": 1043,
+      "study_status": "未确认学习"
+    },
+    {
+      "number": "17",
+      "title": "LangChain入门-消息（Message）",
+      "duration": "24:48",
+      "duration_seconds": 1488,
+      "study_status": "未确认学习"
+    },
+    {
+      "number": "18",
+      "title": "LangChain入门-提示词工程",
+      "duration": "20:17",
+      "duration_seconds": 1217,
+      "study_status": "未确认学习"
+    },
+    {
+      "number": "19",
+      "title": "LangChain入门-工具（Tools）",
+      "duration": "23:34",
+      "duration_seconds": 1414,
+      "study_status": "未确认学习"
+    },
+    {
+      "number": "20",
+      "title": "LangChain入门-预定义工具Tavily",
+      "duration": "16:31",
+      "duration_seconds": 991,
+      "study_status": "未确认学习"
+    },
+    {
+      "number": "21",
+      "title": "LangChain入门-短期记忆",
+      "duration": "16:07",
+      "duration_seconds": 967,
+      "study_status": "未确认学习"
+    },
+    {
+      "number": "22",
+      "title": "LangChain入门-短期记忆-持久存储",
+      "duration": "11:43",
+      "duration_seconds": 703,
+      "study_status": "未确认学习"
+    },
+    {
+      "number": "23",
+      "title": "LangChain入门-记忆管理策略",
+      "duration": "17:49",
+      "duration_seconds": 1069,
+      "study_status": "未确认学习"
+    },
+    {
+      "number": "24",
+      "title": "LangChain入门-实战-需求分析与功能验证",
+      "duration": "14:39",
+      "duration_seconds": 879,
+      "study_status": "未确认学习"
+    },
+    {
+      "number": "25",
+      "title": "LangChain入门-实战-对接LangSmith",
+      "duration": "20:09",
+      "duration_seconds": 1209,
+      "study_status": "未确认学习"
+    },
+    {
+      "number": "26",
+      "title": "LangChain入门-实战-搭建服务端并对接OSS",
+      "duration": "20:10",
+      "duration_seconds": 1210,
+      "study_status": "未确认学习"
+    },
+    {
+      "number": "27",
+      "title": "LangChain入门-AI私厨-完成Agent开发",
+      "duration": "22:51",
+      "duration_seconds": 1371,
+      "study_status": "未确认学习"
+    },
+    {
+      "number": "28",
+      "title": "Agent进阶-版本升级",
+      "duration": "14:31",
+      "duration_seconds": 871,
+      "study_status": "未确认学习"
+    },
+    {
+      "number": "29",
+      "title": "Agent进阶-Runtime-Context",
+      "duration": "23:57",
+      "duration_seconds": 1437,
+      "study_status": "未确认学习"
+    },
+    {
+      "number": "30",
+      "title": "Agent进阶-Runtime-State",
+      "duration": "25:27",
+      "duration_seconds": 1527,
+      "study_status": "未确认学习"
+    },
+    {
+      "number": "31",
+      "title": "Agent进阶-Runtime-Store",
+      "duration": "28:38",
+      "duration_seconds": 1718,
+      "study_status": "未确认学习"
+    },
+    {
+      "number": "32",
+      "title": "Agent进阶-Middleware-什么是Middleware",
+      "duration": "08:17",
+      "duration_seconds": 497,
+      "study_status": "未确认学习"
+    },
+    {
+      "number": "33",
+      "title": "Agent进阶-Middleware-预定义Middleware",
+      "duration": "14:19",
+      "duration_seconds": 859,
+      "study_status": "未确认学习"
+    },
+    {
+      "number": "34",
+      "title": "Agent进阶-Middleware-人工审核HITL",
+      "duration": "24:39",
+      "duration_seconds": 1479,
+      "study_status": "未确认学习"
+    },
+    {
+      "number": "35",
+      "title": "Agent进阶-Middleware-自定义Middleware",
+      "duration": "24:09",
+      "duration_seconds": 1449,
+      "study_status": "未确认学习"
+    },
+    {
+      "number": "36",
+      "title": "Agent进阶-Middleware-动态修改模型请求参数",
+      "duration": "12:41",
+      "duration_seconds": 761,
+      "study_status": "未确认学习"
+    },
+    {
+      "number": "37",
+      "title": "Agent进阶-Middleware-条件跳转",
+      "duration": "19:24",
+      "duration_seconds": 1164,
+      "study_status": "未确认学习"
+    },
+    {
+      "number": "38",
+      "title": "Agent进阶-MCP-什么是MCP",
+      "duration": "16:52",
+      "duration_seconds": 1012,
+      "study_status": "未确认学习"
+    },
+    {
+      "number": "39",
+      "title": "Agent进阶-MCP-连接MCPServer",
+      "duration": "23:23",
+      "duration_seconds": 1403,
+      "study_status": "未确认学习"
+    },
+    {
+      "number": "40",
+      "title": "Agent进阶-MCP-自定义MCP",
+      "duration": "11:49",
+      "duration_seconds": 709,
+      "study_status": "未确认学习"
+    },
+    {
+      "number": "41",
+      "title": "Agent进阶-MultiAgent-Agent合作模式",
+      "duration": "10:36",
+      "duration_seconds": 636,
+      "study_status": "未确认学习"
+    },
+    {
+      "number": "42",
+      "title": "Agent进阶-MultiAgent案例-婚礼策划Agent",
+      "duration": "31:37",
+      "duration_seconds": 1897,
+      "study_status": "未确认学习"
+    },
+    {
+      "number": "43",
+      "title": "RAG-认识RAG-基本原理",
+      "duration": "12:16",
+      "duration_seconds": 736,
+      "study_status": "未确认学习"
+    },
+    {
+      "number": "44",
+      "title": "RAG-认识RAG-向量检索技术",
+      "duration": "11:24",
+      "duration_seconds": 684,
+      "study_status": "未确认学习"
+    },
+    {
+      "number": "45",
+      "title": "RAG-认识RAG-RAG完整流程",
+      "duration": "08:07",
+      "duration_seconds": 487,
+      "study_status": "未确认学习"
+    },
+    {
+      "number": "46",
+      "title": "RAG-文档加载器-基础API介绍",
+      "duration": "09:19",
+      "duration_seconds": 559,
+      "study_status": "未确认学习"
+    },
+    {
+      "number": "47",
+      "title": "RAG-文档加载器-PyPDFLoader",
+      "duration": "13:11",
+      "duration_seconds": 791,
+      "study_status": "未确认学习"
+    },
+    {
+      "number": "48",
+      "title": "RAG-文档加载器-MinerU",
+      "duration": "24:48",
+      "duration_seconds": 1488,
+      "study_status": "未确认学习"
+    },
+    {
+      "number": "49",
+      "title": "RAG-文档切分器-文档切分策略和基础API",
+      "duration": "17:33",
+      "duration_seconds": 1053,
+      "study_status": "未确认学习"
+    },
+    {
+      "number": "50",
+      "title": "RAG-文档切分器-固定长度切分和递归切分",
+      "duration": "17:35",
+      "duration_seconds": 1055,
+      "study_status": "未确认学习"
+    },
+    {
+      "number": "51",
+      "title": "RAG-文档切分器-Markdown结构感知切分",
+      "duration": "16:23",
+      "duration_seconds": 983,
+      "study_status": "未确认学习"
+    },
+    {
+      "number": "52",
+      "title": "RAG-向量化模型-常见向量模型和基础API",
+      "duration": "10:20",
+      "duration_seconds": 620,
+      "study_status": "未确认学习"
+    },
+    {
+      "number": "53",
+      "title": "RAG-向量化模型-Ollama平台",
+      "duration": "10:47",
+      "duration_seconds": 647,
+      "study_status": "未确认学习"
+    },
+    {
+      "number": "54",
+      "title": "RAG-向量化模型-阿里云百炼平台",
+      "duration": "07:50",
+      "duration_seconds": 470,
+      "study_status": "未确认学习"
+    },
+    {
+      "number": "55",
+      "title": "RAG-向量数据库-认识VectorStore",
+      "duration": "04:54",
+      "duration_seconds": 294,
+      "study_status": "未确认学习"
+    },
+    {
+      "number": "56",
+      "title": "RAG-向量数据库-文档的增、删、检索",
+      "duration": "19:37",
+      "duration_seconds": 1177,
+      "study_status": "未确认学习"
+    },
+    {
+      "number": "57",
+      "title": "RAG-Rag智能体-RAGAgent的架构设计",
+      "duration": "08:42",
+      "duration_seconds": 522,
+      "study_status": "未确认学习"
+    },
+    {
+      "number": "58",
+      "title": "RAG-RAG智能体-2Step架构",
+      "duration": "20:59",
+      "duration_seconds": 1259,
+      "study_status": "未确认学习"
+    },
+    {
+      "number": "59",
+      "title": "RAG-RAG智能体-AgenticRAG架构",
+      "duration": "14:09",
+      "duration_seconds": 849,
+      "study_status": "未确认学习"
+    },
+    {
+      "number": "60",
+      "title": "RAG-Milvus-认识Milvus并安装部署",
+      "duration": "11:15",
+      "duration_seconds": 675,
+      "study_status": "未确认学习"
+    },
+    {
+      "number": "61",
+      "title": "RAG-Milvus-基本概念",
+      "duration": "15:45",
+      "duration_seconds": 945,
+      "study_status": "未确认学习"
+    },
+    {
+      "number": "62",
+      "title": "RAG-Milvus-稀疏向量和稠密向量",
+      "duration": "19:33",
+      "duration_seconds": 1173,
+      "study_status": "未确认学习"
+    },
+    {
+      "number": "63",
+      "title": "RAG-Milvus-准备工作",
+      "duration": "04:25",
+      "duration_seconds": 265,
+      "study_status": "未确认学习"
+    },
+    {
+      "number": "64",
+      "title": "RAG-Milvus-Collection操作",
+      "duration": "27:52",
+      "duration_seconds": 1672,
+      "study_status": "未确认学习"
+    },
+    {
+      "number": "65",
+      "title": "RAG-Milvus-Entity操作",
+      "duration": "16:52",
+      "duration_seconds": 1012,
+      "study_status": "未确认学习"
+    },
+    {
+      "number": "66",
+      "title": "RAG-Milvus-Search实现稠密和稀疏检索",
+      "duration": "20:29",
+      "duration_seconds": 1229,
+      "study_status": "未确认学习"
+    },
+    {
+      "number": "67",
+      "title": "RAG-Milvus-混合检索之加权融合策略",
+      "duration": "18:22",
+      "duration_seconds": 1102,
+      "study_status": "未确认学习"
+    },
+    {
+      "number": "68",
+      "title": "RAG-Milvus-混合检索之RRF融合策略",
+      "duration": "05:51",
+      "duration_seconds": 351,
+      "study_status": "未确认学习"
+    },
+    {
+      "number": "69",
+      "title": "RAG-Milvus-混合检索之Reranker模型",
+      "duration": "15:54",
+      "duration_seconds": 954,
+      "study_status": "未确认学习"
+    },
+    {
+      "number": "70",
+      "title": "LangGraph-本篇内容介绍",
+      "duration": "00:57",
+      "duration_seconds": 57,
+      "study_status": "未确认学习"
+    },
+    {
+      "number": "71",
+      "title": "LangGraph-认识LangGraph-AI应用发展历程",
+      "duration": "10:25",
+      "duration_seconds": 625,
+      "study_status": "未确认学习"
+    },
+    {
+      "number": "72",
+      "title": "LangGraph-认识LangGraph-LangGraph的作用",
+      "duration": "09:14",
+      "duration_seconds": 554,
+      "study_status": "未确认学习"
+    },
+    {
+      "number": "73",
+      "title": "LangGraph-基本概念-核心概念介绍",
+      "duration": "04:55",
+      "duration_seconds": 295,
+      "study_status": "未确认学习"
+    },
+    {
+      "number": "74",
+      "title": "LangGraph-基本概念-Node",
+      "duration": "25:01",
+      "duration_seconds": 1501,
+      "study_status": "未确认学习"
+    },
+    {
+      "number": "75",
+      "title": "LangGraph-基本概念-State自定义Reducer",
+      "duration": "13:43",
+      "duration_seconds": 823,
+      "study_status": "未确认学习"
+    },
+    {
+      "number": "76",
+      "title": "LangGraph-基本概念-Edge-普通边定义并行工作流",
+      "duration": "18:35",
+      "duration_seconds": 1115,
+      "study_status": "未确认学习"
+    },
+    {
+      "number": "77",
+      "title": "LangGraph-基本概念-Edge-条件边",
+      "duration": "13:13",
+      "duration_seconds": 793,
+      "study_status": "未确认学习"
+    },
+    {
+      "number": "78",
+      "title": "LangGraph-基本概念-Edge-Command实现路由节点",
+      "duration": "11:55",
+      "duration_seconds": 715,
+      "study_status": "未确认学习"
+    },
+    {
+      "number": "79",
+      "title": "LangGraph-Agent-带模型调用的工作流",
+      "duration": "10:16",
+      "duration_seconds": 616,
+      "study_status": "未确认学习"
+    },
+    {
+      "number": "80",
+      "title": "LangGraph-Agent-消息历史state",
+      "duration": "19:36",
+      "duration_seconds": 1176,
+      "study_status": "未确认学习"
+    },
+    {
+      "number": "81",
+      "title": "LangGraph-Agent-会话记忆",
+      "duration": "10:24",
+      "duration_seconds": 624,
+      "study_status": "未确认学习"
+    },
+    {
+      "number": "82",
+      "title": "LangGraph-Agent-工具调用",
+      "duration": "29:17",
+      "duration_seconds": 1757,
+      "study_status": "未确认学习"
+    },
+    {
+      "number": "83",
+      "title": "LangGraph-Workflow-常见工作流介绍",
+      "duration": "17:50",
+      "duration_seconds": 1070,
+      "study_status": "未确认学习"
+    },
+    {
+      "number": "84",
+      "title": "LangGraph-Workflow-路由模式",
+      "duration": "18:31",
+      "duration_seconds": 1111,
+      "study_status": "未确认学习"
+    },
+    {
+      "number": "85",
+      "title": "LangGraph-Workflow-子图嵌套",
+      "duration": "20:43",
+      "duration_seconds": 1243,
+      "study_status": "未确认学习"
+    },
+    {
+      "number": "86",
+      "title": "完结撒花",
+      "duration": "02:33",
+      "duration_seconds": 153,
+      "study_status": "未确认学习"
+    }
+  ]
+}

@@ -1,0 +1,82 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>51 Markdown结构感知切分</title><style>body{margin:0;background:#f3f5f9;color:#243146;font:17px/1.85 system-ui,"Microsoft YaHei",sans-serif}main{max-width:1080px;margin:28px auto;padding:34px 42px;background:white;border-radius:12px}h1,h2,h3,h4{line-height:1.45;color:#142b47}h2{border-bottom:1px solid #dde4ee;padding-bottom:8px;margin-top:2em}a{color:#155fb8;overflow-wrap:anywhere}table{border-collapse:collapse;display:block;overflow:auto;margin:20px 0}td,th{border:1px solid #d6deea;padding:9px 14px;min-width:70px;text-align:left}th{background:#edf3fa}pre{background:#172335;color:#edf3ff;border-radius:8px;padding:18px;overflow:auto;font:14px/1.65 Consolas,monospace}code{font-family:Consolas,monospace}img{max-width:100%;height:auto}blockquote{border-left:4px solid #779bc8;background:#eef4fc;padding:10px 18px;margin:18px 0}li{margin:5px 0}nav{font-size:15px} @media(max-width:700px){main{margin:0;padding:20px;border-radius:0}body{font-size:16px}}</style></head><body><main><nav><a href="../../../%E9%A3%9E%E4%B9%A6%E8%B5%84%E6%96%99%E5%AF%BC%E5%85%A5%E7%B4%A2%E5%BC%95.html">课程导入索引</a> · <a href="51%20Markdown%E7%BB%93%E6%9E%84%E6%84%9F%E7%9F%A5%E5%88%87%E5%88%86.md">Markdown 源文件</a></nav><h1 id="51-markdown">51 Markdown结构感知切分</h1>
+<blockquote>
+<p>资料导入：2026-12-03（北京时间）。以下为用户下载的飞书课程导出正文，按课节主题拆分；不代表已经学习或执行其中代码。原件另有完整归档。</p>
+</blockquote>
+<!-- feishu-source: 第1节 RAG Agent; lines: 1108-1190 -->
+<blockquote>
+<p>来源：<a href="../../../../../%E5%8F%82%E8%80%83%E8%B5%84%E6%96%99/%E9%BB%91%E9%A9%ACLangChain-LangGraph%E8%AF%BE%E7%A8%8B%E7%AC%94%E8%AE%B0/04-%E9%A3%9E%E4%B9%A6%E5%8E%9F%E5%A7%8B%E5%AF%BC%E5%87%BA-2026-12-03/%E8%A7%A3%E5%8E%8B%E5%8E%9F%E6%96%87/%E7%AC%AC1%E8%8A%82%20RAG%20Agent/%E7%AC%AC1%E8%8A%82%20RAG%20Agent.md">第1节 RAG Agent</a>，导出文件第 1108—1190 行。</p>
+</blockquote>
+<h4 id="_1">结构感知切分</h4>
+<p>所谓<strong>结构感知切分</strong>，就是利用文档元数据识别文档本身的逻辑区块进行切分。</p>
+<p>例如：<strong>markdown</strong>中的多级标题、<strong>JSON</strong>结构中的字段、<strong>Html</strong>中的标签等等。</p>
+<p>LangChain都提供了对应不同文档类型的结构感知切分器，例如：</p>
+<ul>
+<li>
+<p>MarkdownHeaderTextSplitter</p>
+</li>
+<li>
+<p>RecursiveJsonSplitter</p>
+</li>
+<li>
+<p>HTMLHeaderTextSplitter</p>
+</li>
+<li>
+<p>RecursiveCharacterTextSplitter.from_language()</p>
+</li>
+<li>
+<p>...</p>
+</li>
+</ul>
+<p>此处，我们以markdown为例来演示。</p>
+<p>示例代码：</p>
+<pre><code class="language-Python">from langchain_text_splitters import MarkdownHeaderTextSplitter
+
+*# 准备一段较长的文本*
+with open('./resources/评估.md', 'r', encoding='utf-8') as f:
+    doc = f.read()
+
+*# 切分依据，这里是按照三级标题*
+headers_to_split_on = [
+    ("#", "Header 1"),
+    ("##", "Header 2"),
+    ("###", "Header 3"),
+]
+
+*# 创建切分器*
+markdown_splitter = MarkdownHeaderTextSplitter(
+    headers_to_split_on,
+    strip_headers=False *# 文本中是否携带标题*
+)
+
+*# 切分文档，接收str，返回值是list[Document]*
+chunks = markdown_splitter.split_text(doc)
+
+for chunk in chunks:
+    print(chunk.model_dump_json(indent=2))
+</code></pre>
+<p><strong>注意</strong>：</p>
+<ul>
+<li>
+<p>由于<code>MarkdownHeaderTextSplitter</code>并未实现<code>TextSpliter</code>接口，它与前面的切分器不一样。只有一个<code>split_text</code>方法。</p>
+</li>
+<li>
+<p><code>split_text</code>方法只接收字符串，返回值一定是<code>list[Document]</code>。</p>
+</li>
+</ul>
+<h4 id="_2">总结</h4>
+<p>没有绝对正确的文档切分方式，一定要根据具体文档来具体判断。</p>
+<p>如果你采用了MinerU这样的文本加载器，由于其输出的格式通常是Markdown，有严谨的文档结构，那我的建议切分方式是：</p>
+<ul>
+<li>
+<p>优先采用Markdown的<strong>文档结构切分</strong>，不仅语义完整度高，而且还能记住自己所处的章节</p>
+</li>
+<li>
+<p>当基于文档结构切分的块太大时，可以对超过目标size的块采用<strong>递归字符切分</strong>，但要保留header到每一个分块</p>
+</li>
+</ul>
+<p>也就是说，可以<strong>把多种切分器混合使用</strong>。</p>
+<h2 id="_3">相关资料</h2>
+<ul>
+<li><a href="../../../%E8%A1%A5%E5%85%85%E8%B5%84%E6%96%99/%E6%9E%84%E5%BB%BA%E7%9F%A5%E8%AF%86%E5%BA%93%EF%BC%88%E6%97%A7%EF%BC%89.html">构建知识库（旧）</a></li>
+</ul>
+<!-- 参考与补漏：本次仅迁移上述飞书导出原文，不额外进行课程知识补写或学习完成判定。 --></main></body></html>

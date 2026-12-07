@@ -1,0 +1,217 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>56 文档的增、删、检索</title><style>body{margin:0;background:#f3f5f9;color:#243146;font:17px/1.85 system-ui,"Microsoft YaHei",sans-serif}main{max-width:1080px;margin:28px auto;padding:34px 42px;background:white;border-radius:12px}h1,h2,h3,h4{line-height:1.45;color:#142b47}h2{border-bottom:1px solid #dde4ee;padding-bottom:8px;margin-top:2em}a{color:#155fb8;overflow-wrap:anywhere}table{border-collapse:collapse;display:block;overflow:auto;margin:20px 0}td,th{border:1px solid #d6deea;padding:9px 14px;min-width:70px;text-align:left}th{background:#edf3fa}pre{background:#172335;color:#edf3ff;border-radius:8px;padding:18px;overflow:auto;font:14px/1.65 Consolas,monospace}code{font-family:Consolas,monospace}img{max-width:100%;height:auto}blockquote{border-left:4px solid #779bc8;background:#eef4fc;padding:10px 18px;margin:18px 0}li{margin:5px 0}nav{font-size:15px} @media(max-width:700px){main{margin:0;padding:20px;border-radius:0}body{font-size:16px}}</style></head><body><main><nav><a href="../../../%E9%A3%9E%E4%B9%A6%E8%B5%84%E6%96%99%E5%AF%BC%E5%85%A5%E7%B4%A2%E5%BC%95.html">课程导入索引</a> · <a href="56%20%E6%96%87%E6%A1%A3%E7%9A%84%E5%A2%9E%E3%80%81%E5%88%A0%E3%80%81%E6%A3%80%E7%B4%A2.md">Markdown 源文件</a></nav><h1 id="56">56 文档的增、删、检索</h1>
+<blockquote>
+<p>资料导入：2026-12-03（北京时间）。以下为用户下载的飞书课程导出正文，按课节主题拆分；不代表已经学习或执行其中代码。原件另有完整归档。</p>
+</blockquote>
+<!-- feishu-source: 第1节 RAG Agent; lines: 1557-1771 -->
+<blockquote>
+<p>来源：<a href="../../../../../%E5%8F%82%E8%80%83%E8%B5%84%E6%96%99/%E9%BB%91%E9%A9%ACLangChain-LangGraph%E8%AF%BE%E7%A8%8B%E7%AC%94%E8%AE%B0/04-%E9%A3%9E%E4%B9%A6%E5%8E%9F%E5%A7%8B%E5%AF%BC%E5%87%BA-2026-12-03/%E8%A7%A3%E5%8E%8B%E5%8E%9F%E6%96%87/%E7%AC%AC1%E8%8A%82%20RAG%20Agent/%E7%AC%AC1%E8%8A%82%20RAG%20Agent.md">第1节 RAG Agent</a>，导出文件第 1557—1771 行。</p>
+</blockquote>
+<h4 id="_1">添加/删除文档</h4>
+<p>添加和删除方法：</p>
+<ul>
+<li>
+<p><code>add_documents</code>：<em>接收</em><code>list[Document]</code>，可以批量添加文档</p>
+</li>
+<li>
+<p><code>delete</code>：接收list[str]，也就是id集合，可以根据id批量删除文档</p>
+</li>
+</ul>
+<p>示例代码：</p>
+<pre><code class="language-Python">*# 保存文档到向量数据库
+ids = vector_store.add_documents(docs)
+
+**print(ids)*
+</code></pre>
+<p>删除文档：</p>
+<pre><code class="language-Python">*# 删除旧文档*
+vector_store.delete(["doc_1", "doc_2"])
+</code></pre>
+<h4 id="_2">检索文档</h4>
+<p>VectorStore提供了多个检索文档的方法，例如：</p>
+<ul>
+<li>
+<p><code>search</code>: 通用搜索方法，支持最多样化的参数</p>
+</li>
+<li>
+<p><code>similarity_search</code>: 基于相似度的搜索</p>
+</li>
+<li>
+<p><code>similarity_search_with_relevance_scores</code>: 基于相似度搜索，并且会返回相似度得分</p>
+</li>
+<li>
+<p>...</p>
+</li>
+</ul>
+<p>大多数情况下我们都希望使用相似度搜索，也就是<code>similarity_search</code>，而且<code>similarity_search</code>与<code>similarity_search_with_relevance_scores</code>的参数基本一致。</p>
+<p>下面我们<code>similarity_search</code>为例来学习用法。</p>
+<p><code>similarity_search</code>方法实现文档相似度检索，其核心参数为：</p>
+<ul>
+<li><code>query</code>: 查询条件（用户的问题）</li>
+</ul>
+<p>其它参数(并不是所有向量库都支持):</p>
+<ul>
+<li>
+<p><code>k</code>: 要返回的文档最大数量（默认值：4）</p>
+</li>
+<li>
+<p><code>score_threshold</code>: 相似度打分的最小阈值，低于这个分值的文档会被丢弃</p>
+</li>
+<li>
+<p><code>filter</code>: 按文档元数据（metadata）筛选</p>
+</li>
+</ul>
+<h5 id="_3">相似度检索</h5>
+<p>先来演示<code>similarity_search</code>方法，只返回文档，没有得分。返回值类型是<code>list[Document]</code>:</p>
+<pre><code class="language-Python">*# 用户问题*
+query = "论语中教育的目的是什么"
+
+*# 相似度检索，返回值是list[Document]*
+results = vector_store.similarity_search(
+    query=query,
+    k = 5,
+)
+
+*# 打印结果*
+for doc in results:
+    print(doc.model_dump_json(indent=2))
+</code></pre>
+<p>结果：</p>
+<pre><code class="language-JSON">{
+  "id": "doc_3",
+  "metadata": {
+    "h2": "第一节 中外教育家及其教育思想",
+    "h3": "（三）孔子及《论语》主要思想",
+    "h1": "第一章 教育概述"
+  },
+  "page_content": "### （三）孔子及《论语》主要思想  \n**教育作用**：庶、富、教；性相近，习相远。  \n**教育对象**：“有教无类”，教育民主思想。  \n**教育目的**：以完善人格为教育的首要目的，培养士和君子。  \n**教学内容**：文、行、忠、义。  \n**教学过程**：学、思、习、行。  \n**教学原则**：因材施教、启发诱导、学思结合、谦虚笃实。  \n**教师观**：其身正，不令而行；其身不正，虽令不从。",
+  "type": "Document"
+}
+{
+  "id": "doc_4",
+  "metadata": {
+    "h3": "（四）孟子主要思想",
+    "h1": "第一章 教育概述",
+    "h2": "第一节 中外教育家及其教育思想"
+  },
+  "page_content": "### （四）孟子主要思想  \n**人性论**：人性本善，人先天具有仁、义、礼、智四个“善端”。  \n**教育作用**：发扬善端，培养道德完人，得天下英才而教育之。  \n**教学原则**：循序渐进，专心有恒。",
+  "type": "Document"
+}
+{
+  "id": "doc_5",
+  "metadata": {
+    "h2": "第一节 中外教育家及其教育思想",
+    "h3": "（五）荀子主要思想",
+    "h1": "第一章 教育概述"
+  },
+  "page_content": "### （五）荀子主要思想  \n**人性论**：性恶论，化性起伪，善德是后天习得的，重视教育的作用。  \n**教学原则**：学以致用，锲而不舍。",
+  "type": "Document"
+}
+
+</code></pre>
+<h5 id="_4">带相似度得分的检索</h5>
+<p>如果希望在返回结果中带上得分，就要用到<code>similarity_search_with_score</code>方法。但需要注意的是：</p>
+<ul>
+<li>
+<p><code>similarity_search</code>的返回值是<code>list[Document]</code></p>
+</li>
+<li>
+<p><code>similarity_search_with_score</code>的返回值是<code>list[tuple[Document, float]]</code></p>
+</li>
+</ul>
+<p>示例代码：</p>
+<pre><code class="language-Python">*# 相似度搜索并返回分数，结果是list[tuple[Document, float]]
+results = vector_store.similarity_search_with_score(
+    query,
+    k = 5,
+)
+
+# 遍历结果，
+for doc, score in results:
+    print(f"==========score: {score}=============")
+**    print(doc.model_dump_json(indent=2))*
+</code></pre>
+<p>结果中不仅有文档，还有分数：</p>
+<pre><code class="language-JSON">==========score: 0.6077842937433189=============
+{
+  "id": "doc_3",
+  "metadata": {
+    "h1": "第一章 教育概述",
+    "h3": "（三）孔子及《论语》主要思想",
+    "h2": "第一节 中外教育家及其教育思想"
+  },
+  "page_content": "### （三）孔子及《论语》主要思想  \n**教育作用**：庶、富、教；性相近，习相远。  \n**教育对象**：“有教无类”，教育民主思想。  \n**教育目的**：以完善人格为教育的首要目的，培养士和君子。  \n**教学内容**：文、行、忠、义。  \n**教学过程**：学、思、习、行。  \n**教学原则**：因材施教、启发诱导、学思结合、谦虚笃实。  \n**教师观**：其身正，不令而行；其身不正，虽令不从。",
+  "type": "Document"
+}
+==========score: 0.48631210300679806=============
+{
+  "id": "doc_4",
+  "metadata": {
+    "h3": "（四）孟子主要思想",
+    "h1": "第一章 教育概述",
+    "h2": "第一节 中外教育家及其教育思想"
+  },
+  "page_content": "### （四）孟子主要思想  \n**人性论**：人性本善，人先天具有仁、义、礼、智四个“善端”。  \n**教育作用**：发扬善端，培养道德完人，得天下英才而教育之。  \n**教学原则**：循序渐进，专心有恒。",
+  "type": "Document"
+}
+==========score: 0.4439771109641514=============
+{
+  "id": "doc_5",
+  "metadata": {
+    "h2": "第一节 中外教育家及其教育思想",
+    "h3": "（五）荀子主要思想",
+    "h1": "第一章 教育概述"
+  },
+  "page_content": "### （五）荀子主要思想  \n**人性论**：性恶论，化性起伪，善德是后天习得的，重视教育的作用。  \n**教学原则**：学以致用，锲而不舍。",
+  "type": "Document"
+}
+</code></pre>
+<h3 id="_5">总结</h3>
+<p><strong>知识库构建核心组件：</strong></p>
+<table>
+<thead>
+<tr>
+<th>组件</th>
+<th>作用</th>
+<th>常用选择</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Document Loader</td>
+<td>加载原始文档</td>
+<td>MinerU, Docling</td>
+</tr>
+<tr>
+<td>Text Splitter</td>
+<td>切分文档为chunk</td>
+<td>RecursiveCharacterTextSplitter</td>
+</tr>
+<tr>
+<td>Embeddings</td>
+<td>文本转向量</td>
+<td>DashScopeEmbeddings  , BGE-M3, qwen3-embedding:0.6b</td>
+</tr>
+<tr>
+<td>Vector Store</td>
+<td>存储和检索向量</td>
+<td>InMemory(开发), Chroma(中小), Milvus(大规模)</td>
+</tr>
+</tbody>
+</table>
+<p>关键参数建议：</p>
+<ul>
+<li>
+<p><strong>chunk_size</strong>: 建议 200\~1000，取决于文档类型和模型上下文长度</p>
+</li>
+<li>
+<p><strong>chunk_overlap</strong>: 建议 chunk_size 的 10%\~20%</p>
+</li>
+<li>
+<p><strong>k (检索数量)</strong>: 建议 3\~10，太少可能遗漏，太多可能引入噪声</p>
+</li>
+</ul>
+<h2 id="_6">相关资料</h2>
+<ul>
+<li><a href="../../../%E8%A1%A5%E5%85%85%E8%B5%84%E6%96%99/%E6%9E%84%E5%BB%BA%E7%9F%A5%E8%AF%86%E5%BA%93%EF%BC%88%E6%97%A7%EF%BC%89.html">构建知识库（旧）</a></li>
+</ul>
+<!-- 参考与补漏：本次仅迁移上述飞书导出原文，不额外进行课程知识补写或学习完成判定。 --></main></body></html>

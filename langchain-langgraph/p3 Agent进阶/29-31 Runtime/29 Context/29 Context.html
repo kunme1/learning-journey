@@ -1,0 +1,182 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>29 Context</title><style>body{margin:0;background:#f3f5f9;color:#243146;font:17px/1.85 system-ui,"Microsoft YaHei",sans-serif}main{max-width:1080px;margin:28px auto;padding:34px 42px;background:white;border-radius:12px}h1,h2,h3,h4{line-height:1.45;color:#142b47}h2{border-bottom:1px solid #dde4ee;padding-bottom:8px;margin-top:2em}a{color:#155fb8;overflow-wrap:anywhere}table{border-collapse:collapse;display:block;overflow:auto;margin:20px 0}td,th{border:1px solid #d6deea;padding:9px 14px;min-width:70px;text-align:left}th{background:#edf3fa}pre{background:#172335;color:#edf3ff;border-radius:8px;padding:18px;overflow:auto;font:14px/1.65 Consolas,monospace}code{font-family:Consolas,monospace}img{max-width:100%;height:auto}blockquote{border-left:4px solid #779bc8;background:#eef4fc;padding:10px 18px;margin:18px 0}li{margin:5px 0}nav{font-size:15px} @media(max-width:700px){main{margin:0;padding:20px;border-radius:0}body{font-size:16px}}</style></head><body><main><nav><a href="../../../%E9%A3%9E%E4%B9%A6%E8%B5%84%E6%96%99%E5%AF%BC%E5%85%A5%E7%B4%A2%E5%BC%95.html">课程导入索引</a> · <a href="29%20Context.md">Markdown 源文件</a></nav><h1 id="29-context">29 Context</h1>
+<blockquote>
+<p>资料导入：2026-12-03（北京时间）。以下为用户下载的飞书课程导出正文，按课节主题拆分；不代表已经学习或执行其中代码。原件另有完整归档。</p>
+</blockquote>
+<!-- feishu-source: 第1节. Runtime; lines: 1-195 -->
+<blockquote>
+<p>来源：<a href="../../../../../%E5%8F%82%E8%80%83%E8%B5%84%E6%96%99/%E9%BB%91%E9%A9%ACLangChain-LangGraph%E8%AF%BE%E7%A8%8B%E7%AC%94%E8%AE%B0/04-%E9%A3%9E%E4%B9%A6%E5%8E%9F%E5%A7%8B%E5%AF%BC%E5%87%BA-2026-12-03/%E8%A7%A3%E5%8E%8B%E5%8E%9F%E6%96%87/%E7%AC%AC1%E8%8A%82.%20Runtime/%E7%AC%AC1%E8%8A%82.%20Runtime.md">第1节. Runtime</a>，导出文件第 1—195 行。</p>
+</blockquote>
+<h2 id="1-runtime">第1节. Runtime</h2>
+<p>LangChain 的 <code>create_agent</code> 底层运行在 LangGraph Runtime 之上。Runtime 可以理解为 Agent 每次执行时拿到的“运行环境”，其中与数据管理最相关的三个部分是：</p>
+<ul>
+<li>
+<p><code>Context</code>：本次调用需要的静态身份和依赖。</p>
+</li>
+<li>
+<p><code>State</code>：执行过程中不断变化的短期状态。</p>
+</li>
+<li>
+<p><code>Store</code>：跨会话保存的长期数据。</p>
+</li>
+</ul>
+<p>学完本节，应该能够：</p>
+<ol>
+<li>
+<p>根据“是否变化”和“存活多久”区分 Context、State、Store。</p>
+</li>
+<li>
+<p>理解 Runtime Context 与大模型上下文窗口不是同一个概念。</p>
+</li>
+<li>
+<p>使用 <code>context_schema</code> 声明 Context 的数据结构。</p>
+</li>
+<li>
+<p>在调用 Agent 时通过 <code>context=</code> 注入运行信息。</p>
+</li>
+<li>
+<p>在工具内部通过 <code>ToolRuntime</code> 读取 Context。</p>
+</li>
+<li>
+<p>判断哪些数据适合放入 Context，哪些不适合。</p>
+</li>
+</ol>
+<h2 id="runtime">认识Runtime</h2>
+<p>Runtime是LangChain的Agent运行时对外暴露的对象，其中包含的核心数据有：</p>
+<table>
+<thead>
+<tr>
+<th>概念</th>
+<th>作用</th>
+<th>读写</th>
+<th>典型生命周期</th>
+<th>典型内容</th>
+<th>访问方式</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Context</td>
+<td>注入本次运行所需的身份、配置和依赖</td>
+<td>只读</td>
+<td>单次调用</td>
+<td>user_id、tenant_id、权限、数据库连接</td>
+<td><code>runtime.context</code></td>
+</tr>
+<tr>
+<td>State</td>
+<td>保存 Agent 执行中产生的动态数据</td>
+<td>可读写</td>
+<td>同一会话：同一thread_id的多次调用</td>
+<td>消息、步骤结果、计数器、业务流程状态</td>
+<td><code>runtime.state</code></td>
+</tr>
+<tr>
+<td>Store</td>
+<td>保存跨会话需要复用的数据</td>
+<td>可读写</td>
+<td>跨会话；</td>
+<td>用户偏好、长期记忆、历史资料</td>
+<td><code>runtime.store</code></td>
+</tr>
+</tbody>
+</table>
+<p>判断数据放在哪里，可以连续问两个问题：</p>
+<ol>
+<li>
+<p>这份数据在执行过程中会不会变化？不变化，优先考虑 Context。</p>
+</li>
+<li>
+<p>如果会变化，下一次会话还要不要使用？只在当前会话使用放 State，跨会话复用放 Store。</p>
+</li>
+</ol>
+<p>更多Runtime信息可以查看官方文档：<a href="https://docs.langchain.com/oss/python/langchain/runtime">Runtime - Docs by LangChain</a></p>
+<h2 id="context">Context（运行上下文）</h2>
+<p>Runtime Context 是一种依赖注入机制：调用者在运行开始时把用户身份、租户信息、权限或外部服务连接传给 Agent，节点、中间件和工具在执行时再从 Runtime 读取。</p>
+<p>它解决的是三个工程问题：</p>
+<ul>
+<li>
+<p>避免把用户 ID、数据库连接等信息硬编码进工具。</p>
+</li>
+<li>
+<p>同一个 Agent 可以安全地服务不同用户和租户。</p>
+</li>
+<li>
+<p>工具的业务参数只保留真正需要模型填写的内容。</p>
+</li>
+</ul>
+<p>Context 中的数据默认不会自动发给大模型；只有代码主动读取并把内容加入提示词或工具结果时，模型才会看到它。</p>
+<p>例如，在系统中用户通常会先登录，然后访问agent，我们就可以把登录用户信息存入Context，在Agent内部的Middleware或Tool旧能很方便的通过<code>runtime.context</code>获取用户信息。而这个用户信息并不会让模型看到，也不需要作为参数让模型传递，纯粹是Agent内部信息。</p>
+<h3 id="_1">准备数据</h3>
+<p>下面，我们就以一个多租户的在线教育Agent系统为例，来演示Context的用法。</p>
+<p>我们先准备一个字典，模拟一个多租户的在线教育项目数据库，其中的租户就是学校，user就是学员：</p>
+<pre><code class="language-Python">*# 字典key是租户tenant_id，字典value是租户对应的user信息，也是字典。user字典的key是user_id*
+USER_DATABASE = {
+    "school_a": {
+        "u001": {"name": "虎哥", "course": "LangChain 开发指南"},
+        "u002": {"name": "小明", "course": "Java开发入门"},
+    },
+    "school_b": {
+        "u001": {"name": "涛哥", "course": "Python 入门"},
+        "u002": {"name": "阿伟", "course": "VibeCoding 实战"},
+    }
+}
+</code></pre>
+<p>下面用“查询当前用户资料”演示 Context。模型只负责决定何时调用工具，不负责填写 <code>user_id</code> 和 <code>tenant_id</code>；工具从可信的 Runtime Context 中读取它们。</p>
+<h3 id="context-schema">定义Context Schema</h3>
+<p>首先，我们需要约定Context的数据结构，这里要使用<code>@dataclass</code>来定义，省去定义<code>__init__</code>等魔法函数</p>
+<p>示例代码：</p>
+<pre><code class="language-Python">from dataclasses import dataclass
+
+*@dataclass(**frozen=True**)*
+class UserContext:
+    *"""Agent运行时上下文"""
+    user_id: str
+**    tenant_id: str*
+
+</code></pre>
+<p>说明：</p>
+<p>定义UserContext类就是一个<code>context_schema</code> ，作用是给 Context 提供明确的数据结构。<code>frozen=True</code> 不是 LangChain 的硬性要求，但能表达“运行内不可修改”的设计意图。</p>
+<h3 id="toolcontext">在Tool中使用Context</h3>
+<p>在tool中，我们可以添加runtime参数，然后利用<code>runtime.context</code>来访问Context：</p>
+<pre><code class="language-Python">from langchain.tools import tool, ToolRuntime
+
+@tool
+def get_current_user_profile(runtime: ToolRuntime[UserContext]):
+    *"""查询当前登录用户的资料。"""*
+
+*    # 获取context*
+*    *ctx= runtime.context
+
+    *# 根据user_id和tenant_id获取用户信息*
+*    *profile = USER_DATABASE.get(ctx.tenant_id, {}).get(ctx.user_id)
+
+    return (
+        f"姓名：{profile['name']}，"
+        f"课程：{profile['course']}，"
+    )
+</code></pre>
+<h3 id="agentcontext">给Agent添加Context</h3>
+<p>在定义Agent时，需要指定我们创建好的Context：</p>
+<pre><code class="language-Python">*from langchain.agents import create_agent
+
+# 创建Agent时指定context_schema
+agent = create_agent(
+    model="deepseek-flash",
+    tools=[get_current_user_profile],
+    context_schema=UserContext,  # 指定Context类型
+    system_prompt="你是课程平台助手。需要用户资料时调用工具。"
+**)*
+</code></pre>
+<p>调用Agent时，可以传递Context信息：</p>
+<pre><code class="language-Python">*from langchain.messages import HumanMessage
+
+# 调用时通过Context传递用户信息
+response = agent.invoke(
+    {"messages": [HumanMessage("Hello, 帮我查询我正在学习的课程")]},
+    context=UserContext(user_id="u001", tenant_id="school_a")
+)
+
+for message in response['messages']:
+**    message.pretty_print()*
+</code></pre>
+<!-- 参考与补漏：本次仅迁移上述飞书导出原文，不额外进行课程知识补写或学习完成判定。 --></main></body></html>

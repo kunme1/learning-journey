@@ -1,0 +1,36 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>71 AI应用发展历程</title><style>body{margin:0;background:#f3f5f9;color:#243146;font:17px/1.85 system-ui,"Microsoft YaHei",sans-serif}main{max-width:1080px;margin:28px auto;padding:34px 42px;background:white;border-radius:12px}h1,h2,h3,h4{line-height:1.45;color:#142b47}h2{border-bottom:1px solid #dde4ee;padding-bottom:8px;margin-top:2em}a{color:#155fb8;overflow-wrap:anywhere}table{border-collapse:collapse;display:block;overflow:auto;margin:20px 0}td,th{border:1px solid #d6deea;padding:9px 14px;min-width:70px;text-align:left}th{background:#edf3fa}pre{background:#172335;color:#edf3ff;border-radius:8px;padding:18px;overflow:auto;font:14px/1.65 Consolas,monospace}code{font-family:Consolas,monospace}img{max-width:100%;height:auto}blockquote{border-left:4px solid #779bc8;background:#eef4fc;padding:10px 18px;margin:18px 0}li{margin:5px 0}nav{font-size:15px} @media(max-width:700px){main{margin:0;padding:20px;border-radius:0}body{font-size:16px}}</style></head><body><main><nav><a href="../../../%E9%A3%9E%E4%B9%A6%E8%B5%84%E6%96%99%E5%AF%BC%E5%85%A5%E7%B4%A2%E5%BC%95.html">课程导入索引</a> · <a href="71%20AI%E5%BA%94%E7%94%A8%E5%8F%91%E5%B1%95%E5%8E%86%E7%A8%8B.md">Markdown 源文件</a></nav><h1 id="71-ai">71 AI应用发展历程</h1>
+<blockquote>
+<p>资料导入：2026-12-03（北京时间）。以下为用户下载的飞书课程导出正文，按课节主题拆分；不代表已经学习或执行其中代码。原件另有完整归档。</p>
+</blockquote>
+<!-- feishu-source: 第5章. LangGraph; lines: 17-74 -->
+<blockquote>
+<p>来源：<a href="../../../../../%E5%8F%82%E8%80%83%E8%B5%84%E6%96%99/%E9%BB%91%E9%A9%ACLangChain-LangGraph%E8%AF%BE%E7%A8%8B%E7%AC%94%E8%AE%B0/04-%E9%A3%9E%E4%B9%A6%E5%8E%9F%E5%A7%8B%E5%AF%BC%E5%87%BA-2026-12-03/%E8%A7%A3%E5%8E%8B%E5%8E%9F%E6%96%87/%E7%AC%AC5%E7%AB%A0.%20LangGraph/%E7%AC%AC5%E7%AB%A0.%20LangGraph.md">第5章. LangGraph</a>，导出文件第 17—74 行。</p>
+</blockquote>
+<h2 id="ai">AI应用的发展</h2>
+<h3 id="llm">简单LLM应用</h3>
+<p>在早期，AI应用就是简单的调用LLM：</p>
+<p>这时候的AI应用能力有限：</p>
+<ul>
+<li>
+<p>无法调用工具</p>
+</li>
+<li>
+<p>无法访问外部数据</p>
+</li>
+<li>
+<p>无法实现复杂多步骤任务</p>
+</li>
+</ul>
+<h3 id="llmchain">链式LLM应用（Chain）</h3>
+<p>为了增强LLM应用的能力，人们开始自定义程序执行流程，添加额外的步骤：</p>
+<p>例如，在调用LLM前加入<strong>知识检索</strong>（retrieval），在模型调用之后加入<strong>工具调用</strong>（tool calls），此时整个由程序控制的工作流就形成了一个<strong>链条</strong>（<strong>Chain</strong>）。早期的LangChain也就是基于这种理念设计，这也是LangChain名字的由来。</p>
+<p>这种人工定制的工作流特点是<strong>稳定可靠（Reliable）</strong>，你不管执行多少次，流程一定是这样，不会出现意外情况。但是它缺乏<strong>自主智能（Agentic）</strong>，距离真正的智能体相差甚远<strong>。</strong></p>
+<h3 id="agent">智能体（Agent）</h3>
+<p>所谓的<strong>智能体</strong>，就是指应用的执行工作流应该由LLM来决定，也就是让AI来自主规划工作流。</p>
+<p>例如，由LLM来决定接下来应该执行Step 2 还是 Step 3：</p>
+<p>甚至，完全由LLM自主决定所有的执行流程：</p>
+<h3 id="_1">稳定度与自主控制力</h3>
+<p>虽然都是Agent，但上面的两个例子恰好是Agent的两个极端，或者说是LLM对应用控制能力的两个极端：</p>
+<p>但是，Agent的自主控制能力与稳定程度之间是对立的两端，通常来说，LLM自主控制的越多，应用的稳定程度就会越小：</p>
+<p>所以，通常来说，我们只能在可靠度和自主控制程度之间选择一个平衡点。</p>
+<!-- 参考与补漏：本次仅迁移上述飞书导出原文，不额外进行课程知识补写或学习完成判定。 --></main></body></html>

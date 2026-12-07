@@ -1,0 +1,79 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>63 准备工作</title><style>body{margin:0;background:#f3f5f9;color:#243146;font:17px/1.85 system-ui,"Microsoft YaHei",sans-serif}main{max-width:1080px;margin:28px auto;padding:34px 42px;background:white;border-radius:12px}h1,h2,h3,h4{line-height:1.45;color:#142b47}h2{border-bottom:1px solid #dde4ee;padding-bottom:8px;margin-top:2em}a{color:#155fb8;overflow-wrap:anywhere}table{border-collapse:collapse;display:block;overflow:auto;margin:20px 0}td,th{border:1px solid #d6deea;padding:9px 14px;min-width:70px;text-align:left}th{background:#edf3fa}pre{background:#172335;color:#edf3ff;border-radius:8px;padding:18px;overflow:auto;font:14px/1.65 Consolas,monospace}code{font-family:Consolas,monospace}img{max-width:100%;height:auto}blockquote{border-left:4px solid #779bc8;background:#eef4fc;padding:10px 18px;margin:18px 0}li{margin:5px 0}nav{font-size:15px} @media(max-width:700px){main{margin:0;padding:20px;border-radius:0}body{font-size:16px}}</style></head><body><main><nav><a href="../../../%E9%A3%9E%E4%B9%A6%E8%B5%84%E6%96%99%E5%AF%BC%E5%85%A5%E7%B4%A2%E5%BC%95.html">课程导入索引</a> · <a href="63%20%E5%87%86%E5%A4%87%E5%B7%A5%E4%BD%9C.md">Markdown 源文件</a></nav><h1 id="63">63 准备工作</h1>
+<blockquote>
+<p>资料导入：2026-12-03（北京时间）。以下为用户下载的飞书课程导出正文，按课节主题拆分；不代表已经学习或执行其中代码。原件另有完整归档。</p>
+</blockquote>
+<!-- feishu-source: 第2节 Milvus向量库; lines: 391-481 -->
+<blockquote>
+<p>来源：<a href="../../../../../%E5%8F%82%E8%80%83%E8%B5%84%E6%96%99/%E9%BB%91%E9%A9%ACLangChain-LangGraph%E8%AF%BE%E7%A8%8B%E7%AC%94%E8%AE%B0/04-%E9%A3%9E%E4%B9%A6%E5%8E%9F%E5%A7%8B%E5%AF%BC%E5%87%BA-2026-12-03/%E8%A7%A3%E5%8E%8B%E5%8E%9F%E6%96%87/%E7%AC%AC2%E8%8A%82%20Milvus%E5%90%91%E9%87%8F%E5%BA%93/%E7%AC%AC2%E8%8A%82%20Milvus%E5%90%91%E9%87%8F%E5%BA%93.md">第2节 Milvus向量库</a>，导出文件第 391—481 行。</p>
+</blockquote>
+<h2 id="_1">准备工作</h2>
+<p>正式开始演示Milvus用法之前，我们要做一些准备工作：</p>
+<ul>
+<li>
+<p>安装Milvus依赖</p>
+</li>
+<li>
+<p>准备文档</p>
+</li>
+<li>
+<p>初始化向量模型</p>
+</li>
+</ul>
+<h3 id="_2">安装依赖</h3>
+<p>首先是安装依赖：</p>
+<pre><code class="language-Python">uv add pymilvus
+</code></pre>
+<h3 id="_3">准备文档</h3>
+<p>我们先把要写入索引库的文档准备好。</p>
+<p>在Notebook中新建一个Cell，把昨天的文档处理代码准备好：</p>
+<pre><code class="language-Python">from langchain_text_splitters import MarkdownHeaderTextSplitter
+
+def prepare_docs():
+    *# =============1.准备文档================*
+*    *with open('./resources/评估.md', 'r', encoding='utf-8') as f:
+        doc = f.read()
+
+    *# =============2.切分文档================*
+*    # 切分依据，这里是按照三级标题*
+*    *headers_to_split_on = [
+        ("#", "h1"),
+        ("##", "h2"),
+        ("###", "h3"),
+    ]
+
+    *# 创建切分器*
+*    *markdown_splitter = MarkdownHeaderTextSplitter(
+        headers_to_split_on,
+        strip_headers=False  *# 在正文中是否去除标题，False，不去除*
+*    *)
+
+    *# 切分文档, 返回的是 list[Document]*
+*    *docs = markdown_splitter.split_text(doc)
+
+    return docs
+
+docs = prepare_docs()
+</code></pre>
+<p>切分好的文档结构是这样的：</p>
+<pre><code class="language-JSON">{
+  "id": null,
+  "metadata": {
+    "h1": "第一章 教育概述",
+    "h2": "第一节 中外教育家及其教育思想",
+    "h3": "（一）教育学萌芽时期代表作"
+  },
+  "page_content": "# 第一章 教育概述  \n## 第一节 中外教育家及其教育思想  \n### （一）教育学萌芽时期代表作  \n国内：《学记》，世界最早，成文于战国末期，作者是乐正克。  \n国外：昆体良《雄辩术原理》/《论演说家的教育》。",
+  "type": "Document"
+}
+</code></pre>
+<h3 id="_4">向量模型</h3>
+<p>我们依然使用之前演示过的<code>OllamaEmbedding</code>：</p>
+<pre><code class="language-Python">from langchain_ollama import OllamaEmbeddings
+
+*# 1.初始化向量模型，可以把文档转稠密向量*
+embeddings = OllamaEmbeddings(
+    model="qwen3-embedding:0.6b",  *# 性价比高的模型*
+*    *dimensions=1024  *# 可选：减少维度以节省存储*
+)
+</code></pre>
+<!-- 参考与补漏：本次仅迁移上述飞书导出原文，不额外进行课程知识补写或学习完成判定。 --></main></body></html>

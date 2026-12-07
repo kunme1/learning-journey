@@ -1,0 +1,870 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>RAG评估</title><style>body{margin:0;background:#f3f5f9;color:#243146;font:17px/1.85 system-ui,"Microsoft YaHei",sans-serif}main{max-width:1080px;margin:28px auto;padding:34px 42px;background:white;border-radius:12px}h1,h2,h3,h4{line-height:1.45;color:#142b47}h2{border-bottom:1px solid #dde4ee;padding-bottom:8px;margin-top:2em}a{color:#155fb8;overflow-wrap:anywhere}table{border-collapse:collapse;display:block;overflow:auto;margin:20px 0}td,th{border:1px solid #d6deea;padding:9px 14px;min-width:70px;text-align:left}th{background:#edf3fa}pre{background:#172335;color:#edf3ff;border-radius:8px;padding:18px;overflow:auto;font:14px/1.65 Consolas,monospace}code{font-family:Consolas,monospace}img{max-width:100%;height:auto}blockquote{border-left:4px solid #779bc8;background:#eef4fc;padding:10px 18px;margin:18px 0}li{margin:5px 0}nav{font-size:15px} @media(max-width:700px){main{margin:0;padding:20px;border-radius:0}body{font-size:16px}}</style></head><body><main><nav><a href="../%E9%A3%9E%E4%B9%A6%E8%B5%84%E6%96%99%E5%AF%BC%E5%85%A5%E7%B4%A2%E5%BC%95.html">课程导入索引</a> · <a href="RAG%E8%AF%84%E4%BC%B0.md">Markdown 源文件</a></nav><h1 id="rag">RAG评估</h1>
+<blockquote>
+<p>资料导入：2026-12-03（北京时间）。以下为用户下载的飞书课程导出正文，按课节主题拆分；不代表已经学习或执行其中代码。原件另有完整归档。</p>
+</blockquote>
+<!-- feishu-source: RAG评估; lines: 1-1002 -->
+<blockquote>
+<p>来源：<a href="../../../%E5%8F%82%E8%80%83%E8%B5%84%E6%96%99/%E9%BB%91%E9%A9%ACLangChain-LangGraph%E8%AF%BE%E7%A8%8B%E7%AC%94%E8%AE%B0/04-%E9%A3%9E%E4%B9%A6%E5%8E%9F%E5%A7%8B%E5%AF%BC%E5%87%BA-2026-12-03/%E8%A7%A3%E5%8E%8B%E5%8E%9F%E6%96%87/RAG%E8%AF%84%E4%BC%B0/RAG%E8%AF%84%E4%BC%B0.md">RAG评估</a>，导出文件第 1—1002 行。</p>
+</blockquote>
+<h2 id="rag_1">RAG评估</h2>
+<p>构建RAG系统后，必须回答一个问题：<strong>这个系统到底好不好？</strong></p>
+<p>RAG评估需要从两个维度同时考量：</p>
+<ul>
+<li>
+<p><strong>检索质量</strong> — 搜对了吗？Recall、Precision、MRR</p>
+</li>
+<li>
+<p><strong>生成质量</strong> — 回答对了吗？Faithfulness、Correctness、Relevancy</p>
+</li>
+</ul>
+<p>本节我们就来学习如何系统的对一个RAG系统进行标准化评估。</p>
+<h2 id="rag_2">RAG评估工具概览</h2>
+<table>
+<thead>
+<tr>
+<th>工具</th>
+<th>特点</th>
+<th>适用场景</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>RAGAS</strong></td>
+<td>开源标准，指标最全</td>
+<td>RAG系统日常评估</td>
+</tr>
+<tr>
+<td><strong>LangSmith</strong></td>
+<td>LangChain官方平台</td>
+<td>追踪+评估一体化</td>
+</tr>
+<tr>
+<td><strong>DeepEval</strong></td>
+<td>语法简洁，CI/CD友好</td>
+<td>自动化测试流水线</td>
+</tr>
+<tr>
+<td><strong>TruLens</strong></td>
+<td>可视化反馈闭环</td>
+<td>调试和迭代优化</td>
+</tr>
+</tbody>
+</table>
+<p>其中 <strong>RAGAS</strong> 是社区使用最广的RAG评估框架，提供多个核心指标覆盖检索和生成全流程。</p>
+<h3 id="_1">评估数据说明</h3>
+<p>新版 RAGAS 使用 <code>ragas.Dataset</code>（替代旧的 HuggingFace <code>Dataset</code>）。</p>
+<p>新版数据集要求以下4个字段：</p>
+<table>
+<thead>
+<tr>
+<th>字段名</th>
+<th>含义</th>
+<th>来源</th>
+<th>需要 Ground Truth 的指标</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>user_input</code></td>
+<td>用户问题</td>
+<td>人工或自动生成</td>
+<td>Context Recall / Entities Recall / Noise Sensitivity</td>
+</tr>
+<tr>
+<td><code>retrieved_contexts</code></td>
+<td>RAG 系统召回的文档列表</td>
+<td>RAG 检索阶段输出</td>
+<td>所有检索指标</td>
+</tr>
+<tr>
+<td><code>response</code></td>
+<td>RAG 系统生成的回答</td>
+<td>RAG 生成阶段输出</td>
+<td>Faithfulness / Answer Relevancy / Noise Sensitivity</td>
+</tr>
+<tr>
+<td><code>reference</code></td>
+<td>标准答案</td>
+<td>人工标注</td>
+<td>Context Recall / Entities Recall / Noise Sensitivity</td>
+</tr>
+</tbody>
+</table>
+<p><strong>数据集示例</strong>（<code>ragas.Dataset</code> 单行）：</p>
+<pre><code class="language-JSON">{
+    "user_input": "孔子的教育思想有哪些？",
+    "retrieved_contexts": [
+        "孔子主张有教无类，认为人人都应该接受教育...",
+        "孔子提出因材施教、启发诱导等教学原则..."
+    ],
+    "response": "孔子主张有教无类，提出因材施教、启发诱导、学思结合等教学原则。",
+    "reference": "孔子主张有教无类，提出因材施教、启发诱导、学思结合、谦虚笃实四大教学原则。教育目的是培养士和君子。"
+}
+</code></pre>
+<blockquote>
+<p>旧 API 字段名对照：</p>
+<ul>
+<li>
+<p><code>question</code> → <code>user_input</code></p>
+</li>
+<li>
+<p><code>contexts</code> → <code>retrieved_contexts</code></p>
+</li>
+<li>
+<p><code>answer</code> → <code>response</code></p>
+</li>
+<li>
+<p><code>ground_truth</code> → <code>reference</code></p>
+</li>
+</ul>
+<p>新版本中这些字段名是强制的。</p>
+</blockquote>
+<h3 id="ragas">安装RAGAS</h3>
+<p>接下来我们安装RAGAS：</p>
+<p>```Plain Text
+uv add ragas</p>
+<pre><code>
+
+
+注意安装的版本，ragas最新是`0.4.3`版本，如果安装的版本不对可以在`pyproject.toml`中修改版本号。
+
+
+
+新版RAGAS与旧版差异很大，数据集、API都有非常大的变化。
+
+
+
+&gt; **兼容性注意**：RAGAS 0\.4\.x 在 `ragas/llms/base.py` 中硬导入了 `langchain_community.chat_models.vertexai`，但 `langchain-community` 0\.4\+ 已移除该模块。如果遇到 `ModuleNotFoundError: No module named 'langchain_community.chat_models.vertexai'`，在 `.venv/Lib/site-packages/langchain_community/chat_models/` 下创建 `vertexai.py` 空壳即可：
+&gt; 
+&gt; 
+&gt; 
+&gt; ```Python
+&gt; from langchain_core.language_models import BaseChatModel
+&gt; class ChatVertexAI(BaseChatModel):
+&gt;     pass
+&gt; ```
+&gt; 
+&gt; 
+&gt; 
+&gt; 根源：RAGAS 把 `ChatVertexAI` 写成了顶层 `import`（而非惰性加载），而它实际上只用于 `isinstance` 检查，从不实例化。这是 RAGAS 对 LangChain 内部模块结构的过度耦合，期待后续版本修复。
+&gt; 
+&gt; 
+
+
+
+### RAGAS 核心指标详解
+
+
+
+RAGAS 在"RAG评估"类别下提供8个指标（6个文本 \+ 2个多模态）。下面逐一说明 **6个核心文本指标**。
+
+
+
+```Plain Text
+用户问题 ──→ 检索阶段 ──────────────→ 生成阶段 ──────────→ 回答
+              │                           │
+              ├─ Context Precision        ├─ Faithfulness
+              ├─ Context Recall           ├─ Response Relevancy
+              ├─ Context Entities Recall  └─ Noise Sensitivity
+              └─ (检索质量)
+</code></pre>
+<p>接下来我们就来学习者6种指标的评估方式。</p>
+<h4 id="context-precision">Context Precision（上下文精度）</h4>
+<p><strong>测什么</strong>：检索返回的文档中，有多少是真正和问题相关的？同时考虑排名——相关文档排得越靠前，分数越高。</p>
+<p><strong>公式</strong>：</p>
+<p>$\text{Context Precision}@K = \frac{\sum_{i=1}^{K} \bigl( \text{relevant}_i \times \frac{|{\text{relevant in top }i}|}{i} \bigr)} {|{\text{total relevant documents}}|} $</p>
+<p>简化理解：前 K 个结果中，相关文档排得越靠前贡献越大（排第1位权重1，排第3位权重1/3）。</p>
+<p><strong>举例</strong>：</p>
+<ul>
+<li>
+<p>用户问："孔子的教育思想有哪些？"</p>
+</li>
+<li>
+<p>检索返回：① 孔子：有教无类、因材施教 ✓ ② 孟子：性善论 ✗ ③ 荀子：性恶论 ✗</p>
+</li>
+<li>
+<p>只有①相关且排在第一位 → Context Precision ≈ 1.0（高）</p>
+</li>
+<li>
+<p>若顺序为：① 孟子 ✗ ② 荀子 ✗ ③ 孔子 ✓，则相关文档排在第3位 → 分数低</p>
+</li>
+</ul>
+<p><strong>目标</strong>：&gt;= 0.85</p>
+<h4 id="context-recall">Context Recall（上下文召回率）</h4>
+<p><strong>测什么</strong>：Ground Truth 中包含的信息，检索回来的文档覆盖了多少？有没有漏掉关键信息？</p>
+<p><strong>公式</strong>：</p>
+<p>$\text{Context Recall} = \frac{|\text{检索文档能支持的 GT 陈述数}|}{|\text{GT 中总陈述数}|} $</p>
+<p>RAGAS 将 Ground Truth（标准答案） 拆解为原子陈述，逐一判断能否从检索文档中推断出来。</p>
+<p><strong>举例</strong>：</p>
+<ul>
+<li>
+<p>问题："《学记》提出了哪些教学原则？"</p>
+</li>
+<li>
+<p>Ground Truth："教学相长、豫时孙摩、长善救失、启发诱导"（4条）</p>
+</li>
+<li>
+<p>检索只返回了"教学相长"和"启发诱导"相关内容 → Context Recall ≈ 2/4 = 0.5（低）</p>
+</li>
+</ul>
+<p><strong>目标</strong>：&gt;= 0.70</p>
+<h4 id="context-entities-recall">Context Entities Recall（事实上下文召回）</h4>
+<p><strong>测什么</strong>：Ground Truth 中出现的实体（人名、地名、术语、数字等），检索回来的文档覆盖了多少？适用于事实密集型场景。</p>
+<p><strong>公式</strong>：</p>
+<p>$\text{Context Entities Recall} = \frac{|\text{RE} \cap \text{RCE}|}{|\text{RE}|} $</p>
+<p>其中 RE = Ground Truth 中的实体集合，RCE = 检索文档中的实体集合。</p>
+<p><strong>举例</strong>：</p>
+<ul>
+<li>
+<p>问题："夸美纽斯有什么贡献？"</p>
+</li>
+<li>
+<p>Ground Truth 实体：{夸美纽斯, 大教学论, 班级授课制, 泛智教育, 学年制}</p>
+</li>
+<li>
+<p>检索文档实体：{夸美纽斯, 大教学论, 班级授课制} → 命中3个</p>
+</li>
+<li>
+<p>Context Entities Recall = 3/5 = 0.6</p>
+</li>
+</ul>
+<p><strong>目标</strong>：&gt;= 0.70</p>
+<hr/>
+<h4 id="faithfulness">Faithfulness（忠实度 / 反幻觉）</h4>
+<p><strong>测什么</strong>：模型回答中每一个事实陈述是否都能从检索文档中找到依据？检测"幻觉"的核心指标。</p>
+<p><strong>公式</strong>：</p>
+<p>$\text{Faithfulness} = \frac{|\text{检索文档能支持的陈述数}|}{|\text{回答中的总陈述数}|} $</p>
+<p>RAGAS 将回答拆解为原子级事实陈述，逐一用检索文档验证。</p>
+<p><strong>举例</strong>：</p>
+<ul>
+<li>
+<p>检索文档："夸美纽斯在《大教学论》中提出班级授课制。"</p>
+</li>
+<li>
+<p>模型回答："夸美纽斯提出了班级授课制和泛智教育，被称为教育学之父。"</p>
+</li>
+<li>
+<p>拆解：①"班级授课制" ✓ ②"泛智教育" ✗（文档无） ③"教育学之父" ✗（文档无）</p>
+</li>
+<li>
+<p>Faithfulness = 1/3 ≈ 0.33 —— 编造了2个事实</p>
+</li>
+</ul>
+<p><strong>目标</strong>：&gt;= 0.90</p>
+<h4 id="response-relevancy">Response Relevancy（回答相关性 / 切题度）</h4>
+<p><strong>测什么</strong>：模型的回答是否紧扣用户问题？有没有答非所问或跑题？</p>
+<blockquote>
+<p>注：Python 类名为 <code>AnswerRelevancy</code>，文档中称为 Response Relevancy。</p>
+</blockquote>
+<p><strong>公式</strong>：</p>
+<p>$\text{Response Relevancy} = \frac{1}{N} \sum_{i=1}^{N} \cos(E_{\text{original_question}},\  E_{\text{generated_question}_i}) $</p>
+<p>RAGAS 从模型回答反向生成 N 个问题，计算每个生成问题与原始问题的余弦相似度后取平均。</p>
+<p><strong>举例</strong>：</p>
+<ul>
+<li>
+<p>用户问："教育的本质属性是什么？"</p>
+</li>
+<li>
+<p>回答A："教育是有目的地培养人的社会活动。" → 反向问题 = "教育的本质属性是什么？" → 相似度高</p>
+</li>
+<li>
+<p>回答B："教育经历了原始、古代、现代三个阶段……" → 反向问题 = "教育经历了哪些阶段？" → 相似度低</p>
+</li>
+</ul>
+<p><strong>目标</strong>：&gt;= 0.88</p>
+<h4 id="noise-sensitivity">Noise Sensitivity（噪声敏感度）</h4>
+<p><strong>测什么</strong>：系统在利用检索文档时，产生错误回答的频率有多高？噪声敏感度越低，系统越鲁棒。</p>
+<p><strong>公式</strong>：</p>
+<p>$\text{Noise Sensitivity}_{\text{relevant}} = \frac{|\text{回答中的错误陈述数}|}{|\text{回答的总陈述数}|} $</p>
+<p>其中"错误陈述" = 不符合 Ground Truth 或无法归因于相关上下文的陈述。得分越低越好（0 = 完美）。</p>
+<p><strong>举例</strong>：</p>
+<ul>
+<li>
+<p>问题："LIC 以什么著称？"</p>
+</li>
+<li>
+<p>Ground Truth："LIC 是印度最大的保险公司，1956年成立，管理大规模投资组合。"</p>
+</li>
+<li>
+<p>模型回答："LIC是最佳保险公司，拥有庞大投资组合，对金融稳定有贡献。"</p>
+</li>
+<li>
+<p>拆解：①"最大保险公司" ✓ ②"投资组合" ✓ ③"对金融稳定有贡献" ✗（Ground Truth 未提及）</p>
+</li>
+<li>
+<p>Noise Sensitivity = 1/3 ≈ 0.333</p>
+</li>
+</ul>
+<p><strong>目标</strong>：\&lt;= 0.10（越低越好）</p>
+<h2 id="rag_3">准备被评估的RAG系统和数据集</h2>
+<p>我们先把上节的RAG系统搬过来。</p>
+<h3 id="_2">准备知识库和检索组件</h3>
+<h4 id="_3">加载文档</h4>
+<pre><code class="language-Python">*# 加载知识库 —— 与上一节的完整示例相同*
+from langchain_community.embeddings import DashScopeEmbeddings
+from langchain_core.vectorstores import InMemoryVectorStore
+from langchain_text_splitters import MarkdownHeaderTextSplitter
+from langchain_text_splitters import RecursiveCharacterTextSplitter
+from langchain_core.documents import Document
+import os
+
+*# 1. 加载并切分中二知识笔记*
+with open("./resources/评估.md", "r", encoding="utf-8") as f:
+    docs = f.read()
+
+*# 先用md结构切分*
+headers_to_split_on = [
+    ("#", "Header 1"),
+    ("##", "Header 2"),
+    ("###", "Header 3"),
+]
+markdown_splitter = MarkdownHeaderTextSplitter(headers_to_split_on)
+chunks = markdown_splitter.split_text(docs)
+
+*# 创建递归切分器*
+recursive_splitter = RecursiveCharacterTextSplitter(
+    chunk_size=200,
+    chunk_overlap=0,
+    separators=["\n\n", "\n", "。"]  *# 优先级从高到低*
+)
+
+ds = []
+idx = 1
+*# 定义方法，作用是给文档内容拼上三级标题和id*
+def handle_doc_header(doc: Document):
+    global idx
+    m = doc.metadata
+    doc.page_content = f"### {m['Header 3']}\n{doc.page_content}"
+    doc.id = f"doc_{idx}"
+    idx = idx + 1
+    return doc
+
+*# 遍历文档，判断大小，如果超过了200，再用递归大小切分*
+for doc in chunks:
+    m = doc.metadata
+    content = doc.page_content
+    if len(content) &gt; 200:
+        sub_docs = recursive_splitter.split_documents([doc])
+        ds.extend(handle_doc_header(d) for d in sub_docs)
+    else:
+        ds.append(handle_doc_header(doc))
+
+for chunk in ds:
+    print(len(chunk.page_content))
+    print(chunk.id)
+    print(chunk)
+    print("=" * 60)
+</code></pre>
+<h4 id="_4">准备知识库和工具</h4>
+<pre><code class="language-Python">*# 2. 向量化（DashScope Embedding）*
+embeddings = DashScopeEmbeddings(
+    model="text-embedding-v3",
+    dashscope_api_key=os.getenv("DASHSCOPE_API_KEY")
+)
+vectorstore = InMemoryVectorStore(embeddings)
+vectorstore.add_documents(ds)
+retriever = vectorstore.as_retriever(kw_args={"k": 3})
+
+print(f"知识库已就绪: {len(ds)} 个文档切片")
+
+*# 3. BM25 稀疏检索*
+import bm25s
+import pkuseg  *# 如果需要对中文分词*
+
+seg = pkuseg.pkuseg()
+
+
+def create_bm25_index(metadata_corpus, index_path="./db/my_index2.bm25", k1=1.5, b=0.75):
+    if os.path.exists(index_path):
+        print(f"索引文件已存在，正在加载: {index_path}")
+        _retriever = bm25s.BM25.load(index_path, load_corpus=True)
+    else:
+        print(f"未找到索引文件，正在创建新索引...")
+        *# 对语料进行分词*
+*        *corpus_tokens = [seg.cut(doc["content"]) for doc in metadata_corpus]
+        *# 基于原始文档创建索引库，将来检索出来的也是原始文档*
+*        *_retriever = bm25s.BM25(k1=k1, b=b, corpus=metadata_corpus)
+        *# 创建索引*
+*        *_retriever.index(corpus_tokens)
+        *# 保存到本地*
+*        *_retriever.save(index_path)
+        print(f"索引已保存至: {index_path}")
+
+    return _retriever
+
+
+metadata_corpus = [{"id": doc.id, "content": doc.page_content} for doc in ds]
+bm25_retriever = create_bm25_index(metadata_corpus)
+
+
+def bm25_search(query: str, k: int = 3):
+    query_tokens = [seg.cut(query)]
+    results, scores = bm25_retriever.retrieve(query_tokens, k=k)
+    return [(results[0, i], scores[0, i]) for i in range(results.shape[1])]
+
+
+print("BM25 检索器已就绪")
+
+
+*# 4. RRF 融合*
+def reciprocal_rank_fusion(ranked_lists, k=60):
+    rrf_scores = {}
+    results = {}
+    for rank_list in ranked_lists:
+        for rank, doc in enumerate(rank_list, start=1):
+            doc_id = doc["id"]
+            rrf_scores[doc_id] = rrf_scores.get(doc_id, 0) + 1.0 / (k + rank)
+            results[doc_id] = doc
+    sorted_docs = sorted(rrf_scores.items(), key=lambda x: x[1], reverse=True)
+    return [results[doc_id] for doc_id, score in sorted_docs]
+
+
+print("RRF 融合已就绪")
+
+*# 5. Cross-Encoder 重排序*
+import torch
+from sentence_transformers import CrossEncoder
+
+cross_model = CrossEncoder(
+    "Qwen/Qwen3-Reranker-0.6B",
+    device="cuda" if torch.cuda.is_available() else "cpu"
+)
+
+
+def cross_encoder_rerank(query: str, docs, top_k: int = 3):
+    scores = cross_model.predict([(query, doc["content"]) for doc in docs])
+    for i, s in enumerate(scores):
+        docs[i]["score"] = float(s)
+    sorted_docs = sorted(docs, key=lambda x: x["score"], reverse=True)
+    positive_docs = [doc for doc in sorted_docs if doc["score"] &gt; 0]
+    return positive_docs[:min(top_k, len(positive_docs))]
+
+
+print("Cross-Encoder 已就绪")
+print("\n所有检索组件准备完成！")
+</code></pre>
+<h3 id="agent">创建Agent</h3>
+<pre><code class="language-Python">*# 构建 Agent —— 与 3.2 最后一节的完整示例相同*
+from langchain.tools import tool, ToolRuntime
+from langchain.agents import create_agent, AgentState
+
+
+def retrieve_docs(query: str, top_k: int):
+    *"""混合检索：稠密 + 稀疏 + RRF + CrossEncoder"""*
+*    # 1. 稠密检索*
+*    *vector_results = vectorstore.similarity_search(query, k=top_k)
+    *# 2. 稀疏检索 BM25*
+*    *bm25_results_list = bm25_search(query, k=top_k)
+    if not vector_results or not bm25_results_list:
+        return []
+    *# 3. RRF 融合*
+*    *vector_rs = [{"id": doc.id, "content": doc.page_content} for doc in vector_results]
+    bm25_rs = [doc for doc, _ in bm25_results_list]
+    rrf_results = reciprocal_rank_fusion([vector_rs, bm25_rs])
+    *# 4. Cross-Encoder 重排序*
+*    *return cross_encoder_rerank(query, rrf_results, top_k)
+
+
+*# tool 内部顺手把检索结果存下来，供评估时提取 context，避免检索两次*
+contexts_store = {}
+
+
+@tool
+def search_knowledge_base(query: str, runtime: ToolRuntime[AgentState]) -&gt; str:
+    *"""搜索知识库，获取教育学、名人等的知识。需要查找资料时使用。"""*
+*    *final_docs = retrieve_docs(query, 5)
+    if not final_docs:
+        return "未找到相关文档"
+
+    *# 顺手存 context，评估取用*
+*    *msg = runtime.state['messages'][0].content
+    cs = contexts_store.get(msg, [])
+    cs.extend([doc["content"] for doc in final_docs])
+    contexts_store[msg] = list(set(cs))
+
+    return "\n\n".join(doc["content"] for doc in final_docs)
+
+
+rag_agent = create_agent(
+    model="deepseek-chat",
+    tools=[search_knowledge_base],
+    system_prompt="""
+    你是一个教资考试答题助手。你必须严格遵守以下规则：
+
+    1. 有关教资的问题**只能**调用`search_knowledge_base`工具来查阅相关文档，根据文档信息回答问题
+    2. **禁止**添加任何你自己的知识、理解或推断
+    3. **禁止**扩展、举例或给出建议
+    4. 如果参考文档中没有相关信息，直接回复"根据提供的资料，无法回答此问题"
+    5. 回答要简洁，直接引用原文，不要改写或总结
+    """,
+)
+
+print("RAG Agent 创建完成！（混合检索：稠密+BM25+RRF+CrossEncoder）")
+</code></pre>
+<h3 id="_5">准备数据集</h3>
+<p>数据集的每条数据包含4部分：</p>
+<ul>
+<li>
+<p><code>user_input</code>：问题</p>
+</li>
+<li>
+<p><code>reference</code>：标准答案</p>
+</li>
+<li>
+<p><code>retrieved_contexts</code>：召回的文档</p>
+</li>
+<li>
+<p><code>response</code>：RAG系统生成的答案</p>
+</li>
+</ul>
+<p>前两个需要提前提供好，后两个则是需要调用RAG系统生成。在资料的resources目录已经提供好了一份数据集:</p>
+<p><code>./experiments/datasets/rag_eval.csv</code>，其中已经包含了<code>user_input</code>和<code>reference</code>两部分。</p>
+<p>接下来，我们只要加载这份文档，循环遍历每个<code>user_input</code>，调用RAG系统生成检索文档（<code>retrieved_contexts</code>），生成答案（<code>response</code>），最终组装数据集即可。</p>
+<pre><code class="language-Python">*# 收集 Agent 回答和检索上下文，构建 ragas.Dataset*
+import json
+import time
+from ragas import Dataset
+import os
+
+
+def create_dataset():
+    *"""创建dataset，先尝试本地加载，如果没有则重新生成"""*
+
+*    # 1. 创建 ragas Dataset*
+*    *dataset = Dataset(name="rag_eval", backend="local/csv", root_dir="./experiments")
+    if os.path.exists("./experiments/datasets/rag_eval.csv"):
+        *# 尝试读取本地数据*
+*        *dataset.reload()
+    *# 如果有数据，直接返回，没有则重新生成数据集*
+*    *if len(dataset) &gt; 0:
+        print(f"加载了 {len(dataset)} 个测试数据集，不再重新生成")
+        return dataset
+
+    *# 2. 加载评估问题*
+*    *with open("./resources/ragas_eval_dataset.json", "r", encoding="utf-8") as f:
+        eval_data = json.load(f)
+
+    print(f"加载了 {len(eval_data)} 个评估问题")
+
+    *# 3.调用Agent，生成response和context*
+
+*    # 每次 Agent 调用后的等待时间（秒），避免触发模型提供商限流*
+*    # DeepSeek 免费版建议 1~2s，付费版可适当降低，根据实际报错调整*
+*    *REQUEST_DELAY = 1
+
+    print(f"开始收集回答和上下文（共 {len(eval_data)} 题，间隔 {REQUEST_DELAY}s）...")
+    print("-" * 50)
+
+    for i, item in enumerate(eval_data):
+        query = item["question"]
+
+        *# 调用 Agent —— 内部 search_knowledge_base tool 会将检索结果存入 contexts_store*
+*        *response = rag_agent.invoke(
+            {"messages": [{"role": "user", "content": query}]},
+            {"configurable": {"thread_id": f"eval-{i}"}}
+        )
+        answer = response["messages"][-1].content
+
+        *# 从 tool 的 store 中取 context（一次检索，不重复）*
+*        *contexts = contexts_store.get(query, [])
+
+        *# 写入数据集*
+*        *dataset.append({
+            "user_input": query,
+            "response": answer,
+            "retrieved_contexts": contexts,
+            "reference": item["ground_truth"],
+        })
+
+        print(f"[{i + 1}/{len(eval_data)}] {query[:40]}... ✓ (contexts: {len(contexts)}条)")
+
+        *# 等待一会儿再发下一个请求，避免触发限流*
+*        *if i &lt; len(eval_data) - 1:  *# 最后一条不用等*
+*            *time.sleep(REQUEST_DELAY)
+
+    dataset.save()
+    print(f"\n评估数据集已保存: {len(eval_data)} 个样本 -&gt; ./experiments/rag_eval/")
+    return dataset
+
+
+*# 调用函数，创建dataset*
+dataset = create_dataset()
+</code></pre>
+<h2 id="ragas_1">RAGAS 评估</h2>
+<p>RAGAS 需要 LLM 和 Embedding 模型作为评判器（Judge），推荐用强模型以确保评估可靠性。最新版本中默认是基于OpenAI的客户端协议，虽然可配置但也仅支持国外的几种模型协议。所以我们需要手动初始化。</p>
+<h3 id="_6">准备模型</h3>
+<p>由于RAGAS默认支持OpenAI的客户端协议，所以我们不能用LangChain来初始化。而是改用OpenAI的客户端。</p>
+<pre><code class="language-Python">*# 新 API：@experiment 装饰器 + 标准指标*
+from ragas.llms import llm_factory
+from ragas.embeddings.base import embedding_factory
+from openai import AsyncOpenAI
+
+*# 这里用的是OpenAI的官方SDK，连的是DeepSeek，当然你也可以用本地模型*
+llm_client = AsyncOpenAI(
+    api_key=os.getenv("DEEPSEEK_API_KEY"),
+    base_url=os.getenv("DEEPSEEK_BASE_URL")
+
+)
+*# 这里用的是OpenAI的官方DK，但连的还是免费的阿里云百炼，当然你也可以用本地模型*
+embedding_client = AsyncOpenAI(
+    api_key=os.getenv("DASHSCOPE_API_KEY"),
+    base_url=os.getenv("DASHSCOPE_BASE_URL")
+)
+
+*# 文本推理模型*
+evaluator_llm = llm_factory(
+    model="deepseek-chat", client=llm_client, max_tokens=384000)
+*# 向量模型*
+evaluator_embeddings = embedding_factory(
+    model="text-embedding-v3", client=embedding_client)
+</code></pre>
+<h3 id="_7">指标评估</h3>
+<p>准备好了模型，接下来就可以开始评估了，我们先进行一次调用，做个简单测试.</p>
+<p>我们随意获取一条数据集：</p>
+<pre><code class="language-Python">print(dataset.__getitem__(3))
+</code></pre>
+<p>内容：</p>
+<pre><code class="language-SQL">{
+'user_input': '孟子和荀子的人性论观点有什么不同？',
+'response': '根据提供的资料，孟子和荀子的人性论观点不同如下：\n\n- **孟子**主张**人性本善**，认为人先天具有仁、义、礼、智四个"善端"。\n- **荀子**主张**性恶论**，认为善德是后天习得的，重视教育的作用，即"化性起伪"。', 
+'retrieved_contexts': [
+    '### （四）孟子主要思想\n**人性论**：人性本善，人先天具有仁、义、礼、智四个“善端”。  \n**教育作用**：发扬善端，培养道德完人，得天下英才而教育之。  \n**教学原则**：循序渐进，专心有恒。',
+     '### （五）荀子主要思想\n**人性论**：性恶论，化性起伪，善德是后天习得的，重视教育的作用。  \n**教学原则**：学以致用，锲而不舍。'
+], 
+'reference': '孟子主张性善论，认为人先天具有仁、义、礼、智四个善端；荀子主张性恶论，认为善德是后天习得的，强调化性起伪，重视教育的作用。'
+}
+</code></pre>
+<p>我们提取出其中的字段：</p>
+<pre><code class="language-Python">row = dataset.__getitem__(3)
+user_input = row.get("user_input")
+response = row.get("response")
+retrieved_contexts = row.get("retrieved_contexts")
+reference = row.get("reference")
+</code></pre>
+<p>测试：</p>
+<pre><code class="language-Python">*# 6个核心指标（从 collections 导入）*
+from ragas.metrics.collections import (
+    Faithfulness,  *# 忠实度*
+*    *AnswerRelevancy,  *# 回答相关性*
+*    *ContextPrecision,  *# 上下文精度*
+*    *ContextEntityRecall,  *# 上下文实体召回*
+*    *NoiseSensitivity,  *# 噪声敏感度*
+*    *ContextRecall  *# 上下文召回*
+)
+
+print(f"========开始评估：input:{user_input}===========")
+*# ---- 检索阶段指标 ----*
+cp = ContextPrecision(llm=evaluator_llm)
+
+cp_result = await cp.ascore(
+    user_input=user_input,
+    reference=reference,
+    retrieved_contexts=retrieved_contexts,
+)
+print(f"运行完成context precision评估,score: {cp_result},进度1/6\n")
+
+cr = ContextRecall(llm=evaluator_llm)
+cr_result = await cr.ascore(
+    user_input=user_input,
+    reference=reference,
+    retrieved_contexts=retrieved_contexts,
+)
+print(f"运行完成context recall评估,score: {cr_result},进度2/6\n")
+
+cer = ContextEntityRecall(llm=evaluator_llm)
+cer_result = await cer.ascore(
+    reference=reference,
+    retrieved_contexts=retrieved_contexts,
+)
+print(f"运行完成ContextEntityRecall评估,score: {cer_result},进度3/6\n")
+*# ---- 生成阶段指标 ----*
+faith = Faithfulness(llm=evaluator_llm)
+
+faith_result = await faith.ascore(
+    user_input=user_input,
+    response=response,
+    retrieved_contexts=retrieved_contexts,
+)
+print(f"运行完成Faithfulness评估,score: {faith_result},进度4/6\n")
+
+ar = AnswerRelevancy(llm=evaluator_llm, embeddings=evaluator_embeddings)
+ar_result = await ar.ascore(
+    user_input=user_input,
+    response=response,
+)
+print(f"运行完成AnswerRelevancy评估,score: {ar_result},进度5/6\n")
+
+ns = NoiseSensitivity(llm=evaluator_llm)
+ns_result = await ns.ascore(
+    user_input=user_input,
+    response=response,
+    reference=reference,
+    retrieved_contexts=retrieved_contexts,
+)
+print(f"运行完成NoiseSensitivity评估,score: {ns_result},进度6/6\n")
+print(f"========================评估完成==========================")
+</code></pre>
+<p>评估时间会比较长，耐心等待后，就能看到结果：</p>
+<pre><code class="language-Python">========开始评估：input:孟子和荀子的人性论观点有什么不同？===========
+运行完成context precision评估,score: MetricResult(value=0.99999999995),进度1/6
+
+运行完成context recall评估,score: MetricResult(value=1.0),进度2/6
+
+运行完成ContextEntityRecall评估,score: MetricResult(value=0.3333333329629629),进度3/6
+
+运行完成Faithfulness评估,score: MetricResult(value=1.0),进度4/6
+
+运行完成AnswerRelevancy评估,score: MetricResult(value=0.9989301211146673),进度5/6
+
+运行完成NoiseSensitivity评估,score: MetricResult(value=0.0),进度6/6
+
+========================评估完成==========================
+</code></pre>
+<h3 id="experiment">定义experiment</h3>
+<p>新版的RAGAS中，把评估任务称为experiment，也就是实验。之所以叫这个名字，是因为所有的实验数据都是流痕的，可追溯的，不像之前老版本中是黑盒打分。</p>
+<p>创建实验其实就是定义函数，但要用<code>@experiment</code>装饰器。</p>
+<pre><code class="language-Python">*# 新 API：@experiment 装饰器 + 标准指标*
+from ragas import experiment
+from pydantic import BaseModel
+
+
+*# 定义实验结果模型*
+class EvalResult(BaseModel):
+    context_recall: float
+    faithfulness: float
+
+
+*# 定义实验：逐行评分*
+@experiment(experiment_model=EvalResult)
+async def run_rag_eval(row):
+    *# 先把评估的数据准备好*
+*    *user_input = row.get("user_input")
+    reference = row.get("reference")
+    retrieved_contexts = row.get("retrieved_contexts")
+    response = row.get("response")
+
+    print(f"开始评估：input:{user_input} , 进度0/2")
+    *# ---- 检索阶段指标 ----*
+*    *cr = ContextRecall(llm=evaluator_llm)
+    cr_result = await cr.ascore(
+        user_input=user_input,
+        reference=reference,
+        retrieved_contexts=retrieved_contexts,
+    )
+    print(f"完成cr_result评估 , 进度1/2")
+    *# ---- 生产阶段指标 ----*
+*    *faith = Faithfulness(llm=evaluator_llm)
+    faith_result = await faith.ascore(
+        user_input=user_input,
+        response=response,
+        retrieved_contexts=retrieved_contexts,
+    )
+    print(f"完成faith_result评估 , 进度2/2")
+    *# 封装所有结果*
+*    *return EvalResult(
+        context_recall=cr_result.value,
+        faithfulness=faith_result.value
+    )
+
+
+print("实验函数已定义")
+print(f"结果模型字段: {list(EvalResult.model_fields.keys())}")
+</code></pre>
+<h3 id="_8">批量评估</h3>
+<p>接下来就是跑评估实验了，这个过程非常长，需要耐心等待。</p>
+<p>为了节省时间，我们从dataset中随机抽取 10%作为测试的数据集</p>
+<pre><code class="language-Python">*# 为了节省时间，我们从dataset中随机抽取 10%作为测试的数据集*
+train_dataset, test_dataset = dataset.train_test_split(test_size=0.1)
+print(test_dataset) # Dataset(name=rag_eval_test,  len=4)
+</code></pre>
+<p>开始测试：</p>
+<pre><code class="language-Python">*# 把数据集的评估name设定与原来一致，这样就会保存到dataset一样的目录，方便查看*
+tds = Dataset.from_pandas(test_dataset.to_pandas(), name="rag_eval", backend="local/csv", root_dir="./experiments")
+
+# 开始评估
+results = await run_rag_eval.arun(tds, name="rag_baseline")
+
+*# 查看结果*
+print("=" * 60)
+print("RAGAS 评估报告")
+print("=" * 60)
+print()
+
+print(f"\n实验记录已保存至: ./experiments/rag_baseline/")
+</code></pre>
+<p>运行结果：</p>
+<pre><code class="language-Python">Running experiment:   0%|          | 0/4 [00:00&lt;?, ?it/s]
+开始评估：input:课程现代化的三大代表人物是谁？ , 进度0/2
+开始评估：input:教育对政治发展有哪些作用？ , 进度0/2
+开始评估：input:原始社会的教育形态有哪些特点？ , 进度0/2
+开始评估：input:巴班斯基的教育理论是什么？ , 进度0/2
+完成cr_result评估 , 进度1/2
+完成cr_result评估 , 进度1/2
+完成cr_result评估 , 进度1/2
+完成cr_result评估 , 进度1/2
+Running experiment:  25%|██▌       | 1/4 [00:13&lt;00:40, 13.36s/it]
+完成faith_result评估 , 进度2/2
+完成faith_result评估 , 进度2/2
+Running experiment:  75%|███████▌  | 3/4 [00:14&lt;00:03,  3.77s/it]
+完成faith_result评估 , 进度2/2
+Running experiment: 100%|██████████| 4/4 [00:14&lt;00:00,  3.65s/it]
+完成faith_result评估 , 进度2/2
+============================================================
+RAGAS 评估报告
+============================================================
+
+
+实验记录已保存至: ./experiments/rag_baseline/
+</code></pre>
+<h3 id="_9">评估结果解读</h3>
+<table>
+<thead>
+<tr>
+<th>指标</th>
+<th>发现问题</th>
+<th>优化方向</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Faithfulness 低</td>
+<td>模型在编造，没有基于文档回答</td>
+<td>加强系统提示、降低temperature</td>
+</tr>
+<tr>
+<td>Context Precision 低</td>
+<td>检索返回了无关内容（噪声多）</td>
+<td>优化chunk_size、加入Query Rewriting</td>
+</tr>
+<tr>
+<td>Context Recall 低</td>
+<td>需要的信息没有检索到（缺信息）</td>
+<td>调整embedding模型、增大k、加入Hybrid Search</td>
+</tr>
+<tr>
+<td>Context Entities Recall 低</td>
+<td>关键实体（人名、术语、数字）未覆盖</td>
+<td>加入BM25关键词检索、优化chunk策略</td>
+</tr>
+<tr>
+<td>Answer Relevancy 低</td>
+<td>模型回答跑题了</td>
+<td>优化Prompt、限制回答范围</td>
+</tr>
+<tr>
+<td>Noise Sensitivity 高</td>
+<td>噪声文档导致回答出错</td>
+<td>加入Cross-Encoder重排序、提升检索精度</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p>注意：Noise Sensitivity 是唯一"越低越好"的指标。0表示完美（没有因噪声产生错误），接近1表示几乎所有回答都有错误。</p>
+</blockquote>
+<h2 id="_10">相关资料</h2>
+<ul>
+<li><a href="../p4%20RAG/57-59%20RAG%E6%99%BA%E8%83%BD%E4%BD%93/57%20RAGAgent%E7%9A%84%E6%9E%B6%E6%9E%84%E8%AE%BE%E8%AE%A1/57%20RAGAgent%E7%9A%84%E6%9E%B6%E6%9E%84%E8%AE%BE%E8%AE%A1.html">57 RAGAgent的架构设计</a></li>
+<li><a href="../p4%20RAG/57-59%20RAG%E6%99%BA%E8%83%BD%E4%BD%93/58%202Step%E6%9E%B6%E6%9E%84/58%202Step%E6%9E%B6%E6%9E%84.html">58 2Step架构</a></li>
+<li><a href="../p4%20RAG/57-59%20RAG%E6%99%BA%E8%83%BD%E4%BD%93/59%20AgenticRAG%E6%9E%B6%E6%9E%84/59%20AgenticRAG%E6%9E%B6%E6%9E%84.html">59 AgenticRAG架构</a></li>
+</ul>
+<!-- 参考与补漏：本次仅迁移上述飞书导出原文，不额外进行课程知识补写或学习完成判定。 --></main></body></html>

@@ -1,0 +1,63 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>54 阿里云百炼平台</title><style>body{margin:0;background:#f3f5f9;color:#243146;font:17px/1.85 system-ui,"Microsoft YaHei",sans-serif}main{max-width:1080px;margin:28px auto;padding:34px 42px;background:white;border-radius:12px}h1,h2,h3,h4{line-height:1.45;color:#142b47}h2{border-bottom:1px solid #dde4ee;padding-bottom:8px;margin-top:2em}a{color:#155fb8;overflow-wrap:anywhere}table{border-collapse:collapse;display:block;overflow:auto;margin:20px 0}td,th{border:1px solid #d6deea;padding:9px 14px;min-width:70px;text-align:left}th{background:#edf3fa}pre{background:#172335;color:#edf3ff;border-radius:8px;padding:18px;overflow:auto;font:14px/1.65 Consolas,monospace}code{font-family:Consolas,monospace}img{max-width:100%;height:auto}blockquote{border-left:4px solid #779bc8;background:#eef4fc;padding:10px 18px;margin:18px 0}li{margin:5px 0}nav{font-size:15px} @media(max-width:700px){main{margin:0;padding:20px;border-radius:0}body{font-size:16px}}</style></head><body><main><nav><a href="../../../%E9%A3%9E%E4%B9%A6%E8%B5%84%E6%96%99%E5%AF%BC%E5%85%A5%E7%B4%A2%E5%BC%95.html">课程导入索引</a> · <a href="54%20%E9%98%BF%E9%87%8C%E4%BA%91%E7%99%BE%E7%82%BC%E5%B9%B3%E5%8F%B0.md">Markdown 源文件</a></nav><h1 id="54">54 阿里云百炼平台</h1>
+<blockquote>
+<p>资料导入：2026-12-03（北京时间）。以下为用户下载的飞书课程导出正文，按课节主题拆分；不代表已经学习或执行其中代码。原件另有完整归档。</p>
+</blockquote>
+<!-- feishu-source: 第1节 RAG Agent; lines: 1387-1453 -->
+<blockquote>
+<p>来源：<a href="../../../../../%E5%8F%82%E8%80%83%E8%B5%84%E6%96%99/%E9%BB%91%E9%A9%ACLangChain-LangGraph%E8%AF%BE%E7%A8%8B%E7%AC%94%E8%AE%B0/04-%E9%A3%9E%E4%B9%A6%E5%8E%9F%E5%A7%8B%E5%AF%BC%E5%87%BA-2026-12-03/%E8%A7%A3%E5%8E%8B%E5%8E%9F%E6%96%87/%E7%AC%AC1%E8%8A%82%20RAG%20Agent/%E7%AC%AC1%E8%8A%82%20RAG%20Agent.md">第1节 RAG Agent</a>，导出文件第 1387—1453 行。</p>
+</blockquote>
+<h4 id="embedding">阿里云Embedding</h4>
+<p>阿里云百炼平台也提供了很多文本向量化模型，比如qwen的<code>text-embedding-v3</code>、<code>text-embedding-v4</code>模型。只要注册并配置了阿里云保留的API_KEY，就都能使用。</p>
+<p>LangChain的社区(langchain-community)提供了对阿里云模型的支持，使用需要引入下面的依赖：</p>
+<pre><code class="language-Python">uv add langchain-community dashscope
+</code></pre>
+<p><strong>注意</strong>：langchain-community不再被langchain官方维护，也不再推荐使用，这里只做演示，不做推荐。</p>
+<p>示例代码：</p>
+<pre><code class="language-Python">from langchain_community.embeddings import DashScopeEmbeddings
+from dotenv import load_dotenv
+
+load_dotenv()
+
+# 初始化DashScopeEmbeddings，只需要指定模型名，会自动取.env读取DASHSCOPE_API_KEY
+embeddings = DashScopeEmbeddings(
+    model="text-embedding-v4"
+)
+
+
+*# 向量化单条文本*
+text = "我爱上班"
+*# 向量化后返回的是 list[float]*
+vector = embeddings.embed_query(text)
+
+print(f"文本: {text}")
+print(f"向量维度: {len(vector)}")
+print(f"向量前5维: {vector[:5]}")
+
+
+*# 批量向量化*
+texts = ["我要躺平", "我爱工作", "拒绝加班"]
+*# 批量向量化，可以理解成处理很多个知识片段，返回 list[list[float]]*
+vectors = embeddings.embed_documents(texts)
+
+print(f"\n批量向量化: {len(vectors)} 条, 维度: {len(vectors[0])}")
+
+
+print('==============衡量相似度===============')
+import numpy as np
+
+
+def cosine_similarity(vec1, vec2):
+    *"""余弦相似度函数"""*
+*    *dot = np.dot(vec1, vec2)
+    return dot / (np.linalg.norm(vec1) * np.linalg.norm(vec2))
+
+*# 比较向量相似度*
+for i, v in enumerate(vectors):
+    similarity = cosine_similarity(vector, v)
+    print(f"{texts[i]}:", similarity)
+</code></pre>
+<h2 id="_1">相关资料</h2>
+<ul>
+<li><a href="../../../%E8%A1%A5%E5%85%85%E8%B5%84%E6%96%99/%E6%9E%84%E5%BB%BA%E7%9F%A5%E8%AF%86%E5%BA%93%EF%BC%88%E6%97%A7%EF%BC%89.html">构建知识库（旧）</a></li>
+</ul>
+<!-- 参考与补漏：本次仅迁移上述飞书导出原文，不额外进行课程知识补写或学习完成判定。 --></main></body></html>

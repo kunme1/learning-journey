@@ -1,0 +1,245 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>19 工具（Tools）</title><style>body{margin:0;background:#f3f5f9;color:#243146;font:17px/1.85 system-ui,"Microsoft YaHei",sans-serif}main{max-width:1080px;margin:28px auto;padding:34px 42px;background:white;border-radius:12px}h1,h2,h3,h4{line-height:1.45;color:#142b47}h2{border-bottom:1px solid #dde4ee;padding-bottom:8px;margin-top:2em}a{color:#155fb8;overflow-wrap:anywhere}table{border-collapse:collapse;display:block;overflow:auto;margin:20px 0}td,th{border:1px solid #d6deea;padding:9px 14px;min-width:70px;text-align:left}th{background:#edf3fa}pre{background:#172335;color:#edf3ff;border-radius:8px;padding:18px;overflow:auto;font:14px/1.65 Consolas,monospace}code{font-family:Consolas,monospace}img{max-width:100%;height:auto}blockquote{border-left:4px solid #779bc8;background:#eef4fc;padding:10px 18px;margin:18px 0}li{margin:5px 0}nav{font-size:15px} @media(max-width:700px){main{margin:0;padding:20px;border-radius:0}body{font-size:16px}}</style></head><body><main><nav><a href="../../../%E9%A3%9E%E4%B9%A6%E8%B5%84%E6%96%99%E5%AF%BC%E5%85%A5%E7%B4%A2%E5%BC%95.html">课程导入索引</a> · <a href="19%20%E5%B7%A5%E5%85%B7%EF%BC%88Tools%EF%BC%89.md">Markdown 源文件</a></nav><h1 id="19-tools">19 工具（Tools）</h1>
+<blockquote>
+<p>资料导入：2026-12-03（北京时间）。以下为用户下载的飞书课程导出正文，按课节主题拆分；不代表已经学习或执行其中代码。原件另有完整归档。</p>
+</blockquote>
+<!-- feishu-source: 第1节. LangChain核心组件; lines: 1366-1672 -->
+<blockquote>
+<p>来源：<a href="../../../../../%E5%8F%82%E8%80%83%E8%B5%84%E6%96%99/%E9%BB%91%E9%A9%ACLangChain-LangGraph%E8%AF%BE%E7%A8%8B%E7%AC%94%E8%AE%B0/04-%E9%A3%9E%E4%B9%A6%E5%8E%9F%E5%A7%8B%E5%AF%BC%E5%87%BA-2026-12-03/%E8%A7%A3%E5%8E%8B%E5%8E%9F%E6%96%87/%E7%AC%AC1%E8%8A%82.%20LangChain%E6%A0%B8%E5%BF%83%E7%BB%84%E4%BB%B6/%E7%AC%AC1%E8%8A%82.%20LangChain%E6%A0%B8%E5%BF%83%E7%BB%84%E4%BB%B6.md">第1节. LangChain核心组件</a>，导出文件第 1366—1672 行。</p>
+</blockquote>
+<h2 id="tools">工具（Tools）</h2>
+<p>一个完整的Agent至少要包含两个关键的部分：</p>
+<ul>
+<li>
+<p><strong>模型</strong>：是Agent的大脑，负责推理、分析，规划任务步骤</p>
+</li>
+<li>
+<p><strong>工具</strong>：是Agent的手脚，负责执行任务，与外界交互</p>
+</li>
+</ul>
+<h3 id="_1">基本用法</h3>
+<p>我们先通过一个案例快速回顾Agent定义的步骤，以及Agent的工作原理。</p>
+<p>定义一个带有工具的Agent分为两步：</p>
+<ul>
+<li>
+<p>定义工具</p>
+</li>
+<li>
+<p>定义Agent，绑定工具</p>
+</li>
+</ul>
+<p>首先，使用tool装饰器定义工具：</p>
+<pre><code class="language-Python">*# 1.使用tool装饰器定义工具*
+from langchain.tools import tool
+
+@tool
+def get_weather(location: str) -&gt; str:
+    *"""*
+*    Get the weather in a given location.*
+*    Args:*
+*        location: city name or coordinates*
+*    """*
+*    *return f"Current weather in {location} is sunny"
+</code></pre>
+<p>接着，定义Agent，绑定工具：</p>
+<pre><code class="language-Python">from langchain.agents import create_agent
+from langchain_core.messages import HumanMessage
+
+*# 2.创建智能体，并绑定工具*
+agent = create_agent(
+    model="deepseek-chat",
+    tools=[get_weather]
+)
+
+*# 3.调用Agent*
+response = agent.invoke(
+    {"messages": [HumanMessage(content="杭州今天天气如何?")]},
+)
+
+for message in response['messages']:
+    message.pretty_print()
+</code></pre>
+<p>执行结果如下：</p>
+<pre><code class="language-Python">================================ Human Message =================================
+
+杭州今天天气如何?
+================================== Ai Message ==================================
+
+我来帮您查询杭州今天的天气情况。
+Tool Calls:
+  get_weather (call_00_FETE4MIR9p1Gr6uszgjcko6m)
+ Call ID: call_00_FETE4MIR9p1Gr6uszgjcko6m
+  Args:
+    location: 杭州
+================================= Tool Message =================================
+Name: get_weather
+
+Current weather in 杭州 is sunny
+================================== Ai Message ==================================
+
+根据查询结果，杭州今天的天气是晴朗的。天气很好，适合外出活动！
+</code></pre>
+<p>流程图：</p>
+<p>由此可见，所谓的工具，本质就是一个<strong>可调用的函数</strong>，要想让Agent知道有哪些工具可调用，该如何调用这些工具，就必须把这个函数的详细信息发送给模型。包括：</p>
+<ul>
+<li>
+<p>函数名</p>
+</li>
+<li>
+<p>函数的作用</p>
+</li>
+<li>
+<p>函数的参数和返回值信息</p>
+</li>
+</ul>
+<p>所以，定义工具的时候，关键就是把这些信息描述清楚即可。</p>
+<h3 id="_2">自定义工具</h3>
+<p>在LangChain中，定义工具的过程被大大简化，与定义普通函数几乎没什么差别，只是在一些细节上需要注意。</p>
+<p>首先，定义工具需要在函数上添加<code>@tool</code>装饰器。</p>
+<p>例如，我们定义一个计算平方根的数学工具：</p>
+<pre><code class="language-Python">*# 定义工具*
+from langchain.tools import tool
+
+@tool
+def square_root(x: float) -&gt; float:
+    *"""计算指定数字的平方根"""*
+*    *return x ** 0.5
+</code></pre>
+<p>智能体在工作时，需要将函数的名称、输入、作用传递给大模型，默认情况下这些信息的来源是：</p>
+<ul>
+<li>
+<p>工具名称：函数名</p>
+</li>
+<li>
+<p>工具输入：函数入参</p>
+</li>
+<li>
+<p>工具作用：函数的注释</p>
+</li>
+</ul>
+<p>当然，我们可以通过tool装饰器来覆盖上述信息：</p>
+<ul>
+<li>通过装饰器定义工具名称</li>
+</ul>
+<pre><code class="language-Python">@tool("square_root")
+def tool1(x: float) -&gt; float:
+    *"""Calculate the square root of a number"""*
+*    *return x ** 0.5
+</code></pre>
+<ul>
+<li>通过装饰器定义工具作用描述</li>
+</ul>
+<pre><code class="language-Python">@tool("square_root", description="Calculate the square root of a number")
+def tool1(x: float) -&gt; float:
+    return x ** 0.5
+</code></pre>
+<ul>
+<li>通过装饰器定义工具入参约束</li>
+</ul>
+<p>如果要覆盖工具的入参信息则会复杂很多，我们要借助于Pydantic或JSON约束。</p>
+<p>例如，我们需要定义个查询天气的tool，借助于Pydantic来约束入参。</p>
+<p>我们定义一个入参的模型，在模型中添加入参描述信息：</p>
+<pre><code class="language-Python">*# 例如一个查询天气的tool*
+class WeatherInput(BaseModel):
+    *"""查询天气的输入参数."""*
+*    *location: str = Field(description="City name or coordinates")
+    units: Literal["celsius", "fahrenheit"] = Field(
+        default="celsius",
+        description="Temperature unit preference"
+    )
+    include_forecast: bool = Field(
+        default=False,
+        description="Include 5-day forecast"
+    )
+</code></pre>
+<p>定义工具，使用定义的模型来约束入参：</p>
+<pre><code class="language-Python">*# 定义一个查询天气的tool
+**@tool(**args_schema=WeatherInput**)
+def get_weather(location: str, units: str = "celsius", include_forecast: bool = False) -&gt; str:
+    """Get current weather and optional forecast."""
+    temp = 22 if units == "celsius" else 72
+    result = f"Current weather in {location}: {temp} degrees {units[0].upper()}"
+    if include_forecast:
+        result += "\nNext 5 days: Sunny"
+**    return result*
+</code></pre>
+<p>工具定义好之后，调用方式与普通函数类似：</p>
+<pre><code class="language-Bash"># 调用数学工具
+tool1.invoke({"x": 467})
+
+# 调用查询天气工具
+get_weather.invoke({"location": "杭州", "include_forecast": True})
+</code></pre>
+<p><strong>注意</strong>：</p>
+<p>在LangChain中，作为工具的函数<strong>有两个保留的参数名</strong>，你的自定义参数不能与之重复！他们是：</p>
+<ul>
+<li>
+<p><strong>config</strong>：用来传递运行时配置</p>
+</li>
+<li>
+<p><strong>runtime</strong>：用来传递运行时上下文</p>
+</li>
+</ul>
+<p>具体可参考官方文档：<a href="https://docs.langchain.com/oss/python/langchain/tools#reserved-argument-names">保留参数名（Reserved argument names）</a>，后续我们会讲到这两个参数的用法。</p>
+<p>当我们创建智能体时，可以把定义好的工具传递给智能体，将来模型就能得到工具信息，并根据情况判断是否需要调用工具，需要调用哪个工具了。</p>
+<pre><code class="language-Bash">from langchain.agents import create_agent
+
+# 创建智能体，并添加工具
+agent = create_agent(
+    model="deepseek-chat",
+    tools=[tool1, get_weather],
+    system_prompt="你是一个智能助手，你使用工具来解决用户问题。"
+)
+</code></pre>
+<p>接下来，调用智能体，向其提问，模型会自动根据用户问题判断：</p>
+<ul>
+<li>
+<p>是否需要调用工具？</p>
+</li>
+<li>
+<p>该调用哪个工具？</p>
+</li>
+<li>
+<p>该传递那些参数？</p>
+</li>
+</ul>
+<p>并且在调用工具之后，根据工具执行结果给用户生成响应。</p>
+<pre><code class="language-Python"># 调用智能体
+for token, metadata in agent.stream(
+    {"messages": [HumanMessage(content="467的平方根是多少?")]},
+    stream_mode="messages"
+):
+    print(token.content, end="", flush=True)
+
+
+for token, metadata in agent.stream(
+    {"messages": [HumanMessage(content="北京和杭州接下来几天天气如何?")]},
+    stream_mode="messages"
+):
+    print(token.content, end="", flush=True)
+</code></pre>
+<p>如果采用stream模式的updates模式，可以看到工具调用的具体步骤：</p>
+<pre><code class="language-Python">for chunk in agent.stream(
+    {"messages": [HumanMessage(content="467、529的平方根是多少?")]},
+    stream_mode="updates"
+):
+    for step, data in chunk.items():
+        print(f"step: {step}")
+        print(f"content: {data['messages'][-1].content_blocks}")
+        print()
+</code></pre>
+<p>输出如下：</p>
+<pre><code class="language-SQL">step: model
+content: [{'type': 'text', 'text': '我来帮你计算这两个数的平方根。'}, {'type': 'tool_call', 'id': 'call_00_oWChR8Xgo21mmWKW0SP9uOS9', 'name': 'square_root', 'args': {'x': 467}}, {'type': 'tool_call', 'id': 'call_01_UqzhGeRNcoSoidItA0gScaoY', 'name': 'square_root', 'args': {'x': 529}}]
+
+step: tools
+content: [{'type': 'text', 'text': '21.61018278497431'}]
+
+step: tools
+content: [{'type': 'text', 'text': '23.0'}]
+
+step: model
+content: [{'type': 'text', 'text': '计算结果如下：\n\n- **467的平方根** ≈ 21.6102\n- **529的平方根** = 23.0（因为23 × 23 = 529，所以529是完全平方数）\n\n所以：\n- √467 ≈ 21.6102\n- √529 = 23'}]
+
+</code></pre>
+<p>工作流程如图：</p>
+<!-- 参考与补漏：本次仅迁移上述飞书导出原文，不额外进行课程知识补写或学习完成判定。 --></main></body></html>

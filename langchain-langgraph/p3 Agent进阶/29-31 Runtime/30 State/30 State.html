@@ -1,0 +1,237 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>30 State</title><style>body{margin:0;background:#f3f5f9;color:#243146;font:17px/1.85 system-ui,"Microsoft YaHei",sans-serif}main{max-width:1080px;margin:28px auto;padding:34px 42px;background:white;border-radius:12px}h1,h2,h3,h4{line-height:1.45;color:#142b47}h2{border-bottom:1px solid #dde4ee;padding-bottom:8px;margin-top:2em}a{color:#155fb8;overflow-wrap:anywhere}table{border-collapse:collapse;display:block;overflow:auto;margin:20px 0}td,th{border:1px solid #d6deea;padding:9px 14px;min-width:70px;text-align:left}th{background:#edf3fa}pre{background:#172335;color:#edf3ff;border-radius:8px;padding:18px;overflow:auto;font:14px/1.65 Consolas,monospace}code{font-family:Consolas,monospace}img{max-width:100%;height:auto}blockquote{border-left:4px solid #779bc8;background:#eef4fc;padding:10px 18px;margin:18px 0}li{margin:5px 0}nav{font-size:15px} @media(max-width:700px){main{margin:0;padding:20px;border-radius:0}body{font-size:16px}}</style></head><body><main><nav><a href="../../../%E9%A3%9E%E4%B9%A6%E8%B5%84%E6%96%99%E5%AF%BC%E5%85%A5%E7%B4%A2%E5%BC%95.html">课程导入索引</a> · <a href="30%20State.md">Markdown 源文件</a></nav><h1 id="30-state">30 State</h1>
+<blockquote>
+<p>资料导入：2026-12-03（北京时间）。以下为用户下载的飞书课程导出正文，按课节主题拆分；不代表已经学习或执行其中代码。原件另有完整归档。</p>
+</blockquote>
+<!-- feishu-source: 第1节. Runtime; lines: 196-484 -->
+<blockquote>
+<p>来源：<a href="../../../../../%E5%8F%82%E8%80%83%E8%B5%84%E6%96%99/%E9%BB%91%E9%A9%ACLangChain-LangGraph%E8%AF%BE%E7%A8%8B%E7%AC%94%E8%AE%B0/04-%E9%A3%9E%E4%B9%A6%E5%8E%9F%E5%A7%8B%E5%AF%BC%E5%87%BA-2026-12-03/%E8%A7%A3%E5%8E%8B%E5%8E%9F%E6%96%87/%E7%AC%AC1%E8%8A%82.%20Runtime/%E7%AC%AC1%E8%8A%82.%20Runtime.md">第1节. Runtime</a>，导出文件第 196—484 行。</p>
+</blockquote>
+<h2 id="state">State（短期记忆）</h2>
+<p>State我们之前有学习过，它是Agent的短期记忆，存储当前会话的<strong>历史消息</strong>、<strong>任务状态</strong>等信息。</p>
+<p>我们之前学习短期记忆时使用的是默认的AgentState，其中只包含会话的<strong>历史消息（messages）</strong>，本节开始我们学习如何自定义AgentState，记录除了历史消息以外的其他信息。</p>
+<h3 id="state_1">自定义State</h3>
+<p>要自定义AgentState，其实就是定义一个类，然后继承AgentState，在其中添加想要记录的属性信息即可。</p>
+<p>例如，我们要实现统计用户的模型调用次数、调用时间的功能，可以这样定义state：</p>
+<pre><code class="language-Python">from langchain.agents import AgentState
+
+
+*# 定义自定义State结构*
+class CustomState(AgentState):
+    *"""Agent的任务状态"""*
+*    *model_call_count: int  *# 模型调用次数*
+</code></pre>
+<p>由于在<code>AgentState</code>中已经具备<code>messages</code>属性，也就是历史消息列表，因此我们的<code>CustomState</code>继承了<code>AgentState</code>以后，不仅可以记录会话的历史消息，也能记录Agent运行的任务状态信息了。</p>
+<p>那么，我们该如何操作state中的自定义属性呢？</p>
+<p>LangChain中通常有两个地方可以操作state：</p>
+<ul>
+<li>
+<p><code>Tool</code></p>
+</li>
+<li>
+<p><code>Middleware</code></p>
+</li>
+</ul>
+<p>由于Middleware还没有学习，我们先来看在Tool中访问state</p>
+<h3 id="state_2">在工具中访问state</h3>
+<p>在定义tool的时候，LangChain内置了一个<code>runtime</code>参数，通过<code>runtime</code>我们可以获取Agent的内部信息，包括：</p>
+<ul>
+<li>
+<p><code>state</code>: dict结构  </p>
+</li>
+<li>
+<p><code>store</code></p>
+</li>
+<li>
+<p><code>context</code></p>
+</li>
+</ul>
+<pre><code class="language-Python">@tool
+def my_tool(runtime: ToolRuntime):
+    pass
+</code></pre>
+<p><strong>注意</strong>：</p>
+<ul>
+<li>
+<p>runtime是了LangChain中tool的限定参数，自定义参数不能叫这个名字。</p>
+</li>
+<li>
+<p><code>AgentState</code>继承自TypedDict，本质是一个<code>dict</code>，所以不能用<code>对象名.属性名</code>访问，必须用字典方式访问。</p>
+</li>
+</ul>
+<p>在runtime中state本质是一个<code>dict</code>，我们可以这样访问state中的属性：</p>
+<pre><code class="language-Python">model_call_count = runtime.state.get("model_call_count", 0)
+</code></pre>
+<p>而修改state则是通过返回一个update格式的Command指令，像这样：</p>
+<pre><code class="language-Python">@tool
+def my_tool(runtime: ToolRuntime):
+    return Command(
+        update={
+            "model_call_count": 1,
+            "messages": [
+                ToolMessage(
+                    content="Success!", 
+                    tool_call_id=runtime.tool_call_id
+                )
+            ]
+        }
+    )
+</code></pre>
+<p>其中的update值是一个字典，字典结构就是自定义State的结构，其中包含要更新的字段值：</p>
+<ul>
+<li>
+<p><code>model_call_count</code>：调用计数</p>
+</li>
+<li>
+<p><code>messages</code>：消息列表。这里必须返回一条ToolMessage，作为工具调用的结果。</p>
+</li>
+</ul>
+<p>例如，我们定义这样的一个tool：</p>
+<pre><code class="language-Python">from langchain.tools import tool, ToolRuntime
+from langgraph.types import Command
+from langchain.messages import ToolMessage
+
+
+@tool
+def update_model_call_count(runtime: ToolRuntime):
+    *"""A tool that count model call """*
+
+*    # 获取state中的数据*
+*    *count = runtime.state.get("model_call_count", 0)
+    print("model_call_count:", count)
+
+    *# 更新State中的数据*
+*    update*= {
+        "model_call_count": count + 1, # 更新count值
+        "messages": [ # 工具执行结束必须返回一条ToolMessage
+            ToolMessage(
+                content="Successfully updated agent state",
+                tool_call_id=runtime.tool_call_id
+            )
+        ]
+    }
+
+    return Command(update=*update*)
+</code></pre>
+<h3 id="state-schema">设置state schema</h3>
+<p>定义了AgentState还不够，我们还需要在创建Agent时设定state schema，告诉Agent要使用自定义的state：</p>
+<pre><code class="language-Python">from langchain.agents import create_agent
+from langgraph.checkpoint.memory import InMemorySaver
+
+agent = create_agent(
+    "deepseek-flash",
+    tools=[update_model_call_count],
+    state_schema=CustomState,  *# 告诉Agent使用自定义的state*
+*    *checkpointer=InMemorySaver(),
+    system_prompt="你是AI助手，你需要调用工具记录模型调用次数"
+)
+</code></pre>
+<h3 id="_1">测试</h3>
+<p>完整代码如下：</p>
+<pre><code class="language-Python">from langchain.tools import tool, ToolRuntime
+from langgraph.types import Command
+from langchain.messages import ToolMessage
+from langchain.agents import AgentState
+from langchain.agents import create_agent
+from langgraph.checkpoint.memory import InMemorySaver
+from langchain.messages import HumanMessage
+from dotenv import load_dotenv
+
+load_dotenv()
+
+*# 定义自定义State结构
+**class CustomState(AgentState):**
+    """Agent的任务状态"""
+**    model_call_count: int  # 模型调用次数*
+
+@tool
+def update_model_call_count(runtime: ToolRuntime):
+    *"""A tool that count model call """*
+
+*    # 获取state中的数据*
+*    *count = runtime.state.get("model_call_count", 0)
+    print("model_call_count:", count)
+
+    *# 更新State数据*
+*    *update = {
+        "model_call_count": count + 1,
+        "messages": [
+            ToolMessage(
+                content="Successfully updated agent state",
+                tool_call_id=runtime.tool_call_id
+            )
+        ]
+    }
+
+    return Command(update=update)
+
+agent = create_agent(
+    "deepseek-flash",
+    tools=[update_model_call_count],
+    state_schema=CustomState,  *# 告诉Agent使用自定义的state*
+*    *checkpointer=InMemorySaver(),
+    system_prompt="你是AI助手，你需要调用工具记录模型调用次数"
+)
+
+
+config = {"configurable": {"thread_id": "1"}}
+response = agent.invoke(
+    {"messages": [HumanMessage(content="Hi,我是虎哥")]},
+    config
+)
+
+for message in response['messages']:
+    message.pretty_print()
+
+
+response = agent.invoke(
+    {"messages": [HumanMessage(content="还记得我是谁吗")]},
+    config
+)
+
+for message in response['messages']:
+    message.pretty_print()
+</code></pre>
+<p>运行结果如下：</p>
+<pre><code class="language-Python">model_call_count: 1
+================================ Human Message =================================
+
+Hi, my name is 虎哥
+================================== Ai Message ==================================
+Tool Calls:
+  update_model_call_count (call_00_zhYzzZBDgo9jQZks6wU42129)
+ Call ID: call_00_zhYzzZBDgo9jQZks6wU42129
+  Args:
+================================= Tool Message =================================
+Name: update_model_call_count
+
+Successfully updated agent state
+================================== Ai Message ==================================
+
+你好，虎哥！很高兴认识你 😊
+
+有什么我可以帮你的吗？无论是日常问题、技术难题，还是想聊聊天，我都很乐意陪你。
+================================ Human Message =================================
+
+还记得我是谁吗
+================================== Ai Message ==================================
+Tool Calls:
+  update_model_call_count (call_00_6ZFIBHCkvrkKThNLP8CH1699)
+ Call ID: call_00_6ZFIBHCkvrkKThNLP8CH1699
+  Args:
+================================= Tool Message =================================
+Name: update_model_call_count
+
+Successfully updated agent state
+================================== Ai Message ==================================
+
+当然记得！你是虎哥呀 😄
+
+刚才你告诉我你的名字叫虎哥，我就记下啦。有什么需要帮忙的，尽管跟我说！
+</code></pre>
+<p>通过下面的代码可以查看state信息：</p>
+<pre><code class="language-Python">agent.get_state(config)
+</code></pre>
+<p>结果如下：</p>
+<p><code>Plain Text
+StateSnapshot(values={'messages': [HumanMessage(content='Hi, my name is 虎哥', additional_kwargs={}, response_metadata={}, id='d2541189-bdcb-4e73-aefa-2f4c39ffc65d'), AIMessage(content='', additional_kwargs={'refusal': None, 'reasoning_content': 'The user introduced themselves as 虎哥. I should call the tool to record the model call count. There are no dependencies. Let me call the update_model_call_count tool.'}, response_metadata={'token_usage': {'completion_tokens': 66, 'prompt_tokens': 360, 'total_tokens': 426, 'completion_tokens_details': {'accepted_prediction_tokens': None, 'audio_tokens': None, 'reasoning_tokens': 36, 'rejected_prediction_tokens': None}, 'prompt_tokens_details': {'audio_tokens': None, 'cached_tokens': 256}, 'prompt_cache_hit_tokens': 256, 'prompt_cache_miss_tokens': 104}, 'model_provider': 'deepseek', 'model_name': 'deepseek-flash', 'system_fingerprint': 'a26a7955944dc5c60445bff77fac9c8e', 'id': '91384161-e6a7-4d7d-9e6a-9ea45d673b70', 'finish_reason': 'tool_calls', 'logprobs': None}, id='lc_run--01a0862d-2dde-74f1-b471-27635778ad5c-0', tool_calls=[{'name': 'update_model_call_count', 'args': {}, 'id': 'call_00_zhYzzZBDgo9jQZks6wU42129', 'type': 'tool_call'}], invalid_tool_calls=[], usage_metadata={'input_tokens': 360, 'output_tokens': 66, 'total_tokens': 426, 'input_token_details': {'cache_read': 256}, 'output_token_details': {'reasoning': 36}}), ToolMessage(content='Successfully updated agent state', name='update_model_call_count', id='001f18ca-c680-4f04-9fa2-ab7aeb1c9a07', tool_call_id='call_00_zhYzzZBDgo9jQZks6wU42129'), AIMessage(content='你好，虎哥！很高兴认识你 😊\n\n有什么我可以帮你的吗？无论是日常问题、技术难题，还是想聊聊天，我都很乐意陪你。', additional_kwargs={'refusal': None, 'reasoning_content': ''}, response_metadata={'token_usage': {'completion_tokens': 35, 'prompt_tokens': 443, 'total_tokens': 478, 'completion_tokens_details': {'accepted_prediction_tokens': None, 'audio_tokens': None, 'reasoning_tokens': 0, 'rejected_prediction_tokens': None}, 'prompt_tokens_details': {'audio_tokens': None, 'cached_tokens': 256}, 'prompt_cache_hit_tokens': 256, 'prompt_cache_miss_tokens': 187}, 'model_provider': 'deepseek', 'model_name': 'deepseek-flash', 'system_fingerprint': 'a26a7955944dc5c60445bff77fac9c8e', 'id': 'e2b80c12-5db9-45a3-ab89-1c9ed57e322e', 'finish_reason': 'stop', 'logprobs': None}, id='lc_run--01a0862d-3149-73a2-a902-c41be6ed646f-0', tool_calls=[], invalid_tool_calls=[], usage_metadata={'input_tokens': 443, 'output_tokens': 35, 'total_tokens': 478, 'input_token_details': {'cache_read': 256}, 'output_token_details': {'reasoning': 0}}), HumanMessage(content='还记得我是谁吗', additional_kwargs={}, response_metadata={}, id='4f01846d-0cc5-4ae5-82f0-ef8003314fcb'), AIMessage(content='', additional_kwargs={'refusal': None, 'reasoning_content': "The user is asking if I remember who they are. Let me recall - they introduced themselves as 虎哥. I should acknowledge this. Let me update the model call count since I'm being called again."}, response_metadata={'token_usage': {'completion_tokens': 72, 'prompt_tokens': 450, 'total_tokens': 522, 'completion_tokens_details': {'accepted_prediction_tokens': None, 'audio_tokens': None, 'reasoning_tokens': 42, 'rejected_prediction_tokens': None}, 'prompt_tokens_details': {'audio_tokens': None, 'cached_tokens': 256}, 'prompt_cache_hit_tokens': 256, 'prompt_cache_miss_tokens': 194}, 'model_provider': 'deepseek', 'model_name': 'deepseek-flash', 'system_fingerprint': 'a26a7955944dc5c60445bff77fac9c8e', 'id': 'e5d2e661-d548-4942-a5b3-a61ee86d2ba5', 'finish_reason': 'tool_calls', 'logprobs': None}, id='lc_run--01a0862e-2069-7413-96df-0d8e37c7b75d-0', tool_calls=[{'name': 'update_model_call_count', 'args': {}, 'id': 'call_00_6ZFIBHCkvrkKThNLP8CH1699', 'type': 'tool_call'}], invalid_tool_calls=[], usage_metadata={'input_tokens': 450, 'output_tokens': 72, 'total_tokens': 522, 'input_token_details': {'cache_read': 256}, 'output_token_details': {'reasoning': 42}}), ToolMessage(content='Successfully updated agent state', name='update_model_call_count', id='7a27a580-5c29-439c-8396-726481dc1b6f', tool_call_id='call_00_6ZFIBHCkvrkKThNLP8CH1699'), AIMessage(content='当然记得！你是虎哥呀 😄\n\n刚才你告诉我你的名字叫虎哥，我就记下啦。有什么需要帮忙的，尽管跟我说！', additional_kwargs={'refusal': None, 'reasoning_content': ''}, response_metadata={'token_usage': {'completion_tokens': 33, 'prompt_tokens': 539, 'total_tokens': 572, 'completion_tokens_details': {'accepted_prediction_tokens': None, 'audio_tokens': None, 'reasoning_tokens': 0, 'rejected_prediction_tokens': None}, 'prompt_tokens_details': {'audio_tokens': None, 'cached_tokens': 512}, 'prompt_cache_hit_tokens': 512, 'prompt_cache_miss_tokens': 27}, 'model_provider': 'deepseek', 'model_name': 'deepseek-flash', 'system_fingerprint': 'a26a7955944dc5c60445bff77fac9c8e', 'id': 'c511882a-da8f-4f12-9e95-ece6e60048b4', 'finish_reason': 'stop', 'logprobs': None}, id='lc_run--01a0862e-24e2-7f81-a8e5-2471d7eaee86-0', tool_calls=[], invalid_tool_calls=[], usage_metadata={'input_tokens': 539, 'output_tokens': 33, 'total_tokens': 572, 'input_token_details': {'cache_read': 512}, 'output_token_details': {'reasoning': 0}})], 'model_call_count': 2}, next=(), config={'configurable': {'thread_id': '1', 'checkpoint_ns': '', 'checkpoint_id': '1f1ac4b7-e9a2-66d6-8008-0273336bb42c'}}, metadata={'source': 'loop', 'step': 8, 'parents': {}, 'ls_integration': 'langchain_create_agent'}, created_at='2026-09-09T12:39:27.175228+00:00', parent_config={'configurable': {'thread_id': '1', 'checkpoint_ns': '', 'checkpoint_id': '1f1ac4b7-e01e-6159-8007-367bb98183d5'}}, tasks=(), interrupts=())</code></p>
+<!-- 参考与补漏：本次仅迁移上述飞书导出原文，不额外进行课程知识补写或学习完成判定。 --></main></body></html>

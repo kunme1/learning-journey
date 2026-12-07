@@ -1,0 +1,61 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>57 RAGAgent的架构设计</title><style>body{margin:0;background:#f3f5f9;color:#243146;font:17px/1.85 system-ui,"Microsoft YaHei",sans-serif}main{max-width:1080px;margin:28px auto;padding:34px 42px;background:white;border-radius:12px}h1,h2,h3,h4{line-height:1.45;color:#142b47}h2{border-bottom:1px solid #dde4ee;padding-bottom:8px;margin-top:2em}a{color:#155fb8;overflow-wrap:anywhere}table{border-collapse:collapse;display:block;overflow:auto;margin:20px 0}td,th{border:1px solid #d6deea;padding:9px 14px;min-width:70px;text-align:left}th{background:#edf3fa}pre{background:#172335;color:#edf3ff;border-radius:8px;padding:18px;overflow:auto;font:14px/1.65 Consolas,monospace}code{font-family:Consolas,monospace}img{max-width:100%;height:auto}blockquote{border-left:4px solid #779bc8;background:#eef4fc;padding:10px 18px;margin:18px 0}li{margin:5px 0}nav{font-size:15px} @media(max-width:700px){main{margin:0;padding:20px;border-radius:0}body{font-size:16px}}</style></head><body><main><nav><a href="../../../%E9%A3%9E%E4%B9%A6%E8%B5%84%E6%96%99%E5%AF%BC%E5%85%A5%E7%B4%A2%E5%BC%95.html">课程导入索引</a> · <a href="57%20RAGAgent%E7%9A%84%E6%9E%B6%E6%9E%84%E8%AE%BE%E8%AE%A1.md">Markdown 源文件</a></nav><h1 id="57-ragagent">57 RAGAgent的架构设计</h1>
+<blockquote>
+<p>资料导入：2026-12-03（北京时间）。以下为用户下载的飞书课程导出正文，按课节主题拆分；不代表已经学习或执行其中代码。原件另有完整归档。</p>
+</blockquote>
+<!-- feishu-source: 第1节 RAG Agent; lines: 1772-1809 -->
+<blockquote>
+<p>来源：<a href="../../../../../%E5%8F%82%E8%80%83%E8%B5%84%E6%96%99/%E9%BB%91%E9%A9%ACLangChain-LangGraph%E8%AF%BE%E7%A8%8B%E7%AC%94%E8%AE%B0/04-%E9%A3%9E%E4%B9%A6%E5%8E%9F%E5%A7%8B%E5%AF%BC%E5%87%BA-2026-12-03/%E8%A7%A3%E5%8E%8B%E5%8E%9F%E6%96%87/%E7%AC%AC1%E8%8A%82%20RAG%20Agent/%E7%AC%AC1%E8%8A%82%20RAG%20Agent.md">第1节 RAG Agent</a>，导出文件第 1772—1809 行。</p>
+</blockquote>
+<h2 id="rag">RAG 知识检索</h2>
+<p>上节课我们学习了RAG的第一阶段：<strong>构建知识库</strong>。</p>
+<p>有了知识库，下一步就是<strong>知识检索</strong>了，要想办法找出与用户问题最相关的知识，发送给模型，生成增强答案，这就是所谓的RAG.</p>
+<h3 id="rag-agent">RAG Agent架构</h3>
+<p>之前我们说过，RAG检索的基本流程是这样的：</p>
+<p>简化一下，就是这样：</p>
+<p>不难发现，RAG对话就是在<strong>每次调用模型前多了知识检索</strong>的步骤。</p>
+<p>不过，在实际开发中并不是每次回答用户问题都需要知识检索，用户打招呼、询问简单问题，都可以由模型直接回答。所以，RAG系统在设计时就有三种常见的架构方式。</p>
+<table>
+<thead>
+<tr>
+<th>架构</th>
+<th>介绍</th>
+<th>可控性</th>
+<th>拓展性</th>
+<th>延迟</th>
+<th>场景</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>2-Step RAG</strong></td>
+<td>每次调用模型前都做知识检索，流程简单、可控</td>
+<td>✅ High</td>
+<td>❌ Low</td>
+<td>⚡ Fast</td>
+<td>FAQs, 文档问答机器人</td>
+</tr>
+<tr>
+<td><strong>Agentic RAG</strong></td>
+<td>由LLM来思考何时进行知识检索</td>
+<td>❌ Low</td>
+<td>✅ High</td>
+<td>⏳ Variable</td>
+<td>绑定了很多工具的研究助手</td>
+</tr>
+<tr>
+<td><strong>Hybrid</strong></td>
+<td>结合两种方式的特点，并加入答案验证环节</td>
+<td>⚖️ Medium</td>
+<td>⚖️ Medium</td>
+<td>⏳ Variable</td>
+<td>对回答质量要求非常高的特殊领域</td>
+</tr>
+</tbody>
+</table>
+<p>接下来我们重点学习前两种架构。</p>
+<h2 id="_1">相关资料</h2>
+<ul>
+<li><a href="../../../%E8%A1%A5%E5%85%85%E8%B5%84%E6%96%99/RAG%E6%9F%A5%E8%AF%A2%E4%BC%98%E5%8C%96.html">RAG查询优化</a></li>
+<li><a href="../../../%E8%A1%A5%E5%85%85%E8%B5%84%E6%96%99/RAG%E8%AF%84%E4%BC%B0.html">RAG评估</a></li>
+</ul>
+<!-- 参考与补漏：本次仅迁移上述飞书导出原文，不额外进行课程知识补写或学习完成判定。 --></main></body></html>

@@ -1,0 +1,130 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>49 文档切分策略和基础API</title><style>body{margin:0;background:#f3f5f9;color:#243146;font:17px/1.85 system-ui,"Microsoft YaHei",sans-serif}main{max-width:1080px;margin:28px auto;padding:34px 42px;background:white;border-radius:12px}h1,h2,h3,h4{line-height:1.45;color:#142b47}h2{border-bottom:1px solid #dde4ee;padding-bottom:8px;margin-top:2em}a{color:#155fb8;overflow-wrap:anywhere}table{border-collapse:collapse;display:block;overflow:auto;margin:20px 0}td,th{border:1px solid #d6deea;padding:9px 14px;min-width:70px;text-align:left}th{background:#edf3fa}pre{background:#172335;color:#edf3ff;border-radius:8px;padding:18px;overflow:auto;font:14px/1.65 Consolas,monospace}code{font-family:Consolas,monospace}img{max-width:100%;height:auto}blockquote{border-left:4px solid #779bc8;background:#eef4fc;padding:10px 18px;margin:18px 0}li{margin:5px 0}nav{font-size:15px} @media(max-width:700px){main{margin:0;padding:20px;border-radius:0}body{font-size:16px}}</style></head><body><main><nav><a href="../../../%E9%A3%9E%E4%B9%A6%E8%B5%84%E6%96%99%E5%AF%BC%E5%85%A5%E7%B4%A2%E5%BC%95.html">课程导入索引</a> · <a href="49%20%E6%96%87%E6%A1%A3%E5%88%87%E5%88%86%E7%AD%96%E7%95%A5%E5%92%8C%E5%9F%BA%E7%A1%80API.md">Markdown 源文件</a></nav><h1 id="49-api">49 文档切分策略和基础API</h1>
+<blockquote>
+<p>资料导入：2026-12-03（北京时间）。以下为用户下载的飞书课程导出正文，按课节主题拆分；不代表已经学习或执行其中代码。原件另有完整归档。</p>
+</blockquote>
+<!-- feishu-source: 第1节 RAG Agent; lines: 842-941 -->
+<blockquote>
+<p>来源：<a href="../../../../../%E5%8F%82%E8%80%83%E8%B5%84%E6%96%99/%E9%BB%91%E9%A9%ACLangChain-LangGraph%E8%AF%BE%E7%A8%8B%E7%AC%94%E8%AE%B0/04-%E9%A3%9E%E4%B9%A6%E5%8E%9F%E5%A7%8B%E5%AF%BC%E5%87%BA-2026-12-03/%E8%A7%A3%E5%8E%8B%E5%8E%9F%E6%96%87/%E7%AC%AC1%E8%8A%82%20RAG%20Agent/%E7%AC%AC1%E8%8A%82%20RAG%20Agent.md">第1节 RAG Agent</a>，导出文件第 842—941 行。</p>
+</blockquote>
+<h3 id="text-splitters">文本切分（Text Splitters）</h3>
+<p>LLM的上下文窗口有限，不能将加载的整个文档扔进去，需要将文档切分成合适大小的块（chunk）。</p>
+<p>但是到底该切多大呢？这可不能随意，因为我们要考虑两点：</p>
+<ul>
+<li>
+<p><strong>检索精准度</strong>：能精准找到与问题最相关的chunk（知识片段）</p>
+</li>
+<li>
+<p><strong>语义完整度</strong>：检索到的chunk必须能覆盖回答用户问题的所有信息</p>
+</li>
+</ul>
+<p>而这两点是矛盾的，RAG是根据<strong>整个chunk的语义生成一个向量</strong>，</p>
+<ul>
+<li>
+<p>chunk越大，噪音越多，语义越不精准，检索精度就低；但同时语义完整度就越高</p>
+</li>
+<li>
+<p>chunk越小，噪音越少，语义越精准，检索精度就高；但同时语义完整度就越低</p>
+</li>
+</ul>
+<p>总结：</p>
+<ul>
+<li>
+<p><strong>太大</strong>: 包含过多无关信息，检索精度下降</p>
+</li>
+<li>
+<p><strong>太小</strong>: 丢失上下文，语义不完整</p>
+</li>
+</ul>
+<p>那么，该如何切分出合适大小的chunk呢？</p>
+<p>常见的文档切分策略如下：</p>
+<table>
+<thead>
+<tr>
+<th>策略名称</th>
+<th>核心原理</th>
+<th>✅ 优点</th>
+<th>❌ 缺点</th>
+<th>适用场景</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>语义切分</strong><br/></td>
+<td>用嵌入模型计算相邻句子相似度，在低于阈值时切分，识别主题转折点。</td>
+<td>最大限度保持语义连贯性，分块质量高。</td>
+<td>计算成本高，依赖嵌入模型精度。</td>
+<td>对语义完整性要求极高的场景，如学术论文、法律文件。</td>
+</tr>
+<tr>
+<td><strong>固定长度切分</strong><br/></td>
+<td>按预设字符数或Token数切分<br/></td>
+<td>实现简单，速度快，可预测。</td>
+<td>易在句子中间截断，严重破坏语义完整性。或者出现超大块。</td>
+<td>日志、代码等结构不敏感文本；或作为性能基线。</td>
+</tr>
+<tr>
+<td><strong>递归切分</strong><br/></td>
+<td>按优先级分隔符（如段落<code>\n\n</code> &gt; 句子<code>。</code>）逐级递归分割，直至满足大小要求。</td>
+<td>尊重文档结构，语义完整性好，能动态调整。</td>
+<td>对无标准分隔符的文本效果下降。</td>
+<td><strong>通用首选</strong>，适用于报告、文章等大多数规范文档。</td>
+</tr>
+<tr>
+<td><strong>滑动窗口切分</strong></td>
+<td>固定窗口，通过高重叠率（如20%）滑动生成连续分块，保留上下文。</td>
+<td>上下文连接紧密，避免信息断裂。</td>
+<td>冗余度高，存储和计算开销大。</td>
+<td>可以与其它策略结合</td>
+</tr>
+<tr>
+<td><strong>结构感知切分</strong><br/></td>
+<td>利用文档元数据（如Markdown/HTML标题）识别逻辑区块进行切分。</td>
+<td>天然符合文档组织逻辑，结构清晰准确。</td>
+<td>需要格式良好的文档，灵活性受限。</td>
+<td>Markdown、网页等有清晰原生结构的文档。</td>
+</tr>
+</tbody>
+</table>
+<p>LangChain对常见的切分策略都有支持，接下来我们就来学习这些切分策略。</p>
+<h4 id="textsplitter">TextSplitter接口</h4>
+<p>首先，我们需要安装<code>langchain-text-splitters</code>依赖：</p>
+<pre><code class="language-Python">uv add langchain-text-splitters
+</code></pre>
+<p>LangChain中提供了各种不同的切分策略，并且提供了统一的接口：<code>TextSplitter</code>，其部分源码如下：</p>
+<pre><code class="language-Python">class TextSplitter(BaseDocumentTransformer, ABC):
+
+    @abstractmethod
+    def split_text(self, text: str) -&gt; list[str]:
+        *""" Split text.*
+        *Args:*
+        *    text: The text to split.*
+
+        *Returns:*
+        *    A list of text chunks.*
+        *"""*
+
+    def split_documents(self, documents: Iterable[Document]) -&gt; list[Document]:
+        *"""Split documents.*
+    *    Args:*
+    *        documents: The documents to split.*
+
+    *    Returns:*
+    *        A list of split documents.*
+    *    """*
+        # ... 略
+</code></pre>
+<p>其中最常用的两个函数：</p>
+<ul>
+<li>
+<p><code>split_text</code>：接收普通文本，返回的是切分好的文本列表</p>
+</li>
+<li>
+<p><code>split_documents</code>：接收的是<code>Document</code>列表，返回的是切分后的<code>Document</code>列表</p>
+</li>
+</ul>
+<p>因此，LangChain中大部分的切分器都实现了<code>TextSplitter</code>接口，提供了这两个方法，虽然<strong>切分规则不同，但用法是大同小异</strong>。</p>
+<h2 id="_1">相关资料</h2>
+<ul>
+<li><a href="../../../%E8%A1%A5%E5%85%85%E8%B5%84%E6%96%99/%E6%9E%84%E5%BB%BA%E7%9F%A5%E8%AF%86%E5%BA%93%EF%BC%88%E6%97%A7%EF%BC%89.html">构建知识库（旧）</a></li>
+</ul>
+<!-- 参考与补漏：本次仅迁移上述飞书导出原文，不额外进行课程知识补写或学习完成判定。 --></main></body></html>

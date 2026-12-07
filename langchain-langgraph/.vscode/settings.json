@@ -1,0 +1,30 @@
+{
+    "python-envs.pythonProjects": [
+        {
+            "path": ".",
+            "envManager": "ms-python.python:conda",
+            "packageManager": "ms-python.python:conda"
+        },
+        {
+            "path": "learning-journey/langchain-langgraph/p1 AI通识与基础/09-12 大模型API/11 开发环境/test",
+            "envManager": "ms-python.python:venv",
+            "packageManager": "ms-python.python:pip"
+        },
+        {
+            "path": "learning-journey/langchain-langgraph/p1 ai通识与基础/09-12 大模型api/11 开发环境/tset2",
+            "envManager": "ms-python.python:venv",
+            "packageManager": "ms-python.python:pip"
+        },
+        {
+            "path": "p1 ai通识与基础/09-12 大模型api/11 开发环境/tset2",
+            "envManager": "ms-python.python:venv",
+            "packageManager": "ms-python.python:pip",
+            "workspace": "langchain-langgraph"
+        },
+        {
+            "path": "p1 ai通识与基础/09-12 大模型api/11 开发环境/test",
+            "envManager": "ms-python.python:venv",
+            "packageManager": "ms-python.python:pip"
+        }
+    ]
+}

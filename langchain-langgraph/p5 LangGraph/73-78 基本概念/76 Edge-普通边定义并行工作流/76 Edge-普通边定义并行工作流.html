@@ -1,0 +1,113 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>76 Edge-普通边定义并行工作流</title><style>body{margin:0;background:#f3f5f9;color:#243146;font:17px/1.85 system-ui,"Microsoft YaHei",sans-serif}main{max-width:1080px;margin:28px auto;padding:34px 42px;background:white;border-radius:12px}h1,h2,h3,h4{line-height:1.45;color:#142b47}h2{border-bottom:1px solid #dde4ee;padding-bottom:8px;margin-top:2em}a{color:#155fb8;overflow-wrap:anywhere}table{border-collapse:collapse;display:block;overflow:auto;margin:20px 0}td,th{border:1px solid #d6deea;padding:9px 14px;min-width:70px;text-align:left}th{background:#edf3fa}pre{background:#172335;color:#edf3ff;border-radius:8px;padding:18px;overflow:auto;font:14px/1.65 Consolas,monospace}code{font-family:Consolas,monospace}img{max-width:100%;height:auto}blockquote{border-left:4px solid #779bc8;background:#eef4fc;padding:10px 18px;margin:18px 0}li{margin:5px 0}nav{font-size:15px} @media(max-width:700px){main{margin:0;padding:20px;border-radius:0}body{font-size:16px}}</style></head><body><main><nav><a href="../../../%E9%A3%9E%E4%B9%A6%E8%B5%84%E6%96%99%E5%AF%BC%E5%85%A5%E7%B4%A2%E5%BC%95.html">课程导入索引</a> · <a href="76%20Edge-%E6%99%AE%E9%80%9A%E8%BE%B9%E5%AE%9A%E4%B9%89%E5%B9%B6%E8%A1%8C%E5%B7%A5%E4%BD%9C%E6%B5%81.md">Markdown 源文件</a></nav><h1 id="76-edge-">76 Edge-普通边定义并行工作流</h1>
+<blockquote>
+<p>资料导入：2026-12-03（北京时间）。以下为用户下载的飞书课程导出正文，按课节主题拆分；不代表已经学习或执行其中代码。原件另有完整归档。</p>
+</blockquote>
+<!-- feishu-source: 第1节. 基本概念和入门; lines: 279-386 -->
+<blockquote>
+<p>来源：<a href="../../../../../%E5%8F%82%E8%80%83%E8%B5%84%E6%96%99/%E9%BB%91%E9%A9%ACLangChain-LangGraph%E8%AF%BE%E7%A8%8B%E7%AC%94%E8%AE%B0/04-%E9%A3%9E%E4%B9%A6%E5%8E%9F%E5%A7%8B%E5%AF%BC%E5%87%BA-2026-12-03/%E8%A7%A3%E5%8E%8B%E5%8E%9F%E6%96%87/%E7%AC%AC1%E8%8A%82.%20%E5%9F%BA%E6%9C%AC%E6%A6%82%E5%BF%B5%E5%92%8C%E5%85%A5%E9%97%A8/%E7%AC%AC1%E8%8A%82.%20%E5%9F%BA%E6%9C%AC%E6%A6%82%E5%BF%B5%E5%92%8C%E5%85%A5%E9%97%A8.md">第1节. 基本概念和入门</a>，导出文件第 279—386 行。</p>
+</blockquote>
+<h3 id="edge">Edge（边）</h3>
+<p>Edge定义节点的执行顺序。LangGraph提供两种Edge：</p>
+<table>
+<thead>
+<tr>
+<th>边类型</th>
+<th>方法</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>普通边（Normal Edge）</td>
+<td><code>add_edge(node_a, node_b)</code></td>
+<td>固定流向：A执行完一定到B</td>
+</tr>
+<tr>
+<td>条件边（Conditional Edge）</td>
+<td><code>add_conditional_edges(node_a, router, mapping)</code></td>
+<td>router的返回值决定下一节点</td>
+</tr>
+</tbody>
+</table>
+<p>示意图：</p>
+<h4 id="normal-edge">Normal Edge</h4>
+<p>普通边连接的两个节点流向是固定的，前一个节点执行完一定会执行后一个节点。不同之处在于节点之间是串行还是并行：</p>
+<ul>
+<li>
+<p><strong>串行</strong>: 整个工作流只有一条路径，路径中的节点按照顺序依次执行</p>
+</li>
+<li>
+<p><strong>并行</strong>: 整个工作流由多条路径，不同路径可以<strong>并行</strong>执行，提高效率</p>
+</li>
+</ul>
+<p>上节我们演示的就是串行方式，本节课我们再来看看并行方式，结构如图：</p>
+<pre><code class="language-Python">┌──&gt;  b ───┐
+a ────┤          ├────&gt; d
+      └──&gt;  c ───┘
+</code></pre>
+<p>代码：</p>
+<pre><code class="language-Python">from operator import add
+from typing import Annotated, TypedDict
+from langgraph.constants import START, END
+from langgraph.graph import StateGraph
+
+*# =================1. 定义State数据结构和Reducer=================*
+class ParallelState(TypedDict):
+    nodes: Annotated[list[str], add]
+
+*# =================2. Node: 定义处理逻辑=================*
+def node_a(state: ParallelState):
+    print(f"node_a is running, nodes: {state['nodes']}")
+    return {"nodes": ["a"]}
+
+
+def node_b(state: ParallelState):
+    print(f"node_b is running, nodes: {state['nodes']}")
+    return {"nodes": ["b"]}
+
+def node_c(state: ParallelState):
+    print(f"node_c is running, nodes: {state['nodes']}")
+    return {"nodes": ["c"]}
+
+def node_d(state: ParallelState):
+    print(f"node_d is running, nodes: {state['nodes']}")
+    return {"nodes": ["d"]}
+
+*# ===================3. 创建Graph===================*
+builder = StateGraph(ParallelState)
+builder.add_node("a", node_a)
+builder.add_node("b", node_b)
+builder.add_node("c", node_c)
+builder.add_node("d", node_d)
+builder.add_edge(START, "a")         *# start -&gt; a*
+builder.add_edge("a", "b")           *# a -&gt; b*
+builder.add_edge("a", "c")           *# a -&gt; c*
+builder.add_edge("b", "d")           *# b -&gt; d*
+builder.add_edge("c", "d")           *# c -&gt; d*
+builder.add_edge("d", END)           *# d -&gt; end*
+parallel_graph = builder.compile()
+
+*# =================4.调用Graph，传入默认State值=================*
+result = parallel_graph.invoke({})
+print(result)
+</code></pre>
+<p>最终生成的Graph如图：</p>
+<p><img alt="image.png" src="data:image/png;base64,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"/></p>
+<p>运行结果：</p>
+<pre><code class="language-SQL">node_a is running, nodes: []
+node_b is running, nodes: ['a']
+node_c is running, nodes: ['a']
+node_d is running, nodes: ['a', 'b', 'c']
+{'nodes': ['a', 'b', 'c', 'd']}
+</code></pre>
+<p>能发现，b和c确实是并行运行，因为<code>node_b</code>和<code>node_c</code>接收到了相同的State数据。</p>
+<p><strong>注意：</strong></p>
+<ul>
+<li>
+<p>并行的两个节点会拿到相同的输入State，各自处理，再汇总结果</p>
+</li>
+<li>
+<p>如果并行节点同时修改了State的同一个字段，那么这个字段就必须有自定义的Reducer来处理，否则就会出现冲突，会报错！</p>
+</li>
+</ul>
+<!-- 参考与补漏：本次仅迁移上述飞书导出原文，不额外进行课程知识补写或学习完成判定。 --></main></body></html>

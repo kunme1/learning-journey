@@ -1,0 +1,176 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>82 工具调用</title><style>body{margin:0;background:#f3f5f9;color:#243146;font:17px/1.85 system-ui,"Microsoft YaHei",sans-serif}main{max-width:1080px;margin:28px auto;padding:34px 42px;background:white;border-radius:12px}h1,h2,h3,h4{line-height:1.45;color:#142b47}h2{border-bottom:1px solid #dde4ee;padding-bottom:8px;margin-top:2em}a{color:#155fb8;overflow-wrap:anywhere}table{border-collapse:collapse;display:block;overflow:auto;margin:20px 0}td,th{border:1px solid #d6deea;padding:9px 14px;min-width:70px;text-align:left}th{background:#edf3fa}pre{background:#172335;color:#edf3ff;border-radius:8px;padding:18px;overflow:auto;font:14px/1.65 Consolas,monospace}code{font-family:Consolas,monospace}img{max-width:100%;height:auto}blockquote{border-left:4px solid #779bc8;background:#eef4fc;padding:10px 18px;margin:18px 0}li{margin:5px 0}nav{font-size:15px} @media(max-width:700px){main{margin:0;padding:20px;border-radius:0}body{font-size:16px}}</style></head><body><main><nav><a href="../../../%E9%A3%9E%E4%B9%A6%E8%B5%84%E6%96%99%E5%AF%BC%E5%85%A5%E7%B4%A2%E5%BC%95.html">课程导入索引</a> · <a href="82%20%E5%B7%A5%E5%85%B7%E8%B0%83%E7%94%A8.md">Markdown 源文件</a></nav><h1 id="82">82 工具调用</h1>
+<blockquote>
+<p>资料导入：2026-12-03（北京时间）。以下为用户下载的飞书课程导出正文，按课节主题拆分；不代表已经学习或执行其中代码。原件另有完整归档。</p>
+</blockquote>
+<!-- feishu-source: 第1节. 基本概念和入门; lines: 921-1104 -->
+<blockquote>
+<p>来源：<a href="../../../../../%E5%8F%82%E8%80%83%E8%B5%84%E6%96%99/%E9%BB%91%E9%A9%ACLangChain-LangGraph%E8%AF%BE%E7%A8%8B%E7%AC%94%E8%AE%B0/04-%E9%A3%9E%E4%B9%A6%E5%8E%9F%E5%A7%8B%E5%AF%BC%E5%87%BA-2026-12-03/%E8%A7%A3%E5%8E%8B%E5%8E%9F%E6%96%87/%E7%AC%AC1%E8%8A%82.%20%E5%9F%BA%E6%9C%AC%E6%A6%82%E5%BF%B5%E5%92%8C%E5%85%A5%E9%97%A8/%E7%AC%AC1%E8%8A%82.%20%E5%9F%BA%E6%9C%AC%E6%A6%82%E5%BF%B5%E5%92%8C%E5%85%A5%E9%97%A8.md">第1节. 基本概念和入门</a>，导出文件第 921—1104 行。</p>
+</blockquote>
+<h3 id="llm">带工具调用的LLM工作流</h3>
+<p>带工具调用的工作流，最常见的模式就是ReAct模式，具体流程如下：</p>
+<ol>
+<li>
+<p>把问题交给LLM处理（Reasoning）</p>
+<ol>
+<li>
+<p>判断是否需要调用工具</p>
+</li>
+<li>
+<p>要调用哪个工具</p>
+</li>
+</ol>
+</li>
+<li>
+<p>调用工具（Action）</p>
+</li>
+<li>
+<p>拿到工具结果，返回结果给LLM，判断是否能回答问题（回到1）</p>
+</li>
+<li>
+<p>生成响应，结束</p>
+</li>
+</ol>
+<p>如果我们把"调用LLM"、"工具执行"，都看做是Node，那节点的流转就是由LLM控制的，动态循环的过程。</p>
+<h4 id="_1">工具节点和条件边</h4>
+<p>通过前面的分析，我们知道带工具的工作流需要定义两个节点和三条边。</p>
+<p>两个节点：</p>
+<ul>
+<li>
+<p><code>llm_node</code>：也就是模型调用节点，负责组织历史消息，调用模型，并将模型响应更新到state的<code>messages</code>中</p>
+</li>
+<li>
+<p><code>tool_node</code>：也就是工具调用节点，负责调用工具，并封装<code>ToolMessage</code>，更新到state的<code>messages</code>中</p>
+</li>
+</ul>
+<p>三条边：</p>
+<ul>
+<li>
+<p><code>start --&gt; llm_node</code>：普通边</p>
+</li>
+<li>
+<p><code>llm_node --&gt; tool_node或者end</code>：条件边由模型判断是否需要调用工具，并返回要调用的工具</p>
+</li>
+<li>
+<p><code>tool_node --&gt; llm_node</code>：普通边，用于将工具调用结果再次发送给模型</p>
+</li>
+</ul>
+<p>其中的难点有两个：</p>
+<ul>
+<li>
+<p><strong>tool_node</strong>：根据ToolCalling技术原理，模型无法直接调用工具，而是在llm返回的<code>AIMessage</code>中封装要调用的工具名称及参数。我们需要自己解析<code>AIMessage</code>，获取工具信息，然后调用工具，得到结果</p>
+</li>
+<li>
+<p><strong>条件边</strong>：<code>llm_node</code>执行后可以直接生成回答到<code>end</code>节点，也可以调用工具到<code>tool_node</code>节点。属于条件边，判断的依据是llm返回的<code>AIMessage</code>中是否存在<code>tool_calling</code>信息。</p>
+</li>
+</ul>
+<p>自己写工具节点和条件边非常麻烦，但是又很常用，所以LangGraph中提供了<strong>预定义</strong>的<strong>工具节点</strong>和<strong>条件边</strong>：</p>
+<ul>
+<li>
+<p><code>langgraph.prebuilt.ToolNode</code>：工具节点，内置工具执行逻辑</p>
+</li>
+<li>
+<p><code>langgraph.prebuilt.tools_condition</code>：条件边，判断是否要调用工具</p>
+</li>
+</ul>
+<p>也就是说，我们只需要在原有的LLM调用工作流基础上，加上工具节点和条件边即可。</p>
+<p>对比如图：</p>
+<h4 id="_2">实现工具调用工作流</h4>
+<p>在模型调用工作流基础上我们做一些改动，即可实现工具调用工作流，变化的地方已经高亮显示：</p>
+<pre><code class="language-Python">from langchain.chat_models import init_chat_model
+from langchain.tools import tool
+from langchain_core.messages import HumanMessage
+from langgraph.constants import START, END
+from langgraph.graph import StateGraph, MessagesState
+from langgraph.prebuilt import ToolNode, tools_condition
+
+
+*# ====== Step 1: 准备工具 ======*
+*# 工具*
+@tool
+def get_weather(city: str) -&gt; str:
+    *"""获取城市天气"""*
+*    *weather_data = {
+        "北京": "晴天 25度",
+        "上海": "多云 28度",
+        "杭州": "小雨 22度",
+    }
+    return weather_data.get(city, f"未找到{city}的天气信息")
+
+*# 组成工具数组*
+tools = [get_weather]
+
+*# ====== Step 2: 准备模型，绑定工具 ======*
+*# 定义模型*
+model = init_chat_model(
+    'deepseek-v4-flash',
+    extra_body = {'thinking': {'type': 'disabled'}}
+)
+*# 绑定工具到模型，与create_agent类似，将来LangChain会自动帮我们拼接tool信息发给模型*
+model_with_tools = model.bind_tools(tools)
+
+
+*# ====== Step 3: 定义Node ======*
+def llm_node(state: MessagesState):
+    *"""LLM节点：调用模型，可以选择调用工具"""*
+*    *response = model_with_tools.invoke(state["messages"])
+    return {"messages": [response]}
+
+*# ====== Step 4: 构建图 ======*
+builder = StateGraph(MessagesState)
+builder.add_node("llm", llm_node)
+builder.add_node("tools", ToolNode(tools))
+builder.add_edge(START, "llm")
+builder.add_conditional_edges("llm", tools_condition)
+builder.add_edge("tools", "llm")  *# 工具执行后回到LLM，形成循环*
+agent_graph = builder.compile()
+
+*# ====== Step 5: 调用 ======*
+result = agent_graph.invoke({
+    "messages": [HumanMessage(content="北京和杭州今天天气怎么样？")]
+})
+for m in result['messages']:
+    m.pretty_print()
+</code></pre>
+<p>最终构成的Graph结构：</p>
+<p><img alt="image.png" src="data:image/png;base64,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"/></p>
+<p>结果：</p>
+<pre><code class="language-Python">================================ Human Message =================================
+
+北京和杭州今天天气怎么样？
+================================== Ai Message ==================================
+
+我来查一下北京和杭州今天的天气情况。
+Tool Calls:
+  get_weather (call_00_s1nnvsGmkieKfe59xIt24885)
+ Call ID: call_00_s1nnvsGmkieKfe59xIt24885
+  Args:
+    city: 北京
+  get_weather (call_01_C6i4s4hX0F6sT7tJgrqk3561)
+ Call ID: call_01_C6i4s4hX0F6sT7tJgrqk3561
+  Args:
+    city: 杭州
+================================= Tool Message =================================
+
+晴天 25度
+================================= Tool Message =================================
+
+小雨 22度
+================================== Ai Message ==================================
+
+以下是北京和杭州今天的天气情况：
+
+**北京 🌞**
+- 天气：**晴天**
+- 气温：**25°C**
+
+**杭州 🌦️**
+- 天气：**小雨**
+- 气温：**22°C**
+
+北京今天天气晴朗，适合外出活动；杭州有小雨，出门别忘了带伞哦！
+</code></pre>
+<h2 id="_3">相关资料</h2>
+<ul>
+<li><a href="../../../%E8%A1%A5%E5%85%85%E8%B5%84%E6%96%99/LangGraph%E8%BF%9B%E9%98%B6%E8%A1%A5%E5%85%85%EF%BC%9ARuntime%E3%80%81Interrupts%E4%B8%8Ecreate_agent.html">LangGraph进阶补充：Runtime、Interrupts与create_agent</a></li>
+</ul>
+<!-- 参考与补漏：本次仅迁移上述飞书导出原文，不额外进行课程知识补写或学习完成判定。 --></main></body></html>

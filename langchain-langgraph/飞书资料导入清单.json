@@ -1,0 +1,2664 @@
+{
+  "imported_at": "2026-12-03T12:15:27.901794+08:00",
+  "source_archive": "D:\\专业技能\\参考资料\\黑马LangChain-LangGraph课程笔记\\04-飞书原始导出-2026-12-03",
+  "backup": "D:\\专业技能\\tmp\\feishu-import-79729dd4-c7d2-462b-a4e8-fea4f0de9589\\原笔记备份",
+  "source_downloads": [
+    {
+      "download": "D:\\Downloads\\edge\\RAG查询优化.zip",
+      "copy": "D:\\专业技能\\参考资料\\黑马LangChain-LangGraph课程笔记\\04-飞书原始导出-2026-12-03\\下载原件\\RAG查询优化.zip",
+      "sha256": "19749778623dfa34e0a35669ed9294528139645f87baebddb0c946b7169fd209",
+      "bytes": 1602478
+    },
+    {
+      "download": "D:\\Downloads\\edge\\RAG评估.md",
+      "copy": "D:\\专业技能\\参考资料\\黑马LangChain-LangGraph课程笔记\\04-飞书原始导出-2026-12-03\\下载原件\\RAG评估.md",
+      "sha256": "88e1c29b8ab9e18d9a44a4ca42c87d1d28e120789666a945f4812760dce623ae",
+      "bytes": 29401
+    },
+    {
+      "download": "D:\\Downloads\\edge\\有关项目实战.md",
+      "copy": "D:\\专业技能\\参考资料\\黑马LangChain-LangGraph课程笔记\\04-飞书原始导出-2026-12-03\\下载原件\\有关项目实战.md",
+      "sha256": "3aec1b59e1a31c46fb263a32c7b0590480ac5d5a2f15dc481c3c9004682f7916",
+      "bytes": 379
+    },
+    {
+      "download": "D:\\Downloads\\edge\\构建知识库（旧）.zip",
+      "copy": "D:\\专业技能\\参考资料\\黑马LangChain-LangGraph课程笔记\\04-飞书原始导出-2026-12-03\\下载原件\\构建知识库（旧）.zip",
+      "sha256": "6a609c53562311283a24597dd7c5696b7ef580481375d4907a6257ba0ce1b896",
+      "bytes": 201245
+    },
+    {
+      "download": "D:\\Downloads\\edge\\第1章. AI通识与基础.zip",
+      "copy": "D:\\专业技能\\参考资料\\黑马LangChain-LangGraph课程笔记\\04-飞书原始导出-2026-12-03\\下载原件\\第1章. AI通识与基础.zip",
+      "sha256": "83884b1c85e9590f1fe761d96bda5800b7dbb7868090330c0ba3caf6fd92176a",
+      "bytes": 21868763
+    },
+    {
+      "download": "D:\\Downloads\\edge\\第1节 RAG Agent.zip",
+      "copy": "D:\\专业技能\\参考资料\\黑马LangChain-LangGraph课程笔记\\04-飞书原始导出-2026-12-03\\下载原件\\第1节 RAG Agent.zip",
+      "sha256": "85e6097c4656922be41bca97ca3ebc665f556b568d2e2c65df89ed2964f9ee4b",
+      "bytes": 683891
+    },
+    {
+      "download": "D:\\Downloads\\edge\\第1节. LangChain核心组件.zip",
+      "copy": "D:\\专业技能\\参考资料\\黑马LangChain-LangGraph课程笔记\\04-飞书原始导出-2026-12-03\\下载原件\\第1节. LangChain核心组件.zip",
+      "sha256": "66019d22c2493bd58ad8178b7aaef8d11f6b398b758941eda7b77f36b6d2d8f5",
+      "bytes": 3396597
+    },
+    {
+      "download": "D:\\Downloads\\edge\\第1节. Runtime.md",
+      "copy": "D:\\专业技能\\参考资料\\黑马LangChain-LangGraph课程笔记\\04-飞书原始导出-2026-12-03\\下载原件\\第1节. Runtime.md",
+      "sha256": "1becb73689127dfa9e85ea40a17a8da552915099dd8e72beb2685c17d534cb93",
+      "bytes": 33848
+    },
+    {
+      "download": "D:\\Downloads\\edge\\第1节. 基本概念和入门.zip",
+      "copy": "D:\\专业技能\\参考资料\\黑马LangChain-LangGraph课程笔记\\04-飞书原始导出-2026-12-03\\下载原件\\第1节. 基本概念和入门.zip",
+      "sha256": "be0c13a8e507a762ffe77c64c78f36362e7c21034683389f09b1332a07d83a80",
+      "bytes": 61831
+    },
+    {
+      "download": "D:\\Downloads\\edge\\第2章. LangChain入门.md",
+      "copy": "D:\\专业技能\\参考资料\\黑马LangChain-LangGraph课程笔记\\04-飞书原始导出-2026-12-03\\下载原件\\第2章. LangChain入门.md",
+      "sha256": "4ee1b7594bf5df08099ce0f92c12931a1fa9be8fb8a326a8df0ce10a40028b53",
+      "bytes": 415
+    },
+    {
+      "download": "D:\\Downloads\\edge\\第2节 Milvus向量库.zip",
+      "copy": "D:\\专业技能\\参考资料\\黑马LangChain-LangGraph课程笔记\\04-飞书原始导出-2026-12-03\\下载原件\\第2节 Milvus向量库.zip",
+      "sha256": "8f705e7351f290f42b51e9a365b4aa9dcc066b7f91b4d1c00f9c4ba73ab02e23",
+      "bytes": 7410964
+    },
+    {
+      "download": "D:\\Downloads\\edge\\第2节. Agent入门实战（AI私厨）.zip",
+      "copy": "D:\\专业技能\\参考资料\\黑马LangChain-LangGraph课程笔记\\04-飞书原始导出-2026-12-03\\下载原件\\第2节. Agent入门实战（AI私厨）.zip",
+      "sha256": "bb0029cf179ce415f4ac089ed2e7cf2520ee3dd154fd13c9863741e7f9fc40e3",
+      "bytes": 5942127
+    },
+    {
+      "download": "D:\\Downloads\\edge\\第2节. Middleware.zip",
+      "copy": "D:\\专业技能\\参考资料\\黑马LangChain-LangGraph课程笔记\\04-飞书原始导出-2026-12-03\\下载原件\\第2节. Middleware.zip",
+      "sha256": "04980311f44cfed928d7e84b40383bdd363da0caf090b3700364d6b44487c08b",
+      "bytes": 126630
+    },
+    {
+      "download": "D:\\Downloads\\edge\\第2节. 常见WorkFlow.zip",
+      "copy": "D:\\专业技能\\参考资料\\黑马LangChain-LangGraph课程笔记\\04-飞书原始导出-2026-12-03\\下载原件\\第2节. 常见WorkFlow.zip",
+      "sha256": "b07fc2f0003d5383c2a63a8322c8763d4a57588d0ba17aa96495718add2d0486",
+      "bytes": 618281
+    },
+    {
+      "download": "D:\\Downloads\\edge\\第3章. Agent进阶.md",
+      "copy": "D:\\专业技能\\参考资料\\黑马LangChain-LangGraph课程笔记\\04-飞书原始导出-2026-12-03\\下载原件\\第3章. Agent进阶.md",
+      "sha256": "8399a53f8d0456b59746cf97881dae5dce03c5b8712f975da52ee5abae453a91",
+      "bytes": 38
+    },
+    {
+      "download": "D:\\Downloads\\edge\\第3节. MCP.zip",
+      "copy": "D:\\专业技能\\参考资料\\黑马LangChain-LangGraph课程笔记\\04-飞书原始导出-2026-12-03\\下载原件\\第3节. MCP.zip",
+      "sha256": "b7a50c13f33de8efea0a742933d447059510395d5de8ba6574c0ad54b4dcc7ca",
+      "bytes": 2374235
+    },
+    {
+      "download": "D:\\Downloads\\edge\\第3节. Think In LangGraph.zip",
+      "copy": "D:\\专业技能\\参考资料\\黑马LangChain-LangGraph课程笔记\\04-飞书原始导出-2026-12-03\\下载原件\\第3节. Think In LangGraph.zip",
+      "sha256": "2e6fdb3f304d01ea626424ca971be8fd4c3708bf718ae93841a88b4134371c40",
+      "bytes": 33830
+    },
+    {
+      "download": "D:\\Downloads\\edge\\第4章. Agentic RAG.zip",
+      "copy": "D:\\专业技能\\参考资料\\黑马LangChain-LangGraph课程笔记\\04-飞书原始导出-2026-12-03\\下载原件\\第4章. Agentic RAG.zip",
+      "sha256": "100b1d281316361961082926909035b21d72d8f071e00d7a89fd543ca6b802c8",
+      "bytes": 276351
+    },
+    {
+      "download": "D:\\Downloads\\edge\\第4节. Multi Agent.zip",
+      "copy": "D:\\专业技能\\参考资料\\黑马LangChain-LangGraph课程笔记\\04-飞书原始导出-2026-12-03\\下载原件\\第4节. Multi Agent.zip",
+      "sha256": "fd51dcc0942ff8a44ac3620c63db508b63646cc73151f563b087054452475258",
+      "bytes": 411684
+    },
+    {
+      "download": "D:\\Downloads\\edge\\第5章. LangGraph.md",
+      "copy": "D:\\专业技能\\参考资料\\黑马LangChain-LangGraph课程笔记\\04-飞书原始导出-2026-12-03\\下载原件\\第5章. LangGraph.md",
+      "sha256": "fb8bb01accf62ecbc124f14717b0b38575b4cd62e8d7388846a9cd0d8303999c",
+      "bytes": 5756
+    }
+  ],
+  "source_markdown": [
+    {
+      "id": "RAG查询优化",
+      "path": "D:\\专业技能\\参考资料\\黑马LangChain-LangGraph课程笔记\\04-飞书原始导出-2026-12-03\\解压原文\\RAG查询优化\\RAG查询优化.md",
+      "sha256": "94da7ff72112bf86a138ee607443358f04b21a3da8e25a2c123747853f23e0ed",
+      "lines": 2138,
+      "covered_lines": 2138
+    },
+    {
+      "id": "RAG评估",
+      "path": "D:\\专业技能\\参考资料\\黑马LangChain-LangGraph课程笔记\\04-飞书原始导出-2026-12-03\\解压原文\\RAG评估\\RAG评估.md",
+      "sha256": "88e1c29b8ab9e18d9a44a4ca42c87d1d28e120789666a945f4812760dce623ae",
+      "lines": 1002,
+      "covered_lines": 1002
+    },
+    {
+      "id": "有关项目实战",
+      "path": "D:\\专业技能\\参考资料\\黑马LangChain-LangGraph课程笔记\\04-飞书原始导出-2026-12-03\\解压原文\\有关项目实战\\有关项目实战.md",
+      "sha256": "3aec1b59e1a31c46fb263a32c7b0590480ac5d5a2f15dc481c3c9004682f7916",
+      "lines": 18,
+      "covered_lines": 18
+    },
+    {
+      "id": "构建知识库（旧）",
+      "path": "D:\\专业技能\\参考资料\\黑马LangChain-LangGraph课程笔记\\04-飞书原始导出-2026-12-03\\解压原文\\构建知识库（旧）\\构建知识库（旧）.md",
+      "sha256": "be02b56f9cf5a18b19341e4f3ad72ff7e53614a8673c88a402717e4d55d2c884",
+      "lines": 1351,
+      "covered_lines": 1351
+    },
+    {
+      "id": "第1章. AI通识与基础",
+      "path": "D:\\专业技能\\参考资料\\黑马LangChain-LangGraph课程笔记\\04-飞书原始导出-2026-12-03\\解压原文\\第1章. AI通识与基础\\第1章. AI通识与基础.md",
+      "sha256": "6b995cb3a9cad41fd2a0faabadc1e89e62c6a9e21f8943487a5b47c8fae82628",
+      "lines": 1357,
+      "covered_lines": 1357
+    },
+    {
+      "id": "第1节 RAG Agent",
+      "path": "D:\\专业技能\\参考资料\\黑马LangChain-LangGraph课程笔记\\04-飞书原始导出-2026-12-03\\解压原文\\第1节 RAG Agent\\第1节 RAG Agent.md",
+      "sha256": "48baeaf7962960023b7a9459d05b1a2a1add537fbda6b4cabcf47bc1af963671",
+      "lines": 2106,
+      "covered_lines": 2106
+    },
+    {
+      "id": "第1节. LangChain核心组件",
+      "path": "D:\\专业技能\\参考资料\\黑马LangChain-LangGraph课程笔记\\04-飞书原始导出-2026-12-03\\解压原文\\第1节. LangChain核心组件\\第1节. LangChain核心组件.md",
+      "sha256": "aae3b92d0f83c7de8d44352d2267659cea2619a379bd40772c4b3caa2f9a70ca",
+      "lines": 2342,
+      "covered_lines": 2342
+    },
+    {
+      "id": "第1节. Runtime",
+      "path": "D:\\专业技能\\参考资料\\黑马LangChain-LangGraph课程笔记\\04-飞书原始导出-2026-12-03\\解压原文\\第1节. Runtime\\第1节. Runtime.md",
+      "sha256": "1becb73689127dfa9e85ea40a17a8da552915099dd8e72beb2685c17d534cb93",
+      "lines": 987,
+      "covered_lines": 987
+    },
+    {
+      "id": "第1节. 基本概念和入门",
+      "path": "D:\\专业技能\\参考资料\\黑马LangChain-LangGraph课程笔记\\04-飞书原始导出-2026-12-03\\解压原文\\第1节. 基本概念和入门\\第1节. 基本概念和入门.md",
+      "sha256": "688cae01d3d676cff7cdd04456f95be64ae5fe3f8218a383a9cb7215c237eb67",
+      "lines": 1504,
+      "covered_lines": 1504
+    },
+    {
+      "id": "第2章. LangChain入门",
+      "path": "D:\\专业技能\\参考资料\\黑马LangChain-LangGraph课程笔记\\04-飞书原始导出-2026-12-03\\解压原文\\第2章. LangChain入门\\第2章. LangChain入门.md",
+      "sha256": "4ee1b7594bf5df08099ce0f92c12931a1fa9be8fb8a326a8df0ce10a40028b53",
+      "lines": 38,
+      "covered_lines": 38
+    },
+    {
+      "id": "第2节 Milvus向量库",
+      "path": "D:\\专业技能\\参考资料\\黑马LangChain-LangGraph课程笔记\\04-飞书原始导出-2026-12-03\\解压原文\\第2节 Milvus向量库\\第2节 Milvus向量库.md",
+      "sha256": "771a234c82c32105e3356d7b7a6c2850f5a0511231a2cc8cef11397fc0bf3696",
+      "lines": 2067,
+      "covered_lines": 2067
+    },
+    {
+      "id": "第2节. Agent入门实战（AI私厨）",
+      "path": "D:\\专业技能\\参考资料\\黑马LangChain-LangGraph课程笔记\\04-飞书原始导出-2026-12-03\\解压原文\\第2节. Agent入门实战（AI私厨）\\第2节. Agent入门实战（AI私厨）.md",
+      "sha256": "d0674159e6402bc8729e3f075235ab8ee64e509f7cf4405346fe50729c147e71",
+      "lines": 1237,
+      "covered_lines": 1237
+    },
+    {
+      "id": "第2节. Middleware",
+      "path": "D:\\专业技能\\参考资料\\黑马LangChain-LangGraph课程笔记\\04-飞书原始导出-2026-12-03\\解压原文\\第2节. Middleware\\第2节. Middleware.md",
+      "sha256": "c746290f9398fff4c4fc5f6722db872975d908588a39207bb276b30ecbe3f7f6",
+      "lines": 1075,
+      "covered_lines": 1075
+    },
+    {
+      "id": "第2节. 常见WorkFlow",
+      "path": "D:\\专业技能\\参考资料\\黑马LangChain-LangGraph课程笔记\\04-飞书原始导出-2026-12-03\\解压原文\\第2节. 常见WorkFlow\\第2节. 常见WorkFlow.md",
+      "sha256": "94de90d4f140ce7eda6cebd16776b987b3e01efe2480e992a2f55d1d2ae0b56f",
+      "lines": 1340,
+      "covered_lines": 1340
+    },
+    {
+      "id": "第3章. Agent进阶",
+      "path": "D:\\专业技能\\参考资料\\黑马LangChain-LangGraph课程笔记\\04-飞书原始导出-2026-12-03\\解压原文\\第3章. Agent进阶\\第3章. Agent进阶.md",
+      "sha256": "8399a53f8d0456b59746cf97881dae5dce03c5b8712f975da52ee5abae453a91",
+      "lines": 8,
+      "covered_lines": 8
+    },
+    {
+      "id": "第3节. MCP",
+      "path": "D:\\专业技能\\参考资料\\黑马LangChain-LangGraph课程笔记\\04-飞书原始导出-2026-12-03\\解压原文\\第3节. MCP\\第3节. MCP.md",
+      "sha256": "1d011033354a0bb478ccf6a40c2e37ec717973663a0a05d7ac9cbb643c50e32c",
+      "lines": 716,
+      "covered_lines": 716
+    },
+    {
+      "id": "第3节. Think In LangGraph",
+      "path": "D:\\专业技能\\参考资料\\黑马LangChain-LangGraph课程笔记\\04-飞书原始导出-2026-12-03\\解压原文\\第3节. Think In LangGraph\\第3节. Think In LangGraph.md",
+      "sha256": "55169a6e61fa357cab6fa3d8f697bf790e014d8791cb7875b208ff80a140456d",
+      "lines": 636,
+      "covered_lines": 636
+    },
+    {
+      "id": "第4章. Agentic RAG",
+      "path": "D:\\专业技能\\参考资料\\黑马LangChain-LangGraph课程笔记\\04-飞书原始导出-2026-12-03\\解压原文\\第4章. Agentic RAG\\第4章. Agentic RAG.md",
+      "sha256": "43e6293e4e9a71abe3c27299fe92a6fa0107a2833d8081d501cddae3615032c1",
+      "lines": 476,
+      "covered_lines": 476
+    },
+    {
+      "id": "第4节. Multi Agent",
+      "path": "D:\\专业技能\\参考资料\\黑马LangChain-LangGraph课程笔记\\04-飞书原始导出-2026-12-03\\解压原文\\第4节. Multi Agent\\第4节. Multi Agent.md",
+      "sha256": "a9e33e4a2283a227b411513c95e0735a7fcc87747b4febda19390346a721bde0",
+      "lines": 669,
+      "covered_lines": 669
+    },
+    {
+      "id": "第5章. LangGraph",
+      "path": "D:\\专业技能\\参考资料\\黑马LangChain-LangGraph课程笔记\\04-飞书原始导出-2026-12-03\\解压原文\\第5章. LangGraph\\第5章. LangGraph.md",
+      "sha256": "fb8bb01accf62ecbc124f14717b0b38575b4cd62e8d7388846a9cd0d8303999c",
+      "lines": 208,
+      "covered_lines": 208
+    }
+  ],
+  "lesson_count": 84,
+  "empty_lessons": [
+    0,
+    28,
+    86
+  ],
+  "outputs": [
+    {
+      "target": 1,
+      "path": "D:\\专业技能\\learning-journey\\langchain-langgraph\\p1 AI通识与基础\\01-04 AI基础\\01 认识人工智能\\01 认识人工智能.md",
+      "sha256": "bc3b98e681cc083c93e07c2dd7c44f727cccba3ff51d5161d6189021c6c1a413",
+      "parts": [
+        {
+          "source": "第1章. AI通识与基础",
+          "start": 1,
+          "end": 41,
+          "label": null
+        }
+      ]
+    },
+    {
+      "target": 2,
+      "path": "D:\\专业技能\\learning-journey\\langchain-langgraph\\p1 AI通识与基础\\01-04 AI基础\\02 神经网络原理\\02 神经网络原理.md",
+      "sha256": "bc9c1c99e9e3e6cf87a4b3d4eaf11400498d8dee053ddcf34e02525c4a5ef9ef",
+      "parts": [
+        {
+          "source": "第1章. AI通识与基础",
+          "start": 41,
+          "end": 133,
+          "label": null
+        }
+      ]
+    },
+    {
+      "target": 3,
+      "path": "D:\\专业技能\\learning-journey\\langchain-langgraph\\p1 AI通识与基础\\01-04 AI基础\\03 大语言模型\\03 大语言模型.md",
+      "sha256": "1c6390de49ba067775d45aa6fb6a35723a8644815a81629ffcfce4d718165c04",
+      "parts": [
+        {
+          "source": "第1章. AI通识与基础",
+          "start": 133,
+          "end": 263,
+          "label": null
+        }
+      ]
+    },
+    {
+      "target": 4,
+      "path": "D:\\专业技能\\learning-journey\\langchain-langgraph\\p1 AI通识与基础\\01-04 AI基础\\04 大模型应用\\04 大模型应用.md",
+      "sha256": "5b94aade83f2e1e8923d0c22cc7f6c2d29197967dfbb49ffdf08b6dc2127805c",
+      "parts": [
+        {
+          "source": "第1章. AI通识与基础",
+          "start": 263,
+          "end": 378,
+          "label": null
+        }
+      ]
+    },
+    {
+      "target": 5,
+      "path": "D:\\专业技能\\learning-journey\\langchain-langgraph\\p1 AI通识与基础\\05-08 大模型服务\\05 大模型服务\\05 大模型服务.md",
+      "sha256": "f4fed69a16ceffc40526426e8a7bdc10db04ded49f89fc1fc48bed7f5afe676c",
+      "parts": [
+        {
+          "source": "第1章. AI通识与基础",
+          "start": 378,
+          "end": 453,
+          "label": null
+        }
+      ]
+    },
+    {
+      "target": 6,
+      "path": "D:\\专业技能\\learning-journey\\langchain-langgraph\\p1 AI通识与基础\\05-08 大模型服务\\06 注册DeepSeek\\06 注册DeepSeek.md",
+      "sha256": "16d01c6b496f54f041d118f3304acc3bd3d1df289921540b2eb1072da87d0121",
+      "parts": [
+        {
+          "source": "第1章. AI通识与基础",
+          "start": 453,
+          "end": 574,
+          "label": null
+        }
+      ]
+    },
+    {
+      "target": 7,
+      "path": "D:\\专业技能\\learning-journey\\langchain-langgraph\\p1 AI通识与基础\\05-08 大模型服务\\07 注册阿里云百炼\\07 注册阿里云百炼.md",
+      "sha256": "0746c50e996f2333e0d7762634a1fe383777904fedf5c0df6eb3136bb870f751",
+      "parts": [
+        {
+          "source": "第1章. AI通识与基础",
+          "start": 574,
+          "end": 682,
+          "label": null
+        }
+      ]
+    },
+    {
+      "target": 8,
+      "path": "D:\\专业技能\\learning-journey\\langchain-langgraph\\p1 AI通识与基础\\05-08 大模型服务\\08 Ollama\\08 Ollama.md",
+      "sha256": "b591627ccfa2a7f4fd3327f42ec6e121859ed9c1e0baf4cdefbae090e29eae83",
+      "parts": [
+        {
+          "source": "第1章. AI通识与基础",
+          "start": 682,
+          "end": 815,
+          "label": null
+        }
+      ]
+    },
+    {
+      "target": 9,
+      "path": "D:\\专业技能\\learning-journey\\langchain-langgraph\\p1 AI通识与基础\\09-12 大模型API\\09 接口规范\\09 接口规范.md",
+      "sha256": "b2574a1a2d2b9bc9959d1f21f27b26180edbdc9cc58b060a36d577d9a8515d3e",
+      "parts": [
+        {
+          "source": "第1章. AI通识与基础",
+          "start": 815,
+          "end": 960,
+          "label": null
+        }
+      ]
+    },
+    {
+      "target": 10,
+      "path": "D:\\专业技能\\learning-journey\\langchain-langgraph\\p1 AI通识与基础\\09-12 大模型API\\10 会话记忆\\10 会话记忆.md",
+      "sha256": "feb566ae25b47a61677c0f558087c3744bd35cdede45cf4def3710007788b2e6",
+      "parts": [
+        {
+          "source": "第1章. AI通识与基础",
+          "start": 960,
+          "end": 1037,
+          "label": null
+        }
+      ]
+    },
+    {
+      "target": 11,
+      "path": "D:\\专业技能\\learning-journey\\langchain-langgraph\\p1 AI通识与基础\\09-12 大模型API\\11 开发环境\\11 开发环境.md",
+      "sha256": "b49fde195ae838c7c55bf0f04ccf6ef052f5b6e69bcb5b4d8b61a7bb69095fe8",
+      "parts": [
+        {
+          "source": "第1章. AI通识与基础",
+          "start": 1037,
+          "end": 1213,
+          "label": null
+        }
+      ]
+    },
+    {
+      "target": 12,
+      "path": "D:\\专业技能\\learning-journey\\langchain-langgraph\\p1 AI通识与基础\\09-12 大模型API\\12 编程调用大模型\\12 编程调用大模型.md",
+      "sha256": "8dfa5d881e3d9166cdf66e70ab7311d2395f599763e319658d09f2f01b7c1564",
+      "parts": [
+        {
+          "source": "第1章. AI通识与基础",
+          "start": 1213,
+          "end": 1358,
+          "label": null
+        }
+      ]
+    },
+    {
+      "target": 13,
+      "path": "D:\\专业技能\\learning-journey\\langchain-langgraph\\p2 LangChain入门\\13-20 基础与工具\\13 认识LangChain\\13 认识LangChain.md",
+      "sha256": "78a495483f92f8848989ad2260409d32b94b6c6e65c73e59a9f8a24152282143",
+      "parts": [
+        {
+          "source": "第1节. LangChain核心组件",
+          "start": 1,
+          "end": 67,
+          "label": null
+        },
+        {
+          "source": "第2章. LangChain入门",
+          "start": 1,
+          "end": 39,
+          "label": "本章导读（导出父页面）"
+        }
+      ]
+    },
+    {
+      "target": 14,
+      "path": "D:\\专业技能\\learning-journey\\langchain-langgraph\\p2 LangChain入门\\13-20 基础与工具\\14 快速入门和Agent原理\\14 快速入门和Agent原理.md",
+      "sha256": "620de4d2e91e701948c0d7dfbfd94fb7ea93d6bcbf97ea6cab051bfd57d1d804",
+      "parts": [
+        {
+          "source": "第1节. LangChain核心组件",
+          "start": 67,
+          "end": 335,
+          "label": null
+        }
+      ]
+    },
+    {
+      "target": 15,
+      "path": "D:\\专业技能\\learning-journey\\langchain-langgraph\\p2 LangChain入门\\13-20 基础与工具\\15 初始化模型\\15 初始化模型.md",
+      "sha256": "1edbefb9fee2420875a9052710c43f4a8c9f41d44c89ecd4581e3c9c0802548c",
+      "parts": [
+        {
+          "source": "第1节. LangChain核心组件",
+          "start": 335,
+          "end": 581,
+          "label": null
+        }
+      ]
+    },
+    {
+      "target": 16,
+      "path": "D:\\专业技能\\learning-journey\\langchain-langgraph\\p2 LangChain入门\\13-20 基础与工具\\16 模型-调用模型\\16 模型-调用模型.md",
+      "sha256": "1914d4e546f4b657604a8fbebd184b08f9f3dde361eecabed1a1ae8b593698f2",
+      "parts": [
+        {
+          "source": "第1节. LangChain核心组件",
+          "start": 581,
+          "end": 732,
+          "label": null
+        }
+      ]
+    },
+    {
+      "target": 17,
+      "path": "D:\\专业技能\\learning-journey\\langchain-langgraph\\p2 LangChain入门\\13-20 基础与工具\\17 消息（Message）\\17 消息（Message）.md",
+      "sha256": "95e20a5de4ce9ad7ad472ee6afb76f437e0d1984b6fb31845edd1af538580bdb",
+      "parts": [
+        {
+          "source": "第1节. LangChain核心组件",
+          "start": 732,
+          "end": 990,
+          "label": null
+        }
+      ]
+    },
+    {
+      "target": 18,
+      "path": "D:\\专业技能\\learning-journey\\langchain-langgraph\\p2 LangChain入门\\13-20 基础与工具\\18 提示词工程\\18 提示词工程.md",
+      "sha256": "93d948ae317d84782688d9dea35b9f39ab67c5a49e752f12d0538f919acc65f0",
+      "parts": [
+        {
+          "source": "第1节. LangChain核心组件",
+          "start": 990,
+          "end": 1366,
+          "label": null
+        }
+      ]
+    },
+    {
+      "target": 19,
+      "path": "D:\\专业技能\\learning-journey\\langchain-langgraph\\p2 LangChain入门\\13-20 基础与工具\\19 工具（Tools）\\19 工具（Tools）.md",
+      "sha256": "92ada93862ae0a770fdb5b146e48977c8bcbfb2c2ade5a2bd6be604e307b5954",
+      "parts": [
+        {
+          "source": "第1节. LangChain核心组件",
+          "start": 1366,
+          "end": 1673,
+          "label": null
+        }
+      ]
+    },
+    {
+      "target": 20,
+      "path": "D:\\专业技能\\learning-journey\\langchain-langgraph\\p2 LangChain入门\\13-20 基础与工具\\20 预定义工具Tavily\\20 预定义工具Tavily.md",
+      "sha256": "b72d6c1d79c65c6c78159b0fbe0f7466f69ed4a60d525016df3d63dfb9593092",
+      "parts": [
+        {
+          "source": "第1节. LangChain核心组件",
+          "start": 1673,
+          "end": 1927,
+          "label": null
+        }
+      ]
+    },
+    {
+      "target": 21,
+      "path": "D:\\专业技能\\learning-journey\\langchain-langgraph\\p2 LangChain入门\\21-23 记忆管理\\21 短期记忆\\21 短期记忆.md",
+      "sha256": "02ad90791e50fd2e5c4f782e4f702fb3f75bdc246e2f2a22351860429b8ef48a",
+      "parts": [
+        {
+          "source": "第1节. LangChain核心组件",
+          "start": 1927,
+          "end": 2134,
+          "label": null
+        }
+      ]
+    },
+    {
+      "target": 22,
+      "path": "D:\\专业技能\\learning-journey\\langchain-langgraph\\p2 LangChain入门\\21-23 记忆管理\\22 短期记忆-持久存储\\22 短期记忆-持久存储.md",
+      "sha256": "a49c9fb232442c84a3b91ffbc86e06dbd9b16345e470cda2bdb4c26c8f61405c",
+      "parts": [
+        {
+          "source": "第1节. LangChain核心组件",
+          "start": 2134,
+          "end": 2186,
+          "label": null
+        }
+      ]
+    },
+    {
+      "target": 23,
+      "path": "D:\\专业技能\\learning-journey\\langchain-langgraph\\p2 LangChain入门\\21-23 记忆管理\\23 记忆管理策略\\23 记忆管理策略.md",
+      "sha256": "42217b5b6ace312bb4a77b9b0d4d29b400472031822fb6b839d23263017774c5",
+      "parts": [
+        {
+          "source": "第1节. LangChain核心组件",
+          "start": 2186,
+          "end": 2343,
+          "label": null
+        }
+      ]
+    },
+    {
+      "target": 24,
+      "path": "D:\\专业技能\\learning-journey\\langchain-langgraph\\p2 LangChain入门\\24-27 AI私厨实战\\24 需求分析与功能验证\\24 需求分析与功能验证.md",
+      "sha256": "01c7dc03d263a17f136558d302d56c9853d4a414df4124c1a9f16b1f58eaf7c3",
+      "parts": [
+        {
+          "source": "第2节. Agent入门实战（AI私厨）",
+          "start": 1,
+          "end": 438,
+          "label": null
+        }
+      ]
+    },
+    {
+      "target": 25,
+      "path": "D:\\专业技能\\learning-journey\\langchain-langgraph\\p2 LangChain入门\\24-27 AI私厨实战\\25 对接LangSmith\\25 对接LangSmith.md",
+      "sha256": "dbff84f8d65a9e2fba45dbcfa17f31de7a3f06d1e4f359c8febe13b1531d55d7",
+      "parts": [
+        {
+          "source": "第2节. Agent入门实战（AI私厨）",
+          "start": 438,
+          "end": 682,
+          "label": null
+        }
+      ]
+    },
+    {
+      "target": 26,
+      "path": "D:\\专业技能\\learning-journey\\langchain-langgraph\\p2 LangChain入门\\24-27 AI私厨实战\\26 搭建服务端并对接OSS\\26 搭建服务端并对接OSS.md",
+      "sha256": "29ad5e54bb42b2a3623e73ebb3127b152254bbbab2dc43eb1b81227e7d9f86d7",
+      "parts": [
+        {
+          "source": "第2节. Agent入门实战（AI私厨）",
+          "start": 682,
+          "end": 945,
+          "label": null
+        }
+      ]
+    },
+    {
+      "target": 27,
+      "path": "D:\\专业技能\\learning-journey\\langchain-langgraph\\p2 LangChain入门\\24-27 AI私厨实战\\27 完成Agent开发\\27 完成Agent开发.md",
+      "sha256": "3fdf8a15d252a6c306aea32596c3bd391095ee5b5646a3d202093d6b7e4651d4",
+      "parts": [
+        {
+          "source": "第2节. Agent入门实战（AI私厨）",
+          "start": 945,
+          "end": 1238,
+          "label": null
+        }
+      ]
+    },
+    {
+      "target": 29,
+      "path": "D:\\专业技能\\learning-journey\\langchain-langgraph\\p3 Agent进阶\\29-31 Runtime\\29 Context\\29 Context.md",
+      "sha256": "ae9504507fe725014e252e5c30c3c4dec714f7ef6538b02842a5292e1a3966a4",
+      "parts": [
+        {
+          "source": "第1节. Runtime",
+          "start": 1,
+          "end": 196,
+          "label": null
+        }
+      ]
+    },
+    {
+      "target": 30,
+      "path": "D:\\专业技能\\learning-journey\\langchain-langgraph\\p3 Agent进阶\\29-31 Runtime\\30 State\\30 State.md",
+      "sha256": "5c8b4150e4d44116012ec4d8b18f0f43ec3f6ce231aac6cbb6e908a453c67b89",
+      "parts": [
+        {
+          "source": "第1节. Runtime",
+          "start": 196,
+          "end": 485,
+          "label": null
+        }
+      ]
+    },
+    {
+      "target": 31,
+      "path": "D:\\专业技能\\learning-journey\\langchain-langgraph\\p3 Agent进阶\\29-31 Runtime\\31 Store\\31 Store.md",
+      "sha256": "d2777e10d5fb6e27e1fff096192cfd3e59b3e5415a5192bc7c885fab156e9519",
+      "parts": [
+        {
+          "source": "第1节. Runtime",
+          "start": 485,
+          "end": 988,
+          "label": null
+        }
+      ]
+    },
+    {
+      "target": 32,
+      "path": "D:\\专业技能\\learning-journey\\langchain-langgraph\\p3 Agent进阶\\32-37 Middleware\\32 什么是Middleware\\32 什么是Middleware.md",
+      "sha256": "1e8db76db7b259fa08dd1746e8a6b02ce0c75a18ee93534d6daaf22600a86a7e",
+      "parts": [
+        {
+          "source": "第2节. Middleware",
+          "start": 1,
+          "end": 59,
+          "label": null
+        }
+      ]
+    },
+    {
+      "target": 33,
+      "path": "D:\\专业技能\\learning-journey\\langchain-langgraph\\p3 Agent进阶\\32-37 Middleware\\33 预定义Middleware\\33 预定义Middleware.md",
+      "sha256": "1a01fb4cc0f38fa593d24431f3dbdd84add32586df1f5631f6117acd85510487",
+      "parts": [
+        {
+          "source": "第2节. Middleware",
+          "start": 59,
+          "end": 192,
+          "label": null
+        }
+      ]
+    },
+    {
+      "target": 34,
+      "path": "D:\\专业技能\\learning-journey\\langchain-langgraph\\p3 Agent进阶\\32-37 Middleware\\34 人工审核HITL\\34 人工审核HITL.md",
+      "sha256": "d0f91860f3a09c5b95d487037c17410865e4ae7c1a7b9a7f8108e7bd370c6395",
+      "parts": [
+        {
+          "source": "第2节. Middleware",
+          "start": 192,
+          "end": 666,
+          "label": null
+        }
+      ]
+    },
+    {
+      "target": 35,
+      "path": "D:\\专业技能\\learning-journey\\langchain-langgraph\\p3 Agent进阶\\32-37 Middleware\\35 自定义Middleware\\35 自定义Middleware.md",
+      "sha256": "c07209696bad86310688b87e8795be4b9369eab93e0e0a796d20fe5385f9e22b",
+      "parts": [
+        {
+          "source": "第2节. Middleware",
+          "start": 666,
+          "end": 917,
+          "label": null
+        }
+      ]
+    },
+    {
+      "target": 36,
+      "path": "D:\\专业技能\\learning-journey\\langchain-langgraph\\p3 Agent进阶\\32-37 Middleware\\36 动态修改模型请求参数\\36 动态修改模型请求参数.md",
+      "sha256": "a06dd792edf0167d54a5ccd78cb166d1adde0410bfc6cee2a439d772372dd2c5",
+      "parts": [
+        {
+          "source": "第2节. Middleware",
+          "start": 917,
+          "end": 1000,
+          "label": null
+        }
+      ]
+    },
+    {
+      "target": 37,
+      "path": "D:\\专业技能\\learning-journey\\langchain-langgraph\\p3 Agent进阶\\32-37 Middleware\\37 条件跳转\\37 条件跳转.md",
+      "sha256": "5637c9cc29ad2d978e192b304cbd06988478e82046ae97cba16ca82d4a85f58d",
+      "parts": [
+        {
+          "source": "第2节. Middleware",
+          "start": 1000,
+          "end": 1076,
+          "label": null
+        }
+      ]
+    },
+    {
+      "target": 38,
+      "path": "D:\\专业技能\\learning-journey\\langchain-langgraph\\p3 Agent进阶\\38-40 MCP\\38 什么是MCP\\38 什么是MCP.md",
+      "sha256": "c2c40014761fe1a097878ee56eebea8c89d301105d569ad88d012298b6395b90",
+      "parts": [
+        {
+          "source": "第3节. MCP",
+          "start": 1,
+          "end": 99,
+          "label": null
+        }
+      ]
+    },
+    {
+      "target": 39,
+      "path": "D:\\专业技能\\learning-journey\\langchain-langgraph\\p3 Agent进阶\\38-40 MCP\\39 连接MCPServer\\39 连接MCPServer.md",
+      "sha256": "844a221704101f7a96663cd4076e61bdc677ced4fc112a14af6c9c6f2628e478",
+      "parts": [
+        {
+          "source": "第3节. MCP",
+          "start": 99,
+          "end": 505,
+          "label": null
+        }
+      ]
+    },
+    {
+      "target": 40,
+      "path": "D:\\专业技能\\learning-journey\\langchain-langgraph\\p3 Agent进阶\\38-40 MCP\\40 自定义MCP\\40 自定义MCP.md",
+      "sha256": "7cf86446004efb908271b78d59dd2b80f28a8b19a35a74c27623a2d4e8fc3c0b",
+      "parts": [
+        {
+          "source": "第3节. MCP",
+          "start": 505,
+          "end": 717,
+          "label": null
+        }
+      ]
+    },
+    {
+      "target": 41,
+      "path": "D:\\专业技能\\learning-journey\\langchain-langgraph\\p3 Agent进阶\\41-42 MultiAgent\\41 Agent合作模式\\41 Agent合作模式.md",
+      "sha256": "273db45b4699be89c2eeefdcb633a62f84e61bd9329e6a55edf43abd908db022",
+      "parts": [
+        {
+          "source": "第4节. Multi Agent",
+          "start": 1,
+          "end": 76,
+          "label": null
+        }
+      ]
+    },
+    {
+      "target": 42,
+      "path": "D:\\专业技能\\learning-journey\\langchain-langgraph\\p3 Agent进阶\\41-42 MultiAgent\\42 婚礼策划Agent\\42 婚礼策划Agent.md",
+      "sha256": "838570814fc5e8b8dc95a3e37d614d846291391a18fabfae4060b35b2cc63895",
+      "parts": [
+        {
+          "source": "第4节. Multi Agent",
+          "start": 76,
+          "end": 670,
+          "label": null
+        }
+      ]
+    },
+    {
+      "target": 43,
+      "path": "D:\\专业技能\\learning-journey\\langchain-langgraph\\p4 RAG\\43-45 认识RAG\\43 基本原理\\43 基本原理.md",
+      "sha256": "dd80ac093c94f4338804ed8153901cc8a8be8e8164319cd167a962e15e2cac7a",
+      "parts": [
+        {
+          "source": "第1节 RAG Agent",
+          "start": 1,
+          "end": 129,
+          "label": null
+        }
+      ]
+    },
+    {
+      "target": 44,
+      "path": "D:\\专业技能\\learning-journey\\langchain-langgraph\\p4 RAG\\43-45 认识RAG\\44 向量检索技术\\44 向量检索技术.md",
+      "sha256": "f4e86483e30b1ad43ca8b12622d7f1df3b37083fc04a8ac847943b06a943ed58",
+      "parts": [
+        {
+          "source": "第1节 RAG Agent",
+          "start": 129,
+          "end": 294,
+          "label": null
+        }
+      ]
+    },
+    {
+      "target": 45,
+      "path": "D:\\专业技能\\learning-journey\\langchain-langgraph\\p4 RAG\\43-45 认识RAG\\45 RAG完整流程\\45 RAG完整流程.md",
+      "sha256": "25daeb80f9b5c36e84f470d10555e7d96da2d8905cb1b021bd2b204b79ee2004",
+      "parts": [
+        {
+          "source": "第1节 RAG Agent",
+          "start": 294,
+          "end": 382,
+          "label": null
+        }
+      ]
+    },
+    {
+      "target": 46,
+      "path": "D:\\专业技能\\learning-journey\\langchain-langgraph\\p4 RAG\\46-48 文档加载器\\46 基础API介绍\\46 基础API介绍.md",
+      "sha256": "8428234fcd84aa49298aec7b3a1ef8501e8f6bdd82882c89ee20a2ad3bb41dd7",
+      "parts": [
+        {
+          "source": "第1节 RAG Agent",
+          "start": 382,
+          "end": 489,
+          "label": null
+        }
+      ]
+    },
+    {
+      "target": 47,
+      "path": "D:\\专业技能\\learning-journey\\langchain-langgraph\\p4 RAG\\46-48 文档加载器\\47 PyPDFLoader\\47 PyPDFLoader.md",
+      "sha256": "7c39555ff8ca5992eb1f14c778778876970204feb90f6a5289239efcd8c5140f",
+      "parts": [
+        {
+          "source": "第1节 RAG Agent",
+          "start": 489,
+          "end": 547,
+          "label": null
+        }
+      ]
+    },
+    {
+      "target": 48,
+      "path": "D:\\专业技能\\learning-journey\\langchain-langgraph\\p4 RAG\\46-48 文档加载器\\48 MinerU\\48 MinerU.md",
+      "sha256": "6bd3fb79c63c7aa87d79d1523046489910e3438e90c2442995c87013e055a61d",
+      "parts": [
+        {
+          "source": "第1节 RAG Agent",
+          "start": 547,
+          "end": 842,
+          "label": null
+        }
+      ]
+    },
+    {
+      "target": 49,
+      "path": "D:\\专业技能\\learning-journey\\langchain-langgraph\\p4 RAG\\49-51 文档切分器\\49 文档切分策略和基础API\\49 文档切分策略和基础API.md",
+      "sha256": "ab98c03ec08d0f7270a8a538440659891ac993e18ccaf6076eac93e7dae3d1bd",
+      "parts": [
+        {
+          "source": "第1节 RAG Agent",
+          "start": 842,
+          "end": 942,
+          "label": null
+        }
+      ]
+    },
+    {
+      "target": 50,
+      "path": "D:\\专业技能\\learning-journey\\langchain-langgraph\\p4 RAG\\49-51 文档切分器\\50 固定长度切分和递归切分\\50 固定长度切分和递归切分.md",
+      "sha256": "3e113fab9ed48d428c95f16341be6b6b5bee0d1407f9892c466f6e9d7abeda77",
+      "parts": [
+        {
+          "source": "第1节 RAG Agent",
+          "start": 942,
+          "end": 1108,
+          "label": null
+        }
+      ]
+    },
+    {
+      "target": 51,
+      "path": "D:\\专业技能\\learning-journey\\langchain-langgraph\\p4 RAG\\49-51 文档切分器\\51 Markdown结构感知切分\\51 Markdown结构感知切分.md",
+      "sha256": "b4c1888bc1ed742afc61cf54d45026a993294d19d279dbee3d5ed2bef86ce4d9",
+      "parts": [
+        {
+          "source": "第1节 RAG Agent",
+          "start": 1108,
+          "end": 1191,
+          "label": null
+        }
+      ]
+    },
+    {
+      "target": 52,
+      "path": "D:\\专业技能\\learning-journey\\langchain-langgraph\\p4 RAG\\52-54 向量化模型\\52 常见向量模型和基础API\\52 常见向量模型和基础API.md",
+      "sha256": "878a993ced7974fbef411900c4cd0b7d04f11e4b54a0fbb3de6fb6608cfe7bd8",
+      "parts": [
+        {
+          "source": "第1节 RAG Agent",
+          "start": 1191,
+          "end": 1300,
+          "label": null
+        }
+      ]
+    },
+    {
+      "target": 53,
+      "path": "D:\\专业技能\\learning-journey\\langchain-langgraph\\p4 RAG\\52-54 向量化模型\\53 Ollama平台\\53 Ollama平台.md",
+      "sha256": "5f41e7fe060d44adfd492d96a85e0807474c4db5ac51559e3a6d87e40bf8e61d",
+      "parts": [
+        {
+          "source": "第1节 RAG Agent",
+          "start": 1300,
+          "end": 1387,
+          "label": null
+        }
+      ]
+    },
+    {
+      "target": 54,
+      "path": "D:\\专业技能\\learning-journey\\langchain-langgraph\\p4 RAG\\52-54 向量化模型\\54 阿里云百炼平台\\54 阿里云百炼平台.md",
+      "sha256": "55fb8f79a84939e33bddb12fa59bc352d93013a85e5bcb20beabb4be5ba16e47",
+      "parts": [
+        {
+          "source": "第1节 RAG Agent",
+          "start": 1387,
+          "end": 1454,
+          "label": null
+        }
+      ]
+    },
+    {
+      "target": 55,
+      "path": "D:\\专业技能\\learning-journey\\langchain-langgraph\\p4 RAG\\55-56 向量数据库\\55 认识VectorStore\\55 认识VectorStore.md",
+      "sha256": "e35cec3259d508a660ed1f18e8bb4417899e5218f54b46f8542774ff3bb29015",
+      "parts": [
+        {
+          "source": "第1节 RAG Agent",
+          "start": 1454,
+          "end": 1557,
+          "label": null
+        }
+      ]
+    },
+    {
+      "target": 56,
+      "path": "D:\\专业技能\\learning-journey\\langchain-langgraph\\p4 RAG\\55-56 向量数据库\\56 文档的增、删、检索\\56 文档的增、删、检索.md",
+      "sha256": "a7540d2c5a5c74dde3f9de3a55b1de7cc90a9cc5ba2b77ab109144635f1a1e32",
+      "parts": [
+        {
+          "source": "第1节 RAG Agent",
+          "start": 1557,
+          "end": 1772,
+          "label": null
+        }
+      ]
+    },
+    {
+      "target": 57,
+      "path": "D:\\专业技能\\learning-journey\\langchain-langgraph\\p4 RAG\\57-59 RAG智能体\\57 RAGAgent的架构设计\\57 RAGAgent的架构设计.md",
+      "sha256": "0c23877a172790233b52daafeb4218939139da5323ae600b446c38291b3b8965",
+      "parts": [
+        {
+          "source": "第1节 RAG Agent",
+          "start": 1772,
+          "end": 1810,
+          "label": null
+        }
+      ]
+    },
+    {
+      "target": 58,
+      "path": "D:\\专业技能\\learning-journey\\langchain-langgraph\\p4 RAG\\57-59 RAG智能体\\58 2Step架构\\58 2Step架构.md",
+      "sha256": "4b66df388f7235344da5cb935b66ebeeac3d16172371f713dc363deb987d3547",
+      "parts": [
+        {
+          "source": "第1节 RAG Agent",
+          "start": 1810,
+          "end": 1956,
+          "label": null
+        }
+      ]
+    },
+    {
+      "target": 59,
+      "path": "D:\\专业技能\\learning-journey\\langchain-langgraph\\p4 RAG\\57-59 RAG智能体\\59 AgenticRAG架构\\59 AgenticRAG架构.md",
+      "sha256": "b9bbb23cd52295972b5bb51bc15735fab0d05f9c5b5d1b0e1dcf9fa53c045cb3",
+      "parts": [
+        {
+          "source": "第1节 RAG Agent",
+          "start": 1956,
+          "end": 2107,
+          "label": null
+        }
+      ]
+    },
+    {
+      "target": 60,
+      "path": "D:\\专业技能\\learning-journey\\langchain-langgraph\\p4 RAG\\60-69 Milvus\\60 认识Milvus并安装部署\\60 认识Milvus并安装部署.md",
+      "sha256": "af7080411378b5d91a5465365bef56d7b167cf5a60277e1d3baf2a98a6bf5b6b",
+      "parts": [
+        {
+          "source": "第2节 Milvus向量库",
+          "start": 1,
+          "end": 99,
+          "label": null
+        }
+      ]
+    },
+    {
+      "target": 61,
+      "path": "D:\\专业技能\\learning-journey\\langchain-langgraph\\p4 RAG\\60-69 Milvus\\61 基本概念\\61 基本概念.md",
+      "sha256": "998d5226f4b3ef5f595e2924df626595426105f25ad01e9aa5dcc93956210abe",
+      "parts": [
+        {
+          "source": "第2节 Milvus向量库",
+          "start": 99,
+          "end": 227,
+          "label": null
+        }
+      ]
+    },
+    {
+      "target": 62,
+      "path": "D:\\专业技能\\learning-journey\\langchain-langgraph\\p4 RAG\\60-69 Milvus\\62 稀疏向量和稠密向量\\62 稀疏向量和稠密向量.md",
+      "sha256": "93c657df0f27d8dff4135661c49a43c4188b19fa26bc8816583bafafc792a6fa",
+      "parts": [
+        {
+          "source": "第2节 Milvus向量库",
+          "start": 227,
+          "end": 391,
+          "label": null
+        }
+      ]
+    },
+    {
+      "target": 63,
+      "path": "D:\\专业技能\\learning-journey\\langchain-langgraph\\p4 RAG\\60-69 Milvus\\63 准备工作\\63 准备工作.md",
+      "sha256": "27d03cb7d5f192efa67abae84faa79a4ab3d2c1cc297d361ae0d9aa9fd13a515",
+      "parts": [
+        {
+          "source": "第2节 Milvus向量库",
+          "start": 391,
+          "end": 482,
+          "label": null
+        }
+      ]
+    },
+    {
+      "target": 64,
+      "path": "D:\\专业技能\\learning-journey\\langchain-langgraph\\p4 RAG\\60-69 Milvus\\64 Collection操作\\64 Collection操作.md",
+      "sha256": "42c64f44666a84b74d21de90639dfb0b3c9630e200a4d338ccc6abd820b7380f",
+      "parts": [
+        {
+          "source": "第2节 Milvus向量库",
+          "start": 482,
+          "end": 834,
+          "label": null
+        }
+      ]
+    },
+    {
+      "target": 65,
+      "path": "D:\\专业技能\\learning-journey\\langchain-langgraph\\p4 RAG\\60-69 Milvus\\65 Entity操作\\65 Entity操作.md",
+      "sha256": "b2fbf65b35e5138d02be1d27cfa059f81c50ba4753cbd3e85d05aa89ac70bdcc",
+      "parts": [
+        {
+          "source": "第2节 Milvus向量库",
+          "start": 834,
+          "end": 993,
+          "label": null
+        }
+      ]
+    },
+    {
+      "target": 66,
+      "path": "D:\\专业技能\\learning-journey\\langchain-langgraph\\p4 RAG\\60-69 Milvus\\66 Search实现稠密和稀疏检索\\66 Search实现稠密和稀疏检索.md",
+      "sha256": "81e60a20dcc154240ec895d96201c262e2f62f7d60325dabe4be0f9fe49aab3c",
+      "parts": [
+        {
+          "source": "第2节 Milvus向量库",
+          "start": 993,
+          "end": 1180,
+          "label": null
+        }
+      ]
+    },
+    {
+      "target": 67,
+      "path": "D:\\专业技能\\learning-journey\\langchain-langgraph\\p4 RAG\\60-69 Milvus\\67 混合检索之加权融合策略\\67 混合检索之加权融合策略.md",
+      "sha256": "8d9bed4488602335b5a9f44022047564de1b17ec0b0e2536d1b7ba5b6faad5b2",
+      "parts": [
+        {
+          "source": "第2节 Milvus向量库",
+          "start": 1180,
+          "end": 1358,
+          "label": null
+        }
+      ]
+    },
+    {
+      "target": 68,
+      "path": "D:\\专业技能\\learning-journey\\langchain-langgraph\\p4 RAG\\60-69 Milvus\\68 混合检索之RRF融合策略\\68 混合检索之RRF融合策略.md",
+      "sha256": "1f2411d0b4444bee9a50ab846b5f3cd515cf6cbeb3d2b775df3f258956eb64bb",
+      "parts": [
+        {
+          "source": "第2节 Milvus向量库",
+          "start": 1358,
+          "end": 1408,
+          "label": null
+        }
+      ]
+    },
+    {
+      "target": 69,
+      "path": "D:\\专业技能\\learning-journey\\langchain-langgraph\\p4 RAG\\60-69 Milvus\\69 混合检索之Reranker模型\\69 混合检索之Reranker模型.md",
+      "sha256": "ee938f160955a39a9d233f2119b24bd6f6616c2180c94a6e0faaebf3ed64f532",
+      "parts": [
+        {
+          "source": "第2节 Milvus向量库",
+          "start": 1408,
+          "end": 2068,
+          "label": null
+        }
+      ]
+    },
+    {
+      "target": 70,
+      "path": "D:\\专业技能\\learning-journey\\langchain-langgraph\\p5 LangGraph\\70 本篇内容介绍\\70 本篇内容介绍.md",
+      "sha256": "ea1b49b6137b1723b02f6c2f1ce16418e4a42f96ed3301887252425141385d11",
+      "parts": [
+        {
+          "source": "第5章. LangGraph",
+          "start": 1,
+          "end": 17,
+          "label": null
+        }
+      ]
+    },
+    {
+      "target": 71,
+      "path": "D:\\专业技能\\learning-journey\\langchain-langgraph\\p5 LangGraph\\71-72 认识LangGraph\\71 AI应用发展历程\\71 AI应用发展历程.md",
+      "sha256": "6fd8fd17b77f50b165f5037e00c44701d4dc40e5c452e48957939118718adf58",
+      "parts": [
+        {
+          "source": "第5章. LangGraph",
+          "start": 17,
+          "end": 75,
+          "label": null
+        }
+      ]
+    },
+    {
+      "target": 72,
+      "path": "D:\\专业技能\\learning-journey\\langchain-langgraph\\p5 LangGraph\\71-72 认识LangGraph\\72 LangGraph的作用\\72 LangGraph的作用.md",
+      "sha256": "73d1a1631c126ddcdac28145d59ad947b58884be2b41f85caeb9472e354fdc3f",
+      "parts": [
+        {
+          "source": "第5章. LangGraph",
+          "start": 75,
+          "end": 209,
+          "label": null
+        }
+      ]
+    },
+    {
+      "target": 73,
+      "path": "D:\\专业技能\\learning-journey\\langchain-langgraph\\p5 LangGraph\\73-78 基本概念\\73 核心概念介绍\\73 核心概念介绍.md",
+      "sha256": "339e2805a9af2fe89760bc9874abae4d32015d0e1bbffd9ca1a858d8e3752328",
+      "parts": [
+        {
+          "source": "第1节. 基本概念和入门",
+          "start": 1,
+          "end": 23,
+          "label": null
+        }
+      ]
+    },
+    {
+      "target": 74,
+      "path": "D:\\专业技能\\learning-journey\\langchain-langgraph\\p5 LangGraph\\73-78 基本概念\\74 Node\\74 Node.md",
+      "sha256": "ba9797f0c8f79ea7707aad282cf20de31968ea75d937715f88f1291a25d855d9",
+      "parts": [
+        {
+          "source": "第1节. 基本概念和入门",
+          "start": 23,
+          "end": 132,
+          "label": null
+        }
+      ]
+    },
+    {
+      "target": 75,
+      "path": "D:\\专业技能\\learning-journey\\langchain-langgraph\\p5 LangGraph\\73-78 基本概念\\75 State自定义Reducer\\75 State自定义Reducer.md",
+      "sha256": "fbc73d1687c70f77e921f3c7a90bb2caf466a460f730d93278210214a31e74b4",
+      "parts": [
+        {
+          "source": "第1节. 基本概念和入门",
+          "start": 132,
+          "end": 279,
+          "label": null
+        }
+      ]
+    },
+    {
+      "target": 76,
+      "path": "D:\\专业技能\\learning-journey\\langchain-langgraph\\p5 LangGraph\\73-78 基本概念\\76 Edge-普通边定义并行工作流\\76 Edge-普通边定义并行工作流.md",
+      "sha256": "2f886627464bb362d995fd1590181e4474b9b68568044f6e4bcbcfcd0f4d9c7d",
+      "parts": [
+        {
+          "source": "第1节. 基本概念和入门",
+          "start": 279,
+          "end": 387,
+          "label": null
+        }
+      ]
+    },
+    {
+      "target": 77,
+      "path": "D:\\专业技能\\learning-journey\\langchain-langgraph\\p5 LangGraph\\73-78 基本概念\\77 Edge-条件边\\77 Edge-条件边.md",
+      "sha256": "8262267fe98beffac1956e50eee0d0f7f4dd34d875ba72eea95b257e89050957",
+      "parts": [
+        {
+          "source": "第1节. 基本概念和入门",
+          "start": 387,
+          "end": 479,
+          "label": null
+        }
+      ]
+    },
+    {
+      "target": 78,
+      "path": "D:\\专业技能\\learning-journey\\langchain-langgraph\\p5 LangGraph\\73-78 基本概念\\78 Edge-Command实现路由节点\\78 Edge-Command实现路由节点.md",
+      "sha256": "807fc74c7f377a177edb0b50f4869e048a79e57f1715728b3e0a382343541215",
+      "parts": [
+        {
+          "source": "第1节. 基本概念和入门",
+          "start": 479,
+          "end": 564,
+          "label": null
+        }
+      ]
+    },
+    {
+      "target": 79,
+      "path": "D:\\专业技能\\learning-journey\\langchain-langgraph\\p5 LangGraph\\79-82 Agent\\79 带模型调用的工作流\\79 带模型调用的工作流.md",
+      "sha256": "7e6acaf8c2cfe4c38e3ffa2a72901e9d1aaf7ca7d28d7d95b762c053047390ea",
+      "parts": [
+        {
+          "source": "第1节. 基本概念和入门",
+          "start": 564,
+          "end": 630,
+          "label": null
+        }
+      ]
+    },
+    {
+      "target": 80,
+      "path": "D:\\专业技能\\learning-journey\\langchain-langgraph\\p5 LangGraph\\79-82 Agent\\80 消息历史state\\80 消息历史state.md",
+      "sha256": "5a4f4ce7fa4c6dd569cb329114518093e7e4e0f08211637165e7a87a0283fcd6",
+      "parts": [
+        {
+          "source": "第1节. 基本概念和入门",
+          "start": 630,
+          "end": 802,
+          "label": null
+        }
+      ]
+    },
+    {
+      "target": 81,
+      "path": "D:\\专业技能\\learning-journey\\langchain-langgraph\\p5 LangGraph\\79-82 Agent\\81 会话记忆\\81 会话记忆.md",
+      "sha256": "ec7cf590c51c69c4fa7d0c531a0a3d684fd25afb584aa564c830dee2aec5abb4",
+      "parts": [
+        {
+          "source": "第1节. 基本概念和入门",
+          "start": 802,
+          "end": 921,
+          "label": null
+        }
+      ]
+    },
+    {
+      "target": 82,
+      "path": "D:\\专业技能\\learning-journey\\langchain-langgraph\\p5 LangGraph\\79-82 Agent\\82 工具调用\\82 工具调用.md",
+      "sha256": "594526646a371728c88e1f4bfb93d13e67d1f78e6fee4214b990bec00094c539",
+      "parts": [
+        {
+          "source": "第1节. 基本概念和入门",
+          "start": 921,
+          "end": 1105,
+          "label": null
+        }
+      ]
+    },
+    {
+      "target": "LangGraph进阶补充：Runtime、Interrupts与create_agent",
+      "path": "D:\\专业技能\\learning-journey\\langchain-langgraph\\补充资料\\LangGraph进阶补充：Runtime、Interrupts与create_agent.md",
+      "sha256": "4de7ed6ab09a953c379cf1977ce7254c4f13b05ed84a3723ca1efead4d76bade",
+      "parts": [
+        {
+          "source": "第1节. 基本概念和入门",
+          "start": 1105,
+          "end": 1505,
+          "label": null
+        }
+      ]
+    },
+    {
+      "target": 83,
+      "path": "D:\\专业技能\\learning-journey\\langchain-langgraph\\p5 LangGraph\\83-85 Workflow\\83 常见工作流介绍\\83 常见工作流介绍.md",
+      "sha256": "4ffb97c69598a32f58b92a983891398258d02587761f1a7bdf575acccdb833bc",
+      "parts": [
+        {
+          "source": "第2节. 常见WorkFlow",
+          "start": 1,
+          "end": 309,
+          "label": null
+        },
+        {
+          "source": "第2节. 常见WorkFlow",
+          "start": 823,
+          "end": 952,
+          "label": "评估与优化循环"
+        },
+        {
+          "source": "第2节. 常见WorkFlow",
+          "start": 1292,
+          "end": 1341,
+          "label": "工作流总结与选型"
+        }
+      ]
+    },
+    {
+      "target": 84,
+      "path": "D:\\专业技能\\learning-journey\\langchain-langgraph\\p5 LangGraph\\83-85 Workflow\\84 路由模式\\84 路由模式.md",
+      "sha256": "b2d8214c538aaee6c3897852bb4b1c99cf77c4a962a918b0bb24bb0506e7b14f",
+      "parts": [
+        {
+          "source": "第2节. 常见WorkFlow",
+          "start": 309,
+          "end": 425,
+          "label": null
+        }
+      ]
+    },
+    {
+      "target": "Orchestrator-Worker与Send API",
+      "path": "D:\\专业技能\\learning-journey\\langchain-langgraph\\补充资料\\Orchestrator-Worker与Send API.md",
+      "sha256": "9dba6afa1dccc418ff5c98e24dae2e4198019c7860ddd91896ee55571d56c8dd",
+      "parts": [
+        {
+          "source": "第2节. 常见WorkFlow",
+          "start": 425,
+          "end": 823,
+          "label": null
+        }
+      ]
+    },
+    {
+      "target": 85,
+      "path": "D:\\专业技能\\learning-journey\\langchain-langgraph\\p5 LangGraph\\83-85 Workflow\\85 子图嵌套\\85 子图嵌套.md",
+      "sha256": "7e80694fa164b0c34e20c937fe4f1c6c701b493211e1d681a8edd7be6726507a",
+      "parts": [
+        {
+          "source": "第2节. 常见WorkFlow",
+          "start": 952,
+          "end": 1292,
+          "label": null
+        }
+      ]
+    },
+    {
+      "target": "RAG查询优化",
+      "path": "D:\\专业技能\\learning-journey\\langchain-langgraph\\补充资料\\RAG查询优化.md",
+      "sha256": "92a7f5a451ce803b255a959d41315b94fdb214827c062030f09b5d7cb0959953",
+      "parts": [
+        {
+          "source": "RAG查询优化",
+          "start": 1,
+          "end": 2139,
+          "label": null
+        }
+      ]
+    },
+    {
+      "target": "RAG评估",
+      "path": "D:\\专业技能\\learning-journey\\langchain-langgraph\\补充资料\\RAG评估.md",
+      "sha256": "5b22768bc841f13805522acc5caa8c874a642391e8c8ecac849a5500ef93f439",
+      "parts": [
+        {
+          "source": "RAG评估",
+          "start": 1,
+          "end": 1003,
+          "label": null
+        }
+      ]
+    },
+    {
+      "target": "构建知识库（旧）",
+      "path": "D:\\专业技能\\learning-journey\\langchain-langgraph\\补充资料\\构建知识库（旧）.md",
+      "sha256": "8e83f85a0e2d80414512010136a924ec4c228f8ebcfcafccf0f542b606eb93ee",
+      "parts": [
+        {
+          "source": "构建知识库（旧）",
+          "start": 1,
+          "end": 1352,
+          "label": null
+        }
+      ]
+    },
+    {
+      "target": "第3节. Think In LangGraph",
+      "path": "D:\\专业技能\\learning-journey\\langchain-langgraph\\补充资料\\第3节. Think In LangGraph.md",
+      "sha256": "c365a0dcbf73877813f25bc5e535db8c9cc7e611a5c0368b6b244bb9b58f427f",
+      "parts": [
+        {
+          "source": "第3节. Think In LangGraph",
+          "start": 1,
+          "end": 637,
+          "label": null
+        }
+      ]
+    },
+    {
+      "target": "第4章. Agentic RAG",
+      "path": "D:\\专业技能\\learning-journey\\langchain-langgraph\\补充资料\\第4章. Agentic RAG.md",
+      "sha256": "721373ffb5a6a28bce8b22775b48bd97003baa62a073627c677d158fc26195bb",
+      "parts": [
+        {
+          "source": "第4章. Agentic RAG",
+          "start": 1,
+          "end": 477,
+          "label": null
+        }
+      ]
+    },
+    {
+      "target": "第3章. Agent进阶",
+      "path": "D:\\专业技能\\learning-journey\\langchain-langgraph\\补充资料\\第3章. Agent进阶.md",
+      "sha256": "384e9144f8706cd0d56498b544ab49a3cb79218913e94a6004feca84bb9d822f",
+      "parts": [
+        {
+          "source": "第3章. Agent进阶",
+          "start": 1,
+          "end": 9,
+          "label": null
+        }
+      ]
+    },
+    {
+      "target": "有关项目实战",
+      "path": "D:\\专业技能\\learning-journey\\langchain-langgraph\\补充资料\\有关项目实战.md",
+      "sha256": "1a64c76b6193990aeb979b603d61fa1a0581bc5aa4f043756d92b49b325c362d",
+      "parts": [
+        {
+          "source": "有关项目实战",
+          "start": 1,
+          "end": 19,
+          "label": null
+        }
+      ]
+    }
+  ],
+  "supplement_count": 9,
+  "asset_copies": [
+    {
+      "source": "D:\\专业技能\\参考资料\\黑马LangChain-LangGraph课程笔记\\04-飞书原始导出-2026-12-03\\解压原文\\第1章. AI通识与基础\\图片和附件\\image 23.png",
+      "target": "D:\\专业技能\\learning-journey\\langchain-langgraph\\p1 AI通识与基础\\01-04 AI基础\\01 认识人工智能\\assets\\1a819de816819774-image 23.png",
+      "sha256": "1a819de816819774d1056b333edbd648c56955723f8e51e22a53c29886d15a18"
+    },
+    {
+      "source": "D:\\专业技能\\参考资料\\黑马LangChain-LangGraph课程笔记\\04-飞书原始导出-2026-12-03\\解压原文\\第1章. AI通识与基础\\图片和附件\\image 18.png",
+      "target": "D:\\专业技能\\learning-journey\\langchain-langgraph\\p1 AI通识与基础\\01-04 AI基础\\02 神经网络原理\\assets\\fbafb625ed9ba10a-image 18.png",
+      "sha256": "fbafb625ed9ba10aef389fa47f29809d2e2e85d0d963a63f1ff2655076a10e4c"
+    },
+    {
+      "source": "D:\\专业技能\\参考资料\\黑马LangChain-LangGraph课程笔记\\04-飞书原始导出-2026-12-03\\解压原文\\第1章. AI通识与基础\\图片和附件\\image 28.png",
+      "target": "D:\\专业技能\\learning-journey\\langchain-langgraph\\p1 AI通识与基础\\01-04 AI基础\\02 神经网络原理\\assets\\16170a615367fbfc-image 28.png",
+      "sha256": "16170a615367fbfcfa7cb660909b25b3e813c2381fe14c27fff79fee90acde84"
+    },
+    {
+      "source": "D:\\专业技能\\参考资料\\黑马LangChain-LangGraph课程笔记\\04-飞书原始导出-2026-12-03\\解压原文\\第1章. AI通识与基础\\图片和附件\\image 7.png",
+      "target": "D:\\专业技能\\learning-journey\\langchain-langgraph\\p1 AI通识与基础\\01-04 AI基础\\02 神经网络原理\\assets\\720c0420c2219847-image 7.png",
+      "sha256": "720c0420c22198477a84368cf88777077a834847fc41ad58492e07144779da98"
+    },
+    {
+      "source": "D:\\专业技能\\参考资料\\黑马LangChain-LangGraph课程笔记\\04-飞书原始导出-2026-12-03\\解压原文\\第1章. AI通识与基础\\图片和附件\\image 30.png",
+      "target": "D:\\专业技能\\learning-journey\\langchain-langgraph\\p1 AI通识与基础\\01-04 AI基础\\02 神经网络原理\\assets\\52e86d4f51f93897-image 30.png",
+      "sha256": "52e86d4f51f93897a7a3afb7b61b6b18fc4527908aff3af124385958ae4d4887"
+    },
+    {
+      "source": "D:\\专业技能\\参考资料\\黑马LangChain-LangGraph课程笔记\\04-飞书原始导出-2026-12-03\\解压原文\\第1章. AI通识与基础\\图片和附件\\image 1.png",
+      "target": "D:\\专业技能\\learning-journey\\langchain-langgraph\\p1 AI通识与基础\\01-04 AI基础\\03 大语言模型\\assets\\fbafb625ed9ba10a-image 1.png",
+      "sha256": "fbafb625ed9ba10aef389fa47f29809d2e2e85d0d963a63f1ff2655076a10e4c"
+    },
+    {
+      "source": "D:\\专业技能\\参考资料\\黑马LangChain-LangGraph课程笔记\\04-飞书原始导出-2026-12-03\\解压原文\\第1章. AI通识与基础\\图片和附件\\PixPin_2026-03-11_10-03-19.png",
+      "target": "D:\\专业技能\\learning-journey\\langchain-langgraph\\p1 AI通识与基础\\01-04 AI基础\\03 大语言模型\\assets\\26880e7427044c31-PixPin_2026-03-11_10-03-19.png",
+      "sha256": "26880e7427044c3190ea9073a62869fa0b48c340a5707f30dc06d887267b3f60"
+    },
+    {
+      "source": "D:\\专业技能\\参考资料\\黑马LangChain-LangGraph课程笔记\\04-飞书原始导出-2026-12-03\\解压原文\\第1章. AI通识与基础\\图片和附件\\word-embedding.mp4",
+      "target": "D:\\专业技能\\learning-journey\\langchain-langgraph\\p1 AI通识与基础\\01-04 AI基础\\03 大语言模型\\assets\\d0ac20b2e6ca8467-word-embedding.mp4",
+      "sha256": "d0ac20b2e6ca8467b5e824e38b329d7c3087c7824b9314fa038da5f7b37d8f54"
+    },
+    {
+      "source": "D:\\专业技能\\参考资料\\黑马LangChain-LangGraph课程笔记\\04-飞书原始导出-2026-12-03\\解压原文\\第1章. AI通识与基础\\图片和附件\\image 37.png",
+      "target": "D:\\专业技能\\learning-journey\\langchain-langgraph\\p1 AI通识与基础\\01-04 AI基础\\03 大语言模型\\assets\\062132b5bd01819b-image 37.png",
+      "sha256": "062132b5bd01819bcdca7fac7ec456d204e524e577d97d9365826beee595fbe3"
+    },
+    {
+      "source": "D:\\专业技能\\参考资料\\黑马LangChain-LangGraph课程笔记\\04-飞书原始导出-2026-12-03\\解压原文\\第1章. AI通识与基础\\图片和附件\\PixPin_2026-01-13_17-18-43.gif",
+      "target": "D:\\专业技能\\learning-journey\\langchain-langgraph\\p1 AI通识与基础\\01-04 AI基础\\03 大语言模型\\assets\\0285834258433a06-PixPin_2026-01-13_17-18-43.gif",
+      "sha256": "0285834258433a06b60bcdcd672b8d9272d05114a82c34c4363c9279a351fc7f"
+    },
+    {
+      "source": "D:\\专业技能\\参考资料\\黑马LangChain-LangGraph课程笔记\\04-飞书原始导出-2026-12-03\\解压原文\\第1章. AI通识与基础\\图片和附件\\PixPin_2026-01-13_17-53-10.gif",
+      "target": "D:\\专业技能\\learning-journey\\langchain-langgraph\\p1 AI通识与基础\\01-04 AI基础\\03 大语言模型\\assets\\16294a3c566e9a06-PixPin_2026-01-13_17-53-10.gif",
+      "sha256": "16294a3c566e9a06dd09750c40f0b07923efcc61c85b4a9d8685a598b5eb0c87"
+    },
+    {
+      "source": "D:\\专业技能\\参考资料\\黑马LangChain-LangGraph课程笔记\\04-飞书原始导出-2026-12-03\\解压原文\\第1章. AI通识与基础\\图片和附件\\image 38.png",
+      "target": "D:\\专业技能\\learning-journey\\langchain-langgraph\\p1 AI通识与基础\\01-04 AI基础\\04 大模型应用\\assets\\7c06c74ba6c5b06c-image 38.png",
+      "sha256": "7c06c74ba6c5b06cc51206a0e04f7810b78715e2729cfeb547582018817d6c09"
+    },
+    {
+      "source": "D:\\专业技能\\参考资料\\黑马LangChain-LangGraph课程笔记\\04-飞书原始导出-2026-12-03\\解压原文\\第1章. AI通识与基础\\图片和附件\\image 42.png",
+      "target": "D:\\专业技能\\learning-journey\\langchain-langgraph\\p1 AI通识与基础\\05-08 大模型服务\\06 注册DeepSeek\\assets\\2951544f99533328-image 42.png",
+      "sha256": "2951544f995333285a2dc2b42327cf2795460f31c825223821dca5ee766c37a9"
+    },
+    {
+      "source": "D:\\专业技能\\参考资料\\黑马LangChain-LangGraph课程笔记\\04-飞书原始导出-2026-12-03\\解压原文\\第1章. AI通识与基础\\图片和附件\\image 3.png",
+      "target": "D:\\专业技能\\learning-journey\\langchain-langgraph\\p1 AI通识与基础\\05-08 大模型服务\\06 注册DeepSeek\\assets\\5ecc89be0c652540-image 3.png",
+      "sha256": "5ecc89be0c65254029bcfee08177025509b1b63cade86e359a2225bb9cf20be9"
+    },
+    {
+      "source": "D:\\专业技能\\参考资料\\黑马LangChain-LangGraph课程笔记\\04-飞书原始导出-2026-12-03\\解压原文\\第1章. AI通识与基础\\图片和附件\\image 33.png",
+      "target": "D:\\专业技能\\learning-journey\\langchain-langgraph\\p1 AI通识与基础\\05-08 大模型服务\\06 注册DeepSeek\\assets\\ec3e53e05be47a61-image 33.png",
+      "sha256": "ec3e53e05be47a613e00fed6e636045c8bb2204d31e4b9107b63a290110f3102"
+    },
+    {
+      "source": "D:\\专业技能\\参考资料\\黑马LangChain-LangGraph课程笔记\\04-飞书原始导出-2026-12-03\\解压原文\\第1章. AI通识与基础\\图片和附件\\image 11.png",
+      "target": "D:\\专业技能\\learning-journey\\langchain-langgraph\\p1 AI通识与基础\\05-08 大模型服务\\06 注册DeepSeek\\assets\\7678c900d5e7d78c-image 11.png",
+      "sha256": "7678c900d5e7d78c499c1ecbc84fca4ecd64ade91c7be6b0a2651e12a29f7352"
+    },
+    {
+      "source": "D:\\专业技能\\参考资料\\黑马LangChain-LangGraph课程笔记\\04-飞书原始导出-2026-12-03\\解压原文\\第1章. AI通识与基础\\图片和附件\\image 14.png",
+      "target": "D:\\专业技能\\learning-journey\\langchain-langgraph\\p1 AI通识与基础\\05-08 大模型服务\\06 注册DeepSeek\\assets\\41e7aa6a8ea2b0be-image 14.png",
+      "sha256": "41e7aa6a8ea2b0be0db2bd09f3d65dd9a914af85913a9f4f51d56a18ec325478"
+    },
+    {
+      "source": "D:\\专业技能\\参考资料\\黑马LangChain-LangGraph课程笔记\\04-飞书原始导出-2026-12-03\\解压原文\\第1章. AI通识与基础\\图片和附件\\image 15.png",
+      "target": "D:\\专业技能\\learning-journey\\langchain-langgraph\\p1 AI通识与基础\\05-08 大模型服务\\07 注册阿里云百炼\\assets\\9493d2b7a0c2730a-image 15.png",
+      "sha256": "9493d2b7a0c2730aa0cbb52c68c00021e5317c0ebb670b96cc843426c198dd91"
+    },
+    {
+      "source": "D:\\专业技能\\参考资料\\黑马LangChain-LangGraph课程笔记\\04-飞书原始导出-2026-12-03\\解压原文\\第1章. AI通识与基础\\图片和附件\\image 2.png",
+      "target": "D:\\专业技能\\learning-journey\\langchain-langgraph\\p1 AI通识与基础\\05-08 大模型服务\\07 注册阿里云百炼\\assets\\4c2cd9b39ad67e3e-image 2.png",
+      "sha256": "4c2cd9b39ad67e3edb59c7e453743d151041bb6df7905a429c25389e5deecee5"
+    },
+    {
+      "source": "D:\\专业技能\\参考资料\\黑马LangChain-LangGraph课程笔记\\04-飞书原始导出-2026-12-03\\解压原文\\第1章. AI通识与基础\\图片和附件\\image 21.png",
+      "target": "D:\\专业技能\\learning-journey\\langchain-langgraph\\p1 AI通识与基础\\05-08 大模型服务\\07 注册阿里云百炼\\assets\\15145e1e7b9f9066-image 21.png",
+      "sha256": "15145e1e7b9f90669059a7962229742392625530fc4f1074a2c85e40ca1c4100"
+    },
+    {
+      "source": "D:\\专业技能\\参考资料\\黑马LangChain-LangGraph课程笔记\\04-飞书原始导出-2026-12-03\\解压原文\\第1章. AI通识与基础\\图片和附件\\image.png",
+      "target": "D:\\专业技能\\learning-journey\\langchain-langgraph\\p1 AI通识与基础\\05-08 大模型服务\\07 注册阿里云百炼\\assets\\307ba426a9073a9a-image.png",
+      "sha256": "307ba426a9073a9a6d4d411a5dfb6bfee301e4c928d0ad40363107c7c3f11ae1"
+    },
+    {
+      "source": "D:\\专业技能\\参考资料\\黑马LangChain-LangGraph课程笔记\\04-飞书原始导出-2026-12-03\\解压原文\\第1章. AI通识与基础\\图片和附件\\image 43.png",
+      "target": "D:\\专业技能\\learning-journey\\langchain-langgraph\\p1 AI通识与基础\\05-08 大模型服务\\07 注册阿里云百炼\\assets\\691d43009ddde49c-image 43.png",
+      "sha256": "691d43009ddde49ccf3552f8b8a4e5c3bb356fe7e22d8d968bf502c317014165"
+    },
+    {
+      "source": "D:\\专业技能\\参考资料\\黑马LangChain-LangGraph课程笔记\\04-飞书原始导出-2026-12-03\\解压原文\\第1章. AI通识与基础\\图片和附件\\image 40.png",
+      "target": "D:\\专业技能\\learning-journey\\langchain-langgraph\\p1 AI通识与基础\\05-08 大模型服务\\07 注册阿里云百炼\\assets\\3db60cac077aca78-image 40.png",
+      "sha256": "3db60cac077aca7861f1f099ba12a2a705202eeaee0e3d6b546a1f0d93eeff9a"
+    },
+    {
+      "source": "D:\\专业技能\\参考资料\\黑马LangChain-LangGraph课程笔记\\04-飞书原始导出-2026-12-03\\解压原文\\第1章. AI通识与基础\\图片和附件\\image 29.png",
+      "target": "D:\\专业技能\\learning-journey\\langchain-langgraph\\p1 AI通识与基础\\05-08 大模型服务\\07 注册阿里云百炼\\assets\\152e3f51a6f0fdcd-image 29.png",
+      "sha256": "152e3f51a6f0fdcdfddcbe8adb7e51dcb27ba634da42099830b9521b97ad6a69"
+    },
+    {
+      "source": "D:\\专业技能\\参考资料\\黑马LangChain-LangGraph课程笔记\\04-飞书原始导出-2026-12-03\\解压原文\\第1章. AI通识与基础\\图片和附件\\image 44.png",
+      "target": "D:\\专业技能\\learning-journey\\langchain-langgraph\\p1 AI通识与基础\\05-08 大模型服务\\07 注册阿里云百炼\\assets\\7df534c7c7eafc79-image 44.png",
+      "sha256": "7df534c7c7eafc7958c583d961ca9a0154f4fae18e43e243899fefeee739a99e"
+    },
+    {
+      "source": "D:\\专业技能\\参考资料\\黑马LangChain-LangGraph课程笔记\\04-飞书原始导出-2026-12-03\\解压原文\\第1章. AI通识与基础\\图片和附件\\image 8.png",
+      "target": "D:\\专业技能\\learning-journey\\langchain-langgraph\\p1 AI通识与基础\\05-08 大模型服务\\07 注册阿里云百炼\\assets\\307ba426a9073a9a-image 8.png",
+      "sha256": "307ba426a9073a9a6d4d411a5dfb6bfee301e4c928d0ad40363107c7c3f11ae1"
+    },
+    {
+      "source": "D:\\专业技能\\参考资料\\黑马LangChain-LangGraph课程笔记\\04-飞书原始导出-2026-12-03\\解压原文\\第1章. AI通识与基础\\图片和附件\\image 36.png",
+      "target": "D:\\专业技能\\learning-journey\\langchain-langgraph\\p1 AI通识与基础\\05-08 大模型服务\\07 注册阿里云百炼\\assets\\90e1796895be3423-image 36.png",
+      "sha256": "90e1796895be34233ec25d3ba3f65335923bcaf9d40065b4cd7e2f34019bb666"
+    },
+    {
+      "source": "D:\\专业技能\\参考资料\\黑马LangChain-LangGraph课程笔记\\04-飞书原始导出-2026-12-03\\解压原文\\第1章. AI通识与基础\\图片和附件\\image 22.png",
+      "target": "D:\\专业技能\\learning-journey\\langchain-langgraph\\p1 AI通识与基础\\05-08 大模型服务\\07 注册阿里云百炼\\assets\\f03ef34d27d7fae4-image 22.png",
+      "sha256": "f03ef34d27d7fae403b2b829e61d9f47b9288341bfafdf261ab3e5bdd1a0353b"
+    },
+    {
+      "source": "D:\\专业技能\\参考资料\\黑马LangChain-LangGraph课程笔记\\04-飞书原始导出-2026-12-03\\解压原文\\第1章. AI通识与基础\\图片和附件\\image 24.png",
+      "target": "D:\\专业技能\\learning-journey\\langchain-langgraph\\p1 AI通识与基础\\05-08 大模型服务\\07 注册阿里云百炼\\assets\\e1b709eaf25bad59-image 24.png",
+      "sha256": "e1b709eaf25bad59d7181c1e03db814252a5c3023369be85812c3b4095853a3c"
+    },
+    {
+      "source": "D:\\专业技能\\参考资料\\黑马LangChain-LangGraph课程笔记\\04-飞书原始导出-2026-12-03\\解压原文\\第1章. AI通识与基础\\图片和附件\\image 41.png",
+      "target": "D:\\专业技能\\learning-journey\\langchain-langgraph\\p1 AI通识与基础\\05-08 大模型服务\\08 Ollama\\assets\\7d8e4f0421bc3832-image 41.png",
+      "sha256": "7d8e4f0421bc3832e1eb6877cfab5344660749b14614d2e86d87cebaa5b72990"
+    },
+    {
+      "source": "D:\\专业技能\\参考资料\\黑马LangChain-LangGraph课程笔记\\04-飞书原始导出-2026-12-03\\解压原文\\第1章. AI通识与基础\\图片和附件\\image 25.png",
+      "target": "D:\\专业技能\\learning-journey\\langchain-langgraph\\p1 AI通识与基础\\05-08 大模型服务\\08 Ollama\\assets\\dd0631d01e749a73-image 25.png",
+      "sha256": "dd0631d01e749a73f472628c3ccaa18ee93fd769642070b932a10cc6a5f95382"
+    },
+    {
+      "source": "D:\\专业技能\\参考资料\\黑马LangChain-LangGraph课程笔记\\04-飞书原始导出-2026-12-03\\解压原文\\第1章. AI通识与基础\\图片和附件\\image 4.png",
+      "target": "D:\\专业技能\\learning-journey\\langchain-langgraph\\p1 AI通识与基础\\05-08 大模型服务\\08 Ollama\\assets\\c1b1bbbab581ea30-image 4.png",
+      "sha256": "c1b1bbbab581ea3041852643f86f28da27dfc085144ebcc8946747d3ae109388"
+    },
+    {
+      "source": "D:\\专业技能\\参考资料\\黑马LangChain-LangGraph课程笔记\\04-飞书原始导出-2026-12-03\\解压原文\\第1章. AI通识与基础\\图片和附件\\image 46.png",
+      "target": "D:\\专业技能\\learning-journey\\langchain-langgraph\\p1 AI通识与基础\\05-08 大模型服务\\08 Ollama\\assets\\4582213aa2704c14-image 46.png",
+      "sha256": "4582213aa2704c14c46053d1a6f154400a632419f1c0434ef8e9e9add82c236d"
+    },
+    {
+      "source": "D:\\专业技能\\参考资料\\黑马LangChain-LangGraph课程笔记\\04-飞书原始导出-2026-12-03\\解压原文\\第1章. AI通识与基础\\图片和附件\\image 39.png",
+      "target": "D:\\专业技能\\learning-journey\\langchain-langgraph\\p1 AI通识与基础\\05-08 大模型服务\\08 Ollama\\assets\\49e89c9362797c7e-image 39.png",
+      "sha256": "49e89c9362797c7e6c5e9d19d2c80243567d9bac9707cb0d79bc1c0a5e934e08"
+    },
+    {
+      "source": "D:\\专业技能\\参考资料\\黑马LangChain-LangGraph课程笔记\\04-飞书原始导出-2026-12-03\\解压原文\\第1章. AI通识与基础\\图片和附件\\image 19.png",
+      "target": "D:\\专业技能\\learning-journey\\langchain-langgraph\\p1 AI通识与基础\\05-08 大模型服务\\08 Ollama\\assets\\7cf8a34c77e7ad2c-image 19.png",
+      "sha256": "7cf8a34c77e7ad2c2f54b8753604c25bc8548cf0ab76add1aeccc6d5e0f06de3"
+    },
+    {
+      "source": "D:\\专业技能\\参考资料\\黑马LangChain-LangGraph课程笔记\\04-飞书原始导出-2026-12-03\\解压原文\\第1章. AI通识与基础\\图片和附件\\image 35.png",
+      "target": "D:\\专业技能\\learning-journey\\langchain-langgraph\\p1 AI通识与基础\\05-08 大模型服务\\08 Ollama\\assets\\0c153b06cb18b9d1-image 35.png",
+      "sha256": "0c153b06cb18b9d19af68769461d9b9b471ba7aaebd935a5efefdb7b736ea1a4"
+    },
+    {
+      "source": "D:\\专业技能\\参考资料\\黑马LangChain-LangGraph课程笔记\\04-飞书原始导出-2026-12-03\\解压原文\\第1章. AI通识与基础\\图片和附件\\image 6.png",
+      "target": "D:\\专业技能\\learning-journey\\langchain-langgraph\\p1 AI通识与基础\\05-08 大模型服务\\08 Ollama\\assets\\1e8356bbc7cdd766-image 6.png",
+      "sha256": "1e8356bbc7cdd7665e1acdb6d2f8ee86bf2eb246a5c52be202702337c89948bf"
+    },
+    {
+      "source": "D:\\专业技能\\参考资料\\黑马LangChain-LangGraph课程笔记\\04-飞书原始导出-2026-12-03\\解压原文\\第1章. AI通识与基础\\图片和附件\\image 20.png",
+      "target": "D:\\专业技能\\learning-journey\\langchain-langgraph\\p1 AI通识与基础\\05-08 大模型服务\\08 Ollama\\assets\\6de065b5cb03f381-image 20.png",
+      "sha256": "6de065b5cb03f3819083d8f72cfcd892b1400e66914755bac4ccc6451fb139e9"
+    },
+    {
+      "source": "D:\\专业技能\\参考资料\\黑马LangChain-LangGraph课程笔记\\04-飞书原始导出-2026-12-03\\解压原文\\第1章. AI通识与基础\\图片和附件\\image 27.png",
+      "target": "D:\\专业技能\\learning-journey\\langchain-langgraph\\p1 AI通识与基础\\05-08 大模型服务\\08 Ollama\\assets\\42bb24fc0180775a-image 27.png",
+      "sha256": "42bb24fc0180775a12ade51976e1602ac098cbcbb19423b05449f9b0b172d1c3"
+    },
+    {
+      "source": "D:\\专业技能\\参考资料\\黑马LangChain-LangGraph课程笔记\\04-飞书原始导出-2026-12-03\\解压原文\\第1章. AI通识与基础\\图片和附件\\POWERPNT_avIAGKBhQH.gif",
+      "target": "D:\\专业技能\\learning-journey\\langchain-langgraph\\p1 AI通识与基础\\09-12 大模型API\\09 接口规范\\assets\\8a53cc53b1404ce9-POWERPNT_avIAGKBhQH.gif",
+      "sha256": "8a53cc53b1404ce933f1e901e9e25039c751a9280ec6fa1575ce3e08382349d3"
+    },
+    {
+      "source": "D:\\专业技能\\参考资料\\黑马LangChain-LangGraph课程笔记\\04-飞书原始导出-2026-12-03\\解压原文\\第1章. AI通识与基础\\图片和附件\\image 10.png",
+      "target": "D:\\专业技能\\learning-journey\\langchain-langgraph\\p1 AI通识与基础\\09-12 大模型API\\10 会话记忆\\assets\\74f8c41a91036de6-image 10.png",
+      "sha256": "74f8c41a91036de6065cc4134626c1f461a0047242fe167d5d61551b450d929b"
+    },
+    {
+      "source": "D:\\专业技能\\参考资料\\黑马LangChain-LangGraph课程笔记\\04-飞书原始导出-2026-12-03\\解压原文\\第1章. AI通识与基础\\图片和附件\\image 17.png",
+      "target": "D:\\专业技能\\learning-journey\\langchain-langgraph\\p1 AI通识与基础\\09-12 大模型API\\10 会话记忆\\assets\\455470e3bb1e840a-image 17.png",
+      "sha256": "455470e3bb1e840adc831b15e80dd51118faa20354f00b4683ae317e896422dc"
+    },
+    {
+      "source": "D:\\专业技能\\参考资料\\黑马LangChain-LangGraph课程笔记\\04-飞书原始导出-2026-12-03\\解压原文\\第1章. AI通识与基础\\图片和附件\\image 16.png",
+      "target": "D:\\专业技能\\learning-journey\\langchain-langgraph\\p1 AI通识与基础\\09-12 大模型API\\10 会话记忆\\assets\\46152633d0811d97-image 16.png",
+      "sha256": "46152633d0811d9735008a3f03bec49f63feaca5a6d3bfa2b4089257277ea9ef"
+    },
+    {
+      "source": "D:\\专业技能\\参考资料\\黑马LangChain-LangGraph课程笔记\\04-飞书原始导出-2026-12-03\\解压原文\\第1章. AI通识与基础\\图片和附件\\image 32.png",
+      "target": "D:\\专业技能\\learning-journey\\langchain-langgraph\\p1 AI通识与基础\\09-12 大模型API\\11 开发环境\\assets\\26bee2479f1e8179-image 32.png",
+      "sha256": "26bee2479f1e817960a7eb9a6b08d688ed5ca72d5ab055dbce5cebead86b4c8d"
+    },
+    {
+      "source": "D:\\专业技能\\参考资料\\黑马LangChain-LangGraph课程笔记\\04-飞书原始导出-2026-12-03\\解压原文\\第1章. AI通识与基础\\图片和附件\\image 5.png",
+      "target": "D:\\专业技能\\learning-journey\\langchain-langgraph\\p1 AI通识与基础\\09-12 大模型API\\11 开发环境\\assets\\4d742283afb00d68-image 5.png",
+      "sha256": "4d742283afb00d681a00e3ed502981380dc9ac08fe83359b531982b814ba8bc4"
+    },
+    {
+      "source": "D:\\专业技能\\参考资料\\黑马LangChain-LangGraph课程笔记\\04-飞书原始导出-2026-12-03\\解压原文\\第1章. AI通识与基础\\图片和附件\\image 26.png",
+      "target": "D:\\专业技能\\learning-journey\\langchain-langgraph\\p1 AI通识与基础\\09-12 大模型API\\11 开发环境\\assets\\30b079484eeb7896-image 26.png",
+      "sha256": "30b079484eeb7896e2f8930a3eba3fb00c0dfa6481e7105eaf4bcc199480c0bc"
+    },
+    {
+      "source": "D:\\专业技能\\参考资料\\黑马LangChain-LangGraph课程笔记\\04-飞书原始导出-2026-12-03\\解压原文\\第1章. AI通识与基础\\图片和附件\\image 12.png",
+      "target": "D:\\专业技能\\learning-journey\\langchain-langgraph\\p1 AI通识与基础\\09-12 大模型API\\11 开发环境\\assets\\8c055b18e83f4627-image 12.png",
+      "sha256": "8c055b18e83f4627d7895eeac4dafa6c3b872a19840ee8245cfca1d5aef4b4d9"
+    },
+    {
+      "source": "D:\\专业技能\\参考资料\\黑马LangChain-LangGraph课程笔记\\04-飞书原始导出-2026-12-03\\解压原文\\第1章. AI通识与基础\\图片和附件\\image 34.png",
+      "target": "D:\\专业技能\\learning-journey\\langchain-langgraph\\p1 AI通识与基础\\09-12 大模型API\\11 开发环境\\assets\\6d2c2bcaff8cfc0b-image 34.png",
+      "sha256": "6d2c2bcaff8cfc0b3100be677f6ee69a640b52537a538206709d921dce52e494"
+    },
+    {
+      "source": "D:\\专业技能\\参考资料\\黑马LangChain-LangGraph课程笔记\\04-飞书原始导出-2026-12-03\\解压原文\\第1章. AI通识与基础\\图片和附件\\image 13.png",
+      "target": "D:\\专业技能\\learning-journey\\langchain-langgraph\\p1 AI通识与基础\\09-12 大模型API\\11 开发环境\\assets\\80b724b69334eb67-image 13.png",
+      "sha256": "80b724b69334eb67fd7f79228a02edfeea59bd04a6c413f0457066c7dea19f2a"
+    },
+    {
+      "source": "D:\\专业技能\\参考资料\\黑马LangChain-LangGraph课程笔记\\04-飞书原始导出-2026-12-03\\解压原文\\第1章. AI通识与基础\\图片和附件\\image 45.png",
+      "target": "D:\\专业技能\\learning-journey\\langchain-langgraph\\p1 AI通识与基础\\09-12 大模型API\\11 开发环境\\assets\\1b86b5cf9fe64ce0-image 45.png",
+      "sha256": "1b86b5cf9fe64ce059daa4493aaa2929fa46a5ff18cd040849d5cbd48ed86f78"
+    },
+    {
+      "source": "D:\\专业技能\\参考资料\\黑马LangChain-LangGraph课程笔记\\04-飞书原始导出-2026-12-03\\解压原文\\第1章. AI通识与基础\\图片和附件\\image 31.png",
+      "target": "D:\\专业技能\\learning-journey\\langchain-langgraph\\p1 AI通识与基础\\09-12 大模型API\\11 开发环境\\assets\\71ec004490461f08-image 31.png",
+      "sha256": "71ec004490461f082c4f216b2e82b75bbe1e19aacdb01aefa37b8bf31f033b86"
+    },
+    {
+      "source": "D:\\专业技能\\参考资料\\黑马LangChain-LangGraph课程笔记\\04-飞书原始导出-2026-12-03\\解压原文\\第1章. AI通识与基础\\图片和附件\\image 9.png",
+      "target": "D:\\专业技能\\learning-journey\\langchain-langgraph\\p1 AI通识与基础\\09-12 大模型API\\12 编程调用大模型\\assets\\4ad6b60bca4642e2-image 9.png",
+      "sha256": "4ad6b60bca4642e245d4bbb8f8548a60af747888ef8d59ce025579f4a7988c5a"
+    },
+    {
+      "source": "D:\\专业技能\\参考资料\\黑马LangChain-LangGraph课程笔记\\04-飞书原始导出-2026-12-03\\解压原文\\第1节. LangChain核心组件\\图片和附件\\image 7.png",
+      "target": "D:\\专业技能\\learning-journey\\langchain-langgraph\\p2 LangChain入门\\13-20 基础与工具\\13 认识LangChain\\assets\\12fd70e536f7381f-image 7.png",
+      "sha256": "12fd70e536f7381f9604058d4ecf01022eb440fdde939e417bcda9b2799f619f"
+    },
+    {
+      "source": "D:\\专业技能\\参考资料\\黑马LangChain-LangGraph课程笔记\\04-飞书原始导出-2026-12-03\\解压原文\\第1节. LangChain核心组件\\图片和附件\\image.png",
+      "target": "D:\\专业技能\\learning-journey\\langchain-langgraph\\p2 LangChain入门\\13-20 基础与工具\\13 认识LangChain\\assets\\5b1da52c669c4112-image.png",
+      "sha256": "5b1da52c669c41124ed4a296fd541998fefbbdadb970dc55ab38ed4e9ea605ff"
+    },
+    {
+      "source": "D:\\专业技能\\参考资料\\黑马LangChain-LangGraph课程笔记\\04-飞书原始导出-2026-12-03\\解压原文\\第1节. LangChain核心组件\\图片和附件\\image 5.png",
+      "target": "D:\\专业技能\\learning-journey\\langchain-langgraph\\p2 LangChain入门\\13-20 基础与工具\\14 快速入门和Agent原理\\assets\\a1572aa92e55c723-image 5.png",
+      "sha256": "a1572aa92e55c723256c43f3462d6e121736b52056cb918873c51d50d07ae01d"
+    },
+    {
+      "source": "D:\\专业技能\\参考资料\\黑马LangChain-LangGraph课程笔记\\04-飞书原始导出-2026-12-03\\解压原文\\第1节. LangChain核心组件\\图片和附件\\image 9.png",
+      "target": "D:\\专业技能\\learning-journey\\langchain-langgraph\\p2 LangChain入门\\13-20 基础与工具\\14 快速入门和Agent原理\\assets\\972106839418cced-image 9.png",
+      "sha256": "972106839418cced1c00f2d8bdf19333279d5536ecedfe38952d50bea13b3274"
+    },
+    {
+      "source": "D:\\专业技能\\参考资料\\黑马LangChain-LangGraph课程笔记\\04-飞书原始导出-2026-12-03\\解压原文\\第1节. LangChain核心组件\\图片和附件\\image 8.png",
+      "target": "D:\\专业技能\\learning-journey\\langchain-langgraph\\p2 LangChain入门\\13-20 基础与工具\\15 初始化模型\\assets\\8033ec4ff7ab1f12-image 8.png",
+      "sha256": "8033ec4ff7ab1f127823f59723774503c7e0fe19fedc3bf1678ca19397b86908"
+    },
+    {
+      "source": "D:\\专业技能\\参考资料\\黑马LangChain-LangGraph课程笔记\\04-飞书原始导出-2026-12-03\\解压原文\\第1节. LangChain核心组件\\图片和附件\\image 3.png",
+      "target": "D:\\专业技能\\learning-journey\\langchain-langgraph\\p2 LangChain入门\\13-20 基础与工具\\15 初始化模型\\assets\\827d5a77141a93ca-image 3.png",
+      "sha256": "827d5a77141a93ca0b3cb6941f5979fbc4d68d35570323276d44a36b65a927c4"
+    },
+    {
+      "source": "D:\\专业技能\\参考资料\\黑马LangChain-LangGraph课程笔记\\04-飞书原始导出-2026-12-03\\解压原文\\第1节. LangChain核心组件\\图片和附件\\dog_and_girl.jpeg",
+      "target": "D:\\专业技能\\learning-journey\\langchain-langgraph\\p2 LangChain入门\\13-20 基础与工具\\17 消息（Message）\\assets\\9eeaa87013b4e800-dog_and_girl.jpeg",
+      "sha256": "9eeaa87013b4e800930e8a411b58ff9e2fd5383906b1a022f4a712720af34cc2"
+    },
+    {
+      "source": "D:\\专业技能\\参考资料\\黑马LangChain-LangGraph课程笔记\\04-飞书原始导出-2026-12-03\\解压原文\\第1节. LangChain核心组件\\图片和附件\\image 4.png",
+      "target": "D:\\专业技能\\learning-journey\\langchain-langgraph\\p2 LangChain入门\\13-20 基础与工具\\20 预定义工具Tavily\\assets\\e1f0197e5c07a475-image 4.png",
+      "sha256": "e1f0197e5c07a475de87956a8a358b0f7901a3bd9dfd7ae3dc21bb09381a4ecf"
+    },
+    {
+      "source": "D:\\专业技能\\参考资料\\黑马LangChain-LangGraph课程笔记\\04-飞书原始导出-2026-12-03\\解压原文\\第1节. LangChain核心组件\\图片和附件\\image 6.png",
+      "target": "D:\\专业技能\\learning-journey\\langchain-langgraph\\p2 LangChain入门\\13-20 基础与工具\\20 预定义工具Tavily\\assets\\e6b979784ba43457-image 6.png",
+      "sha256": "e6b979784ba434571c5180b5050510b489fb51ba26f9a71bbf6ccdc18b288832"
+    },
+    {
+      "source": "D:\\专业技能\\参考资料\\黑马LangChain-LangGraph课程笔记\\04-飞书原始导出-2026-12-03\\解压原文\\第1节. LangChain核心组件\\图片和附件\\image 1.png",
+      "target": "D:\\专业技能\\learning-journey\\langchain-langgraph\\p2 LangChain入门\\13-20 基础与工具\\20 预定义工具Tavily\\assets\\8551117c60df5579-image 1.png",
+      "sha256": "8551117c60df5579f13af7814201b17f484d0c532788ad3e724602f222ae5f2f"
+    },
+    {
+      "source": "D:\\专业技能\\参考资料\\黑马LangChain-LangGraph课程笔记\\04-飞书原始导出-2026-12-03\\解压原文\\第1节. LangChain核心组件\\图片和附件\\aeda2186986cdb5750e619e3d07375bb.png",
+      "target": "D:\\专业技能\\learning-journey\\langchain-langgraph\\p2 LangChain入门\\21-23 记忆管理\\21 短期记忆\\assets\\c00e1dcce4b9061a-aeda2186986cdb5750e619e3d07375bb.png",
+      "sha256": "c00e1dcce4b9061a90168724d87635fd5cd706fce3b04dad00d714c47fca6076"
+    },
+    {
+      "source": "D:\\专业技能\\参考资料\\黑马LangChain-LangGraph课程笔记\\04-飞书原始导出-2026-12-03\\解压原文\\第1节. LangChain核心组件\\图片和附件\\image 2.png",
+      "target": "D:\\专业技能\\learning-journey\\langchain-langgraph\\p2 LangChain入门\\21-23 记忆管理\\21 短期记忆\\assets\\541a0f5ca68563c7-image 2.png",
+      "sha256": "541a0f5ca68563c7035b3d0f0b52ee3766f609122a85711574201cd7574b7f8c"
+    },
+    {
+      "source": "D:\\专业技能\\参考资料\\黑马LangChain-LangGraph课程笔记\\04-飞书原始导出-2026-12-03\\解压原文\\第1节. LangChain核心组件\\图片和附件\\image 10.png",
+      "target": "D:\\专业技能\\learning-journey\\langchain-langgraph\\p2 LangChain入门\\21-23 记忆管理\\23 记忆管理策略\\assets\\f8e75beb8b16e980-image 10.png",
+      "sha256": "f8e75beb8b16e9800c20aa2c133481a2a88242f90d39d10efa2def82fc8eb698"
+    },
+    {
+      "source": "D:\\专业技能\\参考资料\\黑马LangChain-LangGraph课程笔记\\04-飞书原始导出-2026-12-03\\解压原文\\第2节. Agent入门实战（AI私厨）\\图片和附件\\image 14.png",
+      "target": "D:\\专业技能\\learning-journey\\langchain-langgraph\\p2 LangChain入门\\24-27 AI私厨实战\\24 需求分析与功能验证\\assets\\362c72cfc16c4f13-image 14.png",
+      "sha256": "362c72cfc16c4f13bbdc21a2f1cd04992c9608d24487e37fb4c06cacf09069df"
+    },
+    {
+      "source": "D:\\专业技能\\参考资料\\黑马LangChain-LangGraph课程笔记\\04-飞书原始导出-2026-12-03\\解压原文\\第2节. Agent入门实战（AI私厨）\\图片和附件\\image 6.png",
+      "target": "D:\\专业技能\\learning-journey\\langchain-langgraph\\p2 LangChain入门\\24-27 AI私厨实战\\24 需求分析与功能验证\\assets\\2db55c1d4b2a16f8-image 6.png",
+      "sha256": "2db55c1d4b2a16f830a6c103f5a4de54f081234f4c1f44f28bcd86698dd2300c"
+    },
+    {
+      "source": "D:\\专业技能\\参考资料\\黑马LangChain-LangGraph课程笔记\\04-飞书原始导出-2026-12-03\\解压原文\\第2节. Agent入门实战（AI私厨）\\图片和附件\\image 18.png",
+      "target": "D:\\专业技能\\learning-journey\\langchain-langgraph\\p2 LangChain入门\\24-27 AI私厨实战\\24 需求分析与功能验证\\assets\\e06c20cf055da6ec-image 18.png",
+      "sha256": "e06c20cf055da6ec7ea49c1dd9246bf8175bbf5533906e6cca8ec08da5ea65b3"
+    },
+    {
+      "source": "D:\\专业技能\\参考资料\\黑马LangChain-LangGraph课程笔记\\04-飞书原始导出-2026-12-03\\解压原文\\第2节. Agent入门实战（AI私厨）\\图片和附件\\image 33.png",
+      "target": "D:\\专业技能\\learning-journey\\langchain-langgraph\\p2 LangChain入门\\24-27 AI私厨实战\\24 需求分析与功能验证\\assets\\2d7eb73db81916d4-image 33.png",
+      "sha256": "2d7eb73db81916d42d7904acfbe85b59e61e97828f2255fd5f216e3471619d8d"
+    },
+    {
+      "source": "D:\\专业技能\\参考资料\\黑马LangChain-LangGraph课程笔记\\04-飞书原始导出-2026-12-03\\解压原文\\第2节. Agent入门实战（AI私厨）\\图片和附件\\image 26.png",
+      "target": "D:\\专业技能\\learning-journey\\langchain-langgraph\\p2 LangChain入门\\24-27 AI私厨实战\\24 需求分析与功能验证\\assets\\446b9a45a7dd73be-image 26.png",
+      "sha256": "446b9a45a7dd73beb158607dd977f2a5dc553c069aa9e21d00a45b0cbb1cf754"
+    },
+    {
+      "source": "D:\\专业技能\\参考资料\\黑马LangChain-LangGraph课程笔记\\04-飞书原始导出-2026-12-03\\解压原文\\第2节. Agent入门实战（AI私厨）\\图片和附件\\food2.png",
+      "target": "D:\\专业技能\\learning-journey\\langchain-langgraph\\p2 LangChain入门\\24-27 AI私厨实战\\24 需求分析与功能验证\\assets\\98d471f0cb2c2a92-food2.png",
+      "sha256": "98d471f0cb2c2a92eac1af2c701cc587d080306f73a325acc41a804ea34e14c9"
+    },
+    {
+      "source": "D:\\专业技能\\参考资料\\黑马LangChain-LangGraph课程笔记\\04-飞书原始导出-2026-12-03\\解压原文\\第2节. Agent入门实战（AI私厨）\\图片和附件\\image 29.png",
+      "target": "D:\\专业技能\\learning-journey\\langchain-langgraph\\p2 LangChain入门\\24-27 AI私厨实战\\25 对接LangSmith\\assets\\89435f50db8a8cd1-image 29.png",
+      "sha256": "89435f50db8a8cd1bc86694a3edd178392c26bf1c124e53b80f05ebe3042ffd1"
+    },
+    {
+      "source": "D:\\专业技能\\参考资料\\黑马LangChain-LangGraph课程笔记\\04-飞书原始导出-2026-12-03\\解压原文\\第2节. Agent入门实战（AI私厨）\\图片和附件\\image 11.png",
+      "target": "D:\\专业技能\\learning-journey\\langchain-langgraph\\p2 LangChain入门\\24-27 AI私厨实战\\25 对接LangSmith\\assets\\56c80a756affef38-image 11.png",
+      "sha256": "56c80a756affef38e3e433d111f0d3dd38e51e2bf10477242aa0131e6450e9b4"
+    },
+    {
+      "source": "D:\\专业技能\\参考资料\\黑马LangChain-LangGraph课程笔记\\04-飞书原始导出-2026-12-03\\解压原文\\第2节. Agent入门实战（AI私厨）\\图片和附件\\image 7.png",
+      "target": "D:\\专业技能\\learning-journey\\langchain-langgraph\\p2 LangChain入门\\24-27 AI私厨实战\\25 对接LangSmith\\assets\\959dd13550c29ac3-image 7.png",
+      "sha256": "959dd13550c29ac388da6873e9fc2d2b078d200aad339f21140e6e94648905e5"
+    },
+    {
+      "source": "D:\\专业技能\\参考资料\\黑马LangChain-LangGraph课程笔记\\04-飞书原始导出-2026-12-03\\解压原文\\第2节. Agent入门实战（AI私厨）\\图片和附件\\image 27.png",
+      "target": "D:\\专业技能\\learning-journey\\langchain-langgraph\\p2 LangChain入门\\24-27 AI私厨实战\\25 对接LangSmith\\assets\\d4d87b85668787e4-image 27.png",
+      "sha256": "d4d87b85668787e474315f1d7416498b9dfc4a5e33dfbb81ca4b773b3bbaedfb"
+    },
+    {
+      "source": "D:\\专业技能\\参考资料\\黑马LangChain-LangGraph课程笔记\\04-飞书原始导出-2026-12-03\\解压原文\\第2节. Agent入门实战（AI私厨）\\图片和附件\\image 28.png",
+      "target": "D:\\专业技能\\learning-journey\\langchain-langgraph\\p2 LangChain入门\\24-27 AI私厨实战\\25 对接LangSmith\\assets\\8613c7ed413caecc-image 28.png",
+      "sha256": "8613c7ed413caecc22a06cc759931b813da7b9dc5195d2d31780a518dd788540"
+    },
+    {
+      "source": "D:\\专业技能\\参考资料\\黑马LangChain-LangGraph课程笔记\\04-飞书原始导出-2026-12-03\\解压原文\\第2节. Agent入门实战（AI私厨）\\图片和附件\\image 10.png",
+      "target": "D:\\专业技能\\learning-journey\\langchain-langgraph\\p2 LangChain入门\\24-27 AI私厨实战\\25 对接LangSmith\\assets\\f4c9e9e41818daca-image 10.png",
+      "sha256": "f4c9e9e41818daca473e6fcda66b7d0c293b52f9604260950416f6260f621b4d"
+    },
+    {
+      "source": "D:\\专业技能\\参考资料\\黑马LangChain-LangGraph课程笔记\\04-飞书原始导出-2026-12-03\\解压原文\\第2节. Agent入门实战（AI私厨）\\图片和附件\\image 5.png",
+      "target": "D:\\专业技能\\learning-journey\\langchain-langgraph\\p2 LangChain入门\\24-27 AI私厨实战\\25 对接LangSmith\\assets\\c2b006b9ce34b8a6-image 5.png",
+      "sha256": "c2b006b9ce34b8a68e8b8119de84ac8a0d48d6081bce6c869b5e3d08b31e3071"
+    },
+    {
+      "source": "D:\\专业技能\\参考资料\\黑马LangChain-LangGraph课程笔记\\04-飞书原始导出-2026-12-03\\解压原文\\第2节. Agent入门实战（AI私厨）\\图片和附件\\image 40.png",
+      "target": "D:\\专业技能\\learning-journey\\langchain-langgraph\\p2 LangChain入门\\24-27 AI私厨实战\\25 对接LangSmith\\assets\\1630fe3b551b2266-image 40.png",
+      "sha256": "1630fe3b551b22664b4cf3f24ac69e6d90735c16700e9ef62fa7685d4ddf99bf"
+    },
+    {
+      "source": "D:\\专业技能\\参考资料\\黑马LangChain-LangGraph课程笔记\\04-飞书原始导出-2026-12-03\\解压原文\\第2节. Agent入门实战（AI私厨）\\图片和附件\\image 17.png",
+      "target": "D:\\专业技能\\learning-journey\\langchain-langgraph\\p2 LangChain入门\\24-27 AI私厨实战\\25 对接LangSmith\\assets\\59d148eea17acc3e-image 17.png",
+      "sha256": "59d148eea17acc3ef516778a400aa8b5d51100922bcb0603275f3e1c347e8b9d"
+    },
+    {
+      "source": "D:\\专业技能\\参考资料\\黑马LangChain-LangGraph课程笔记\\04-飞书原始导出-2026-12-03\\解压原文\\第2节. Agent入门实战（AI私厨）\\图片和附件\\image 1.png",
+      "target": "D:\\专业技能\\learning-journey\\langchain-langgraph\\p2 LangChain入门\\24-27 AI私厨实战\\25 对接LangSmith\\assets\\af111c02bbed848a-image 1.png",
+      "sha256": "af111c02bbed848a6147b8d74250f82df963362153fb729f2e4b24a55c598e02"
+    },
+    {
+      "source": "D:\\专业技能\\参考资料\\黑马LangChain-LangGraph课程笔记\\04-飞书原始导出-2026-12-03\\解压原文\\第2节. Agent入门实战（AI私厨）\\图片和附件\\image 19.png",
+      "target": "D:\\专业技能\\learning-journey\\langchain-langgraph\\p2 LangChain入门\\24-27 AI私厨实战\\25 对接LangSmith\\assets\\0eeb7e950f7cb815-image 19.png",
+      "sha256": "0eeb7e950f7cb815e050d5f15b239088026227be5f79e0f5366fa65fb9ce082c"
+    },
+    {
+      "source": "D:\\专业技能\\参考资料\\黑马LangChain-LangGraph课程笔记\\04-飞书原始导出-2026-12-03\\解压原文\\第2节. Agent入门实战（AI私厨）\\图片和附件\\image 20.png",
+      "target": "D:\\专业技能\\learning-journey\\langchain-langgraph\\p2 LangChain入门\\24-27 AI私厨实战\\26 搭建服务端并对接OSS\\assets\\cc7414b5befe9db1-image 20.png",
+      "sha256": "cc7414b5befe9db15855d8eebccd72ea880e55809fc5abd4e75a451141c0f17c"
+    },
+    {
+      "source": "D:\\专业技能\\参考资料\\黑马LangChain-LangGraph课程笔记\\04-飞书原始导出-2026-12-03\\解压原文\\第2节. Agent入门实战（AI私厨）\\图片和附件\\image 13.png",
+      "target": "D:\\专业技能\\learning-journey\\langchain-langgraph\\p2 LangChain入门\\24-27 AI私厨实战\\26 搭建服务端并对接OSS\\assets\\08edcc26a52711f3-image 13.png",
+      "sha256": "08edcc26a52711f324586f7c1ded6d98b246888461986d85a44eab8a4fe2b487"
+    },
+    {
+      "source": "D:\\专业技能\\参考资料\\黑马LangChain-LangGraph课程笔记\\04-飞书原始导出-2026-12-03\\解压原文\\第2节. Agent入门实战（AI私厨）\\图片和附件\\image 16.png",
+      "target": "D:\\专业技能\\learning-journey\\langchain-langgraph\\p2 LangChain入门\\24-27 AI私厨实战\\26 搭建服务端并对接OSS\\assets\\85b47c8cfc78e52e-image 16.png",
+      "sha256": "85b47c8cfc78e52e1cd95ba18747bec6aae58c4a7b43d5e521e36e72324a5782"
+    },
+    {
+      "source": "D:\\专业技能\\参考资料\\黑马LangChain-LangGraph课程笔记\\04-飞书原始导出-2026-12-03\\解压原文\\第2节. Agent入门实战（AI私厨）\\图片和附件\\image 38.png",
+      "target": "D:\\专业技能\\learning-journey\\langchain-langgraph\\p2 LangChain入门\\24-27 AI私厨实战\\26 搭建服务端并对接OSS\\assets\\68cc5f7e0cee97bb-image 38.png",
+      "sha256": "68cc5f7e0cee97bbefe6ab7030423e09248a211e3f97953fedb59fe24040713b"
+    },
+    {
+      "source": "D:\\专业技能\\参考资料\\黑马LangChain-LangGraph课程笔记\\04-飞书原始导出-2026-12-03\\解压原文\\第2节. Agent入门实战（AI私厨）\\图片和附件\\image 2.png",
+      "target": "D:\\专业技能\\learning-journey\\langchain-langgraph\\p2 LangChain入门\\24-27 AI私厨实战\\26 搭建服务端并对接OSS\\assets\\eb99bca474570c5e-image 2.png",
+      "sha256": "eb99bca474570c5e72c2f4a219fce647b7525728bed3481b0dd1f0b3d67f522e"
+    },
+    {
+      "source": "D:\\专业技能\\参考资料\\黑马LangChain-LangGraph课程笔记\\04-飞书原始导出-2026-12-03\\解压原文\\第2节. Agent入门实战（AI私厨）\\图片和附件\\image 35.png",
+      "target": "D:\\专业技能\\learning-journey\\langchain-langgraph\\p2 LangChain入门\\24-27 AI私厨实战\\26 搭建服务端并对接OSS\\assets\\4374957d637f3219-image 35.png",
+      "sha256": "4374957d637f3219c5888ba2ca5b3acb4611dcd1f22f23d0ecf3dbd2c2bf1495"
+    },
+    {
+      "source": "D:\\专业技能\\参考资料\\黑马LangChain-LangGraph课程笔记\\04-飞书原始导出-2026-12-03\\解压原文\\第2节. Agent入门实战（AI私厨）\\图片和附件\\image 15.png",
+      "target": "D:\\专业技能\\learning-journey\\langchain-langgraph\\p2 LangChain入门\\24-27 AI私厨实战\\26 搭建服务端并对接OSS\\assets\\d148d92772aca1d8-image 15.png",
+      "sha256": "d148d92772aca1d84eba8129fdc74094c889dbba6a8f80847051891140e31462"
+    },
+    {
+      "source": "D:\\专业技能\\参考资料\\黑马LangChain-LangGraph课程笔记\\04-飞书原始导出-2026-12-03\\解压原文\\第2节. Agent入门实战（AI私厨）\\图片和附件\\image 12.png",
+      "target": "D:\\专业技能\\learning-journey\\langchain-langgraph\\p2 LangChain入门\\24-27 AI私厨实战\\26 搭建服务端并对接OSS\\assets\\bb286b64574a9acd-image 12.png",
+      "sha256": "bb286b64574a9acdd9c7fa6d120f6e3f0a9ff742eabeb1f401f59983e011912c"
+    },
+    {
+      "source": "D:\\专业技能\\参考资料\\黑马LangChain-LangGraph课程笔记\\04-飞书原始导出-2026-12-03\\解压原文\\第2节. Agent入门实战（AI私厨）\\图片和附件\\image 32.png",
+      "target": "D:\\专业技能\\learning-journey\\langchain-langgraph\\p2 LangChain入门\\24-27 AI私厨实战\\26 搭建服务端并对接OSS\\assets\\2e7b6c1226182502-image 32.png",
+      "sha256": "2e7b6c12261825023ed5be8ab78b1d7a77539857827900d787a473bf2b20f755"
+    },
+    {
+      "source": "D:\\专业技能\\参考资料\\黑马LangChain-LangGraph课程笔记\\04-飞书原始导出-2026-12-03\\解压原文\\第2节. Agent入门实战（AI私厨）\\图片和附件\\image 3.png",
+      "target": "D:\\专业技能\\learning-journey\\langchain-langgraph\\p2 LangChain入门\\24-27 AI私厨实战\\26 搭建服务端并对接OSS\\assets\\7297abb475e8212b-image 3.png",
+      "sha256": "7297abb475e8212b61f1eb9242bf3bb7748f33cb609e1789357000ff3d768184"
+    },
+    {
+      "source": "D:\\专业技能\\参考资料\\黑马LangChain-LangGraph课程笔记\\04-飞书原始导出-2026-12-03\\解压原文\\第2节. Agent入门实战（AI私厨）\\图片和附件\\image 24.png",
+      "target": "D:\\专业技能\\learning-journey\\langchain-langgraph\\p2 LangChain入门\\24-27 AI私厨实战\\26 搭建服务端并对接OSS\\assets\\f4fdfff7dea28aec-image 24.png",
+      "sha256": "f4fdfff7dea28aec7fd955d1fea224cb144957e8a23fc1979e422c4891c9cade"
+    },
+    {
+      "source": "D:\\专业技能\\参考资料\\黑马LangChain-LangGraph课程笔记\\04-飞书原始导出-2026-12-03\\解压原文\\第2节. Agent入门实战（AI私厨）\\图片和附件\\image 37.png",
+      "target": "D:\\专业技能\\learning-journey\\langchain-langgraph\\p2 LangChain入门\\24-27 AI私厨实战\\26 搭建服务端并对接OSS\\assets\\349e13fdffa15aab-image 37.png",
+      "sha256": "349e13fdffa15aab55d0b6f23d231e721bfd5bc0628af1a9c1291e7efd14e7d2"
+    },
+    {
+      "source": "D:\\专业技能\\参考资料\\黑马LangChain-LangGraph课程笔记\\04-飞书原始导出-2026-12-03\\解压原文\\第2节. Agent入门实战（AI私厨）\\图片和附件\\image 8.png",
+      "target": "D:\\专业技能\\learning-journey\\langchain-langgraph\\p2 LangChain入门\\24-27 AI私厨实战\\26 搭建服务端并对接OSS\\assets\\2675e12e2ffcdb09-image 8.png",
+      "sha256": "2675e12e2ffcdb09d4816e3d74406f1acf5b921e7c06b5a91742efaa14ae273d"
+    },
+    {
+      "source": "D:\\专业技能\\参考资料\\黑马LangChain-LangGraph课程笔记\\04-飞书原始导出-2026-12-03\\解压原文\\第2节. Agent入门实战（AI私厨）\\图片和附件\\image 23.png",
+      "target": "D:\\专业技能\\learning-journey\\langchain-langgraph\\p2 LangChain入门\\24-27 AI私厨实战\\26 搭建服务端并对接OSS\\assets\\0606c6f7c476b475-image 23.png",
+      "sha256": "0606c6f7c476b4750530aa514d85b477d7e5b60c6f2d2b840601fd38017c638e"
+    },
+    {
+      "source": "D:\\专业技能\\参考资料\\黑马LangChain-LangGraph课程笔记\\04-飞书原始导出-2026-12-03\\解压原文\\第2节. Agent入门实战（AI私厨）\\图片和附件\\image 21.png",
+      "target": "D:\\专业技能\\learning-journey\\langchain-langgraph\\p2 LangChain入门\\24-27 AI私厨实战\\26 搭建服务端并对接OSS\\assets\\747a9f1f04256259-image 21.png",
+      "sha256": "747a9f1f0425625946d838044803cc15a9df9abdf74e4d4dc1d9a704a871e1cf"
+    },
+    {
+      "source": "D:\\专业技能\\参考资料\\黑马LangChain-LangGraph课程笔记\\04-飞书原始导出-2026-12-03\\解压原文\\第2节. Agent入门实战（AI私厨）\\图片和附件\\image 4.png",
+      "target": "D:\\专业技能\\learning-journey\\langchain-langgraph\\p2 LangChain入门\\24-27 AI私厨实战\\26 搭建服务端并对接OSS\\assets\\eeee2f37a19a7f10-image 4.png",
+      "sha256": "eeee2f37a19a7f1091f3bb339435fadd9ca63e53dcd6e9eb30c61e0bf1d53ede"
+    },
+    {
+      "source": "D:\\专业技能\\参考资料\\黑马LangChain-LangGraph课程笔记\\04-飞书原始导出-2026-12-03\\解压原文\\第2节. Agent入门实战（AI私厨）\\图片和附件\\image 36.png",
+      "target": "D:\\专业技能\\learning-journey\\langchain-langgraph\\p2 LangChain入门\\24-27 AI私厨实战\\26 搭建服务端并对接OSS\\assets\\919f222a0f3ec58b-image 36.png",
+      "sha256": "919f222a0f3ec58b15c0bbdb2b8e1e1a69ee90c60bb8e3a2ccb00cd1dd9e4d4e"
+    },
+    {
+      "source": "D:\\专业技能\\参考资料\\黑马LangChain-LangGraph课程笔记\\04-飞书原始导出-2026-12-03\\解压原文\\第2节. Agent入门实战（AI私厨）\\图片和附件\\image 9.png",
+      "target": "D:\\专业技能\\learning-journey\\langchain-langgraph\\p2 LangChain入门\\24-27 AI私厨实战\\26 搭建服务端并对接OSS\\assets\\aeeaa44db6f82ba8-image 9.png",
+      "sha256": "aeeaa44db6f82ba868dd589111f46ecf0676d83b4508b5027fd0eb691416b37b"
+    },
+    {
+      "source": "D:\\专业技能\\参考资料\\黑马LangChain-LangGraph课程笔记\\04-飞书原始导出-2026-12-03\\解压原文\\第2节. Agent入门实战（AI私厨）\\图片和附件\\image 34.png",
+      "target": "D:\\专业技能\\learning-journey\\langchain-langgraph\\p2 LangChain入门\\24-27 AI私厨实战\\26 搭建服务端并对接OSS\\assets\\b041c1a17a4a3609-image 34.png",
+      "sha256": "b041c1a17a4a36099e6b11979e0e1b98287ad5c084b1a3174390da777376370d"
+    },
+    {
+      "source": "D:\\专业技能\\参考资料\\黑马LangChain-LangGraph课程笔记\\04-飞书原始导出-2026-12-03\\解压原文\\第2节. Agent入门实战（AI私厨）\\图片和附件\\image 30.png",
+      "target": "D:\\专业技能\\learning-journey\\langchain-langgraph\\p2 LangChain入门\\24-27 AI私厨实战\\26 搭建服务端并对接OSS\\assets\\d60969d0f371816b-image 30.png",
+      "sha256": "d60969d0f371816bfbbe1ed5d1b8e9496a837b06323a61d156f1d96b625cf115"
+    },
+    {
+      "source": "D:\\专业技能\\参考资料\\黑马LangChain-LangGraph课程笔记\\04-飞书原始导出-2026-12-03\\解压原文\\第2节. Agent入门实战（AI私厨）\\图片和附件\\image.png",
+      "target": "D:\\专业技能\\learning-journey\\langchain-langgraph\\p2 LangChain入门\\24-27 AI私厨实战\\26 搭建服务端并对接OSS\\assets\\03e9f617cb41f1b7-image.png",
+      "sha256": "03e9f617cb41f1b7fcd0aa70f900e42c4214705da8608bc99999e334970d80f1"
+    },
+    {
+      "source": "D:\\专业技能\\参考资料\\黑马LangChain-LangGraph课程笔记\\04-飞书原始导出-2026-12-03\\解压原文\\第2节. Agent入门实战（AI私厨）\\图片和附件\\image 39.png",
+      "target": "D:\\专业技能\\learning-journey\\langchain-langgraph\\p2 LangChain入门\\24-27 AI私厨实战\\26 搭建服务端并对接OSS\\assets\\0b53c739956c6ca2-image 39.png",
+      "sha256": "0b53c739956c6ca2033d5b2a8bad1a41e5000750a8932314c67f6c77c646e24b"
+    },
+    {
+      "source": "D:\\专业技能\\参考资料\\黑马LangChain-LangGraph课程笔记\\04-飞书原始导出-2026-12-03\\解压原文\\第2节. Agent入门实战（AI私厨）\\图片和附件\\image 22.png",
+      "target": "D:\\专业技能\\learning-journey\\langchain-langgraph\\p2 LangChain入门\\24-27 AI私厨实战\\26 搭建服务端并对接OSS\\assets\\9835ee76c9d6053f-image 22.png",
+      "sha256": "9835ee76c9d6053f3394459edd85a52fe355b0504f764d105275ad9e33269217"
+    },
+    {
+      "source": "D:\\专业技能\\参考资料\\黑马LangChain-LangGraph课程笔记\\04-飞书原始导出-2026-12-03\\解压原文\\第2节. Agent入门实战（AI私厨）\\图片和附件\\image 31.png",
+      "target": "D:\\专业技能\\learning-journey\\langchain-langgraph\\p2 LangChain入门\\24-27 AI私厨实战\\27 完成Agent开发\\assets\\3301628495d0d2da-image 31.png",
+      "sha256": "3301628495d0d2daefe7398115ce9537268ddfd7a8b375508d1fa834be7bfe2a"
+    },
+    {
+      "source": "D:\\专业技能\\参考资料\\黑马LangChain-LangGraph课程笔记\\04-飞书原始导出-2026-12-03\\解压原文\\第2节. Agent入门实战（AI私厨）\\图片和附件\\image 25.png",
+      "target": "D:\\专业技能\\learning-journey\\langchain-langgraph\\p2 LangChain入门\\24-27 AI私厨实战\\27 完成Agent开发\\assets\\b1d787b26429e231-image 25.png",
+      "sha256": "b1d787b26429e231cad3071805e2961aefdff25dd73894624de5b26c42b16efc"
+    },
+    {
+      "source": "D:\\专业技能\\参考资料\\黑马LangChain-LangGraph课程笔记\\04-飞书原始导出-2026-12-03\\解压原文\\第2节. Middleware\\图片和附件\\image.png",
+      "target": "D:\\专业技能\\learning-journey\\langchain-langgraph\\p3 Agent进阶\\32-37 Middleware\\32 什么是Middleware\\assets\\7f4e5c7dce47b4c0-image.png",
+      "sha256": "7f4e5c7dce47b4c00dee6d4a246df487b92c66ca712a889700a2f57e9b5a6209"
+    },
+    {
+      "source": "D:\\专业技能\\参考资料\\黑马LangChain-LangGraph课程笔记\\04-飞书原始导出-2026-12-03\\解压原文\\第2节. Middleware\\图片和附件\\image 1.png",
+      "target": "D:\\专业技能\\learning-journey\\langchain-langgraph\\p3 Agent进阶\\32-37 Middleware\\32 什么是Middleware\\assets\\d7f6283deb7cc365-image 1.png",
+      "sha256": "d7f6283deb7cc3654e45e3c32d6b2ceb778b8a2ab8c9b4da45402678be989266"
+    },
+    {
+      "source": "D:\\专业技能\\参考资料\\黑马LangChain-LangGraph课程笔记\\04-飞书原始导出-2026-12-03\\解压原文\\第2节. Middleware\\图片和附件\\image 2.png",
+      "target": "D:\\专业技能\\learning-journey\\langchain-langgraph\\p3 Agent进阶\\32-37 Middleware\\33 预定义Middleware\\assets\\68e417ac10ef4daf-image 2.png",
+      "sha256": "68e417ac10ef4daf1d6448c06d3746845ce7fa8504573d598f7f89ce784884a6"
+    },
+    {
+      "source": "D:\\专业技能\\参考资料\\黑马LangChain-LangGraph课程笔记\\04-飞书原始导出-2026-12-03\\解压原文\\第3节. MCP\\图片和附件\\image 1.png",
+      "target": "D:\\专业技能\\learning-journey\\langchain-langgraph\\p3 Agent进阶\\38-40 MCP\\38 什么是MCP\\assets\\a766d14909f97398-image 1.png",
+      "sha256": "a766d14909f97398df43da2e6bf15fa4357cef207e92e43dae5edefae0942373"
+    },
+    {
+      "source": "D:\\专业技能\\参考资料\\黑马LangChain-LangGraph课程笔记\\04-飞书原始导出-2026-12-03\\解压原文\\第3节. MCP\\图片和附件\\mcp-concepts.png",
+      "target": "D:\\专业技能\\learning-journey\\langchain-langgraph\\p3 Agent进阶\\38-40 MCP\\38 什么是MCP\\assets\\43ea35c689fbc129-mcp-concepts.png",
+      "sha256": "43ea35c689fbc129a4661e03d95cd3768fb38db98247fd9900616696d697d171"
+    },
+    {
+      "source": "D:\\专业技能\\参考资料\\黑马LangChain-LangGraph课程笔记\\04-飞书原始导出-2026-12-03\\解压原文\\第3节. MCP\\图片和附件\\image 2.png",
+      "target": "D:\\专业技能\\learning-journey\\langchain-langgraph\\p3 Agent进阶\\38-40 MCP\\39 连接MCPServer\\assets\\b76f9a5333f4cd3b-image 2.png",
+      "sha256": "b76f9a5333f4cd3bcb41b7b51a1b6f594fa49e7e97366f9a0c59374edcfc3834"
+    },
+    {
+      "source": "D:\\专业技能\\参考资料\\黑马LangChain-LangGraph课程笔记\\04-飞书原始导出-2026-12-03\\解压原文\\第3节. MCP\\图片和附件\\image.png",
+      "target": "D:\\专业技能\\learning-journey\\langchain-langgraph\\p3 Agent进阶\\38-40 MCP\\39 连接MCPServer\\assets\\5c9c40f7adaf1219-image.png",
+      "sha256": "5c9c40f7adaf121972e87000ce28201a9d6d6ef81fc5eea0e32ce2c39b79942f"
+    },
+    {
+      "source": "D:\\专业技能\\参考资料\\黑马LangChain-LangGraph课程笔记\\04-飞书原始导出-2026-12-03\\解压原文\\第4节. Multi Agent\\图片和附件\\image.png",
+      "target": "D:\\专业技能\\learning-journey\\langchain-langgraph\\p3 Agent进阶\\41-42 MultiAgent\\41 Agent合作模式\\assets\\bb0112dc1c059098-image.png",
+      "sha256": "bb0112dc1c0590986c7c5d83ebe3b378fda72357e1cb73ae15ec2a517af2bd1c"
+    },
+    {
+      "source": "D:\\专业技能\\参考资料\\黑马LangChain-LangGraph课程笔记\\04-飞书原始导出-2026-12-03\\解压原文\\第4节. Multi Agent\\图片和附件\\image 1.png",
+      "target": "D:\\专业技能\\learning-journey\\langchain-langgraph\\p3 Agent进阶\\41-42 MultiAgent\\41 Agent合作模式\\assets\\27898fd1bcab12a3-image 1.png",
+      "sha256": "27898fd1bcab12a39dae173139851bea56e5f74919c61d53bfe8c2b601229f41"
+    },
+    {
+      "source": "D:\\专业技能\\参考资料\\黑马LangChain-LangGraph课程笔记\\04-飞书原始导出-2026-12-03\\解压原文\\第4节. Multi Agent\\图片和附件\\image 3.png",
+      "target": "D:\\专业技能\\learning-journey\\langchain-langgraph\\p3 Agent进阶\\41-42 MultiAgent\\41 Agent合作模式\\assets\\1e74876296853f4c-image 3.png",
+      "sha256": "1e74876296853f4c9ef0e1c3da6189add422a32a89f4c59c45982db80c0d79ae"
+    },
+    {
+      "source": "D:\\专业技能\\参考资料\\黑马LangChain-LangGraph课程笔记\\04-飞书原始导出-2026-12-03\\解压原文\\第4节. Multi Agent\\图片和附件\\image 2.png",
+      "target": "D:\\专业技能\\learning-journey\\langchain-langgraph\\p3 Agent进阶\\41-42 MultiAgent\\41 Agent合作模式\\assets\\0297b0068fc710d5-image 2.png",
+      "sha256": "0297b0068fc710d50f0d6e510cb6f44e70966abb0cb580766eeb9771b06d1c42"
+    },
+    {
+      "source": "D:\\专业技能\\参考资料\\黑马LangChain-LangGraph课程笔记\\04-飞书原始导出-2026-12-03\\解压原文\\第4节. Multi Agent\\图片和附件\\image 4.png",
+      "target": "D:\\专业技能\\learning-journey\\langchain-langgraph\\p3 Agent进阶\\41-42 MultiAgent\\42 婚礼策划Agent\\assets\\6b9e55e2f985b52d-image 4.png",
+      "sha256": "6b9e55e2f985b52d9d0247529a4eaa0168f8f36fc6560c6a5a391bedd5942309"
+    },
+    {
+      "source": "D:\\专业技能\\参考资料\\黑马LangChain-LangGraph课程笔记\\04-飞书原始导出-2026-12-03\\解压原文\\第1节 RAG Agent\\图片和附件\\image.png",
+      "target": "D:\\专业技能\\learning-journey\\langchain-langgraph\\p4 RAG\\43-45 认识RAG\\44 向量检索技术\\assets\\1ecb0153362cfdc6-image.png",
+      "sha256": "1ecb0153362cfdc63fa454d47f203b951e830067082925f94c032b5a28334825"
+    },
+    {
+      "source": "D:\\专业技能\\参考资料\\黑马LangChain-LangGraph课程笔记\\04-飞书原始导出-2026-12-03\\解压原文\\第1节 RAG Agent\\图片和附件\\image 2.png",
+      "target": "D:\\专业技能\\learning-journey\\langchain-langgraph\\p4 RAG\\43-45 认识RAG\\44 向量检索技术\\assets\\00d33612034627b9-image 2.png",
+      "sha256": "00d33612034627b9cc625079b57dc45eb12f54b7aa17d4399e2ba1597781749b"
+    },
+    {
+      "source": "D:\\专业技能\\参考资料\\黑马LangChain-LangGraph课程笔记\\04-飞书原始导出-2026-12-03\\解压原文\\第1节 RAG Agent\\图片和附件\\image 1.png",
+      "target": "D:\\专业技能\\learning-journey\\langchain-langgraph\\p4 RAG\\43-45 认识RAG\\44 向量检索技术\\assets\\b641deb7e860e416-image 1.png",
+      "sha256": "b641deb7e860e416aaf1d64f41c17795f53255bf37a03266f9e73b94cb822d90"
+    },
+    {
+      "source": "D:\\专业技能\\参考资料\\黑马LangChain-LangGraph课程笔记\\04-飞书原始导出-2026-12-03\\解压原文\\第1节 RAG Agent\\图片和附件\\image 3.png",
+      "target": "D:\\专业技能\\learning-journey\\langchain-langgraph\\p4 RAG\\46-48 文档加载器\\48 MinerU\\assets\\7cbc2cf377b39992-image 3.png",
+      "sha256": "7cbc2cf377b39992d1e85b6b9154c02e269eae09f3480e929eb8893f0940b90e"
+    },
+    {
+      "source": "D:\\专业技能\\参考资料\\黑马LangChain-LangGraph课程笔记\\04-飞书原始导出-2026-12-03\\解压原文\\第1节 RAG Agent\\图片和附件\\image 4.png",
+      "target": "D:\\专业技能\\learning-journey\\langchain-langgraph\\p4 RAG\\46-48 文档加载器\\48 MinerU\\assets\\46ac25a499d52942-image 4.png",
+      "sha256": "46ac25a499d5294227b39869d9a56e5d82ced20f4e5b82d53d38e7a2ebdef658"
+    },
+    {
+      "source": "D:\\专业技能\\参考资料\\黑马LangChain-LangGraph课程笔记\\04-飞书原始导出-2026-12-03\\解压原文\\第2节 Milvus向量库\\图片和附件\\image 25.png",
+      "target": "D:\\专业技能\\learning-journey\\langchain-langgraph\\p4 RAG\\60-69 Milvus\\60 认识Milvus并安装部署\\assets\\549d3fd387cf5dc8-image 25.png",
+      "sha256": "549d3fd387cf5dc8f0c379ead982490bedf410fa3eab2086a0d474b9a5efe1f2"
+    },
+    {
+      "source": "D:\\专业技能\\参考资料\\黑马LangChain-LangGraph课程笔记\\04-飞书原始导出-2026-12-03\\解压原文\\第2节 Milvus向量库\\图片和附件\\image 1.png",
+      "target": "D:\\专业技能\\learning-journey\\langchain-langgraph\\p4 RAG\\60-69 Milvus\\60 认识Milvus并安装部署\\assets\\017b7a7c861bb90d-image 1.png",
+      "sha256": "017b7a7c861bb90d4509f1c58a79887cd3a2a2ee95dc3e8f3944bcf50a2f0a3b"
+    },
+    {
+      "source": "D:\\专业技能\\参考资料\\黑马LangChain-LangGraph课程笔记\\04-飞书原始导出-2026-12-03\\解压原文\\第2节 Milvus向量库\\图片和附件\\image 16.png",
+      "target": "D:\\专业技能\\learning-journey\\langchain-langgraph\\p4 RAG\\60-69 Milvus\\60 认识Milvus并安装部署\\assets\\a2d3feca7ec1c8f3-image 16.png",
+      "sha256": "a2d3feca7ec1c8f386604783d719b1483a31513391ff70b39e8046cc600157d8"
+    },
+    {
+      "source": "D:\\专业技能\\参考资料\\黑马LangChain-LangGraph课程笔记\\04-飞书原始导出-2026-12-03\\解压原文\\第2节 Milvus向量库\\图片和附件\\image 26.png",
+      "target": "D:\\专业技能\\learning-journey\\langchain-langgraph\\p4 RAG\\60-69 Milvus\\60 认识Milvus并安装部署\\assets\\4837ab88184cb821-image 26.png",
+      "sha256": "4837ab88184cb82105e798b99d217b5941c4cb9d2398f66c4dc520bbf582049e"
+    },
+    {
+      "source": "D:\\专业技能\\参考资料\\黑马LangChain-LangGraph课程笔记\\04-飞书原始导出-2026-12-03\\解压原文\\第2节 Milvus向量库\\图片和附件\\image 19.png",
+      "target": "D:\\专业技能\\learning-journey\\langchain-langgraph\\p4 RAG\\60-69 Milvus\\60 认识Milvus并安装部署\\assets\\359042ee5df21568-image 19.png",
+      "sha256": "359042ee5df2156875af37086543ad54b9675365468e9aa0dd0cf624e7e98f84"
+    },
+    {
+      "source": "D:\\专业技能\\参考资料\\黑马LangChain-LangGraph课程笔记\\04-飞书原始导出-2026-12-03\\解压原文\\第2节 Milvus向量库\\图片和附件\\image 14.png",
+      "target": "D:\\专业技能\\learning-journey\\langchain-langgraph\\p4 RAG\\60-69 Milvus\\61 基本概念\\assets\\416edac73466209f-image 14.png",
+      "sha256": "416edac73466209ff04f59fa88ec8a7d12af35a83fa685cc2a739da924ec87bb"
+    },
+    {
+      "source": "D:\\专业技能\\参考资料\\黑马LangChain-LangGraph课程笔记\\04-飞书原始导出-2026-12-03\\解压原文\\第2节 Milvus向量库\\图片和附件\\image 7.png",
+      "target": "D:\\专业技能\\learning-journey\\langchain-langgraph\\p4 RAG\\60-69 Milvus\\61 基本概念\\assets\\9cf1bf2097686016-image 7.png",
+      "sha256": "9cf1bf20976860166bbfbac2a3e9f45f46206ffe387ea5861e7706b9d6ad1667"
+    },
+    {
+      "source": "D:\\专业技能\\参考资料\\黑马LangChain-LangGraph课程笔记\\04-飞书原始导出-2026-12-03\\解压原文\\第2节 Milvus向量库\\图片和附件\\image 20.png",
+      "target": "D:\\专业技能\\learning-journey\\langchain-langgraph\\p4 RAG\\60-69 Milvus\\64 Collection操作\\assets\\1450c502e008faf3-image 20.png",
+      "sha256": "1450c502e008faf3d10c5aa41ebf0f99fc706235ab7efbedff64fc3ef1379024"
+    },
+    {
+      "source": "D:\\专业技能\\参考资料\\黑马LangChain-LangGraph课程笔记\\04-飞书原始导出-2026-12-03\\解压原文\\第2节 Milvus向量库\\图片和附件\\image 22.png",
+      "target": "D:\\专业技能\\learning-journey\\langchain-langgraph\\p4 RAG\\60-69 Milvus\\64 Collection操作\\assets\\383c7f8ce3f7cc29-image 22.png",
+      "sha256": "383c7f8ce3f7cc29021991ea70972c8597ca3379d08ae2182df84fa422911961"
+    },
+    {
+      "source": "D:\\专业技能\\参考资料\\黑马LangChain-LangGraph课程笔记\\04-飞书原始导出-2026-12-03\\解压原文\\第2节 Milvus向量库\\图片和附件\\image 30.png",
+      "target": "D:\\专业技能\\learning-journey\\langchain-langgraph\\p4 RAG\\60-69 Milvus\\64 Collection操作\\assets\\fcbea6ac924487d0-image 30.png",
+      "sha256": "fcbea6ac924487d0fa7f297be4c9970beea7bbe560befa13c9fce86775afa6dd"
+    },
+    {
+      "source": "D:\\专业技能\\参考资料\\黑马LangChain-LangGraph课程笔记\\04-飞书原始导出-2026-12-03\\解压原文\\第2节 Milvus向量库\\图片和附件\\image 9.png",
+      "target": "D:\\专业技能\\learning-journey\\langchain-langgraph\\p4 RAG\\60-69 Milvus\\64 Collection操作\\assets\\425ba3d35a34a991-image 9.png",
+      "sha256": "425ba3d35a34a9917a87911a6b903304c1b059c351ed4ddc436fd8821edbebde"
+    },
+    {
+      "source": "D:\\专业技能\\参考资料\\黑马LangChain-LangGraph课程笔记\\04-飞书原始导出-2026-12-03\\解压原文\\第2节 Milvus向量库\\图片和附件\\image 33.png",
+      "target": "D:\\专业技能\\learning-journey\\langchain-langgraph\\p4 RAG\\60-69 Milvus\\64 Collection操作\\assets\\11738ac06c298748-image 33.png",
+      "sha256": "11738ac06c298748987e84cdeb54d39e6ffb84a9696a0502b13bb229398919be"
+    },
+    {
+      "source": "D:\\专业技能\\参考资料\\黑马LangChain-LangGraph课程笔记\\04-飞书原始导出-2026-12-03\\解压原文\\第2节 Milvus向量库\\图片和附件\\image 8.png",
+      "target": "D:\\专业技能\\learning-journey\\langchain-langgraph\\p4 RAG\\60-69 Milvus\\64 Collection操作\\assets\\01f88a0c019de2ef-image 8.png",
+      "sha256": "01f88a0c019de2ef4836c0a50eb056aba109499451b8de70884ed3e515aa221f"
+    },
+    {
+      "source": "D:\\专业技能\\参考资料\\黑马LangChain-LangGraph课程笔记\\04-飞书原始导出-2026-12-03\\解压原文\\第2节 Milvus向量库\\图片和附件\\image 3.png",
+      "target": "D:\\专业技能\\learning-journey\\langchain-langgraph\\p4 RAG\\60-69 Milvus\\64 Collection操作\\assets\\06717424a9566c53-image 3.png",
+      "sha256": "06717424a9566c53eb655dbc3252d2c4c718df4b211ed6c05df9d8df88d79049"
+    },
+    {
+      "source": "D:\\专业技能\\参考资料\\黑马LangChain-LangGraph课程笔记\\04-飞书原始导出-2026-12-03\\解压原文\\第2节 Milvus向量库\\图片和附件\\image 28.png",
+      "target": "D:\\专业技能\\learning-journey\\langchain-langgraph\\p4 RAG\\60-69 Milvus\\64 Collection操作\\assets\\537bdd3429e76816-image 28.png",
+      "sha256": "537bdd3429e76816adab0fdf6d66ac8b027307936f5e39815feb49c7c1541df4"
+    },
+    {
+      "source": "D:\\专业技能\\参考资料\\黑马LangChain-LangGraph课程笔记\\04-飞书原始导出-2026-12-03\\解压原文\\第2节 Milvus向量库\\图片和附件\\image.png",
+      "target": "D:\\专业技能\\learning-journey\\langchain-langgraph\\p4 RAG\\60-69 Milvus\\64 Collection操作\\assets\\3f10556ec2520239-image.png",
+      "sha256": "3f10556ec2520239708325507c1323ea6c33e811a810600f4887ea2cecceb163"
+    },
+    {
+      "source": "D:\\专业技能\\参考资料\\黑马LangChain-LangGraph课程笔记\\04-飞书原始导出-2026-12-03\\解压原文\\第2节 Milvus向量库\\图片和附件\\image 35.png",
+      "target": "D:\\专业技能\\learning-journey\\langchain-langgraph\\p4 RAG\\60-69 Milvus\\64 Collection操作\\assets\\0a06fbe814b7261b-image 35.png",
+      "sha256": "0a06fbe814b7261b0c18cba602d48750b18eebe1779e6b4083acbe85ab1a6511"
+    },
+    {
+      "source": "D:\\专业技能\\参考资料\\黑马LangChain-LangGraph课程笔记\\04-飞书原始导出-2026-12-03\\解压原文\\第2节 Milvus向量库\\图片和附件\\image 23.png",
+      "target": "D:\\专业技能\\learning-journey\\langchain-langgraph\\p4 RAG\\60-69 Milvus\\64 Collection操作\\assets\\ff254a5e2f4524bf-image 23.png",
+      "sha256": "ff254a5e2f4524bf8f02cf026da86fd66ec10cc02d1fdcdd7537a26f9aa718b1"
+    },
+    {
+      "source": "D:\\专业技能\\参考资料\\黑马LangChain-LangGraph课程笔记\\04-飞书原始导出-2026-12-03\\解压原文\\第2节 Milvus向量库\\图片和附件\\image 24.png",
+      "target": "D:\\专业技能\\learning-journey\\langchain-langgraph\\p4 RAG\\60-69 Milvus\\64 Collection操作\\assets\\20d37107e89f965e-image 24.png",
+      "sha256": "20d37107e89f965e7a868e581ea2fc33187d75b6d83806987ae6c21f50fe3eed"
+    },
+    {
+      "source": "D:\\专业技能\\参考资料\\黑马LangChain-LangGraph课程笔记\\04-飞书原始导出-2026-12-03\\解压原文\\第2节 Milvus向量库\\图片和附件\\image 31.png",
+      "target": "D:\\专业技能\\learning-journey\\langchain-langgraph\\p4 RAG\\60-69 Milvus\\64 Collection操作\\assets\\97121fcd6f4c8f8d-image 31.png",
+      "sha256": "97121fcd6f4c8f8db9a17efeb00dd7ad513d7aea606d655604164597aeecb65c"
+    },
+    {
+      "source": "D:\\专业技能\\参考资料\\黑马LangChain-LangGraph课程笔记\\04-飞书原始导出-2026-12-03\\解压原文\\第2节 Milvus向量库\\图片和附件\\image 17.png",
+      "target": "D:\\专业技能\\learning-journey\\langchain-langgraph\\p4 RAG\\60-69 Milvus\\64 Collection操作\\assets\\aca1963f62b760d4-image 17.png",
+      "sha256": "aca1963f62b760d4a1b4d013cc17abd983b07f729cc1e6a8934a3cae00b4c778"
+    },
+    {
+      "source": "D:\\专业技能\\参考资料\\黑马LangChain-LangGraph课程笔记\\04-飞书原始导出-2026-12-03\\解压原文\\第2节 Milvus向量库\\图片和附件\\image 11.png",
+      "target": "D:\\专业技能\\learning-journey\\langchain-langgraph\\p4 RAG\\60-69 Milvus\\64 Collection操作\\assets\\26514cfc5630890b-image 11.png",
+      "sha256": "26514cfc5630890bba2a55efecb6eb310f46bd858c9aa7423ebb93103065af3e"
+    },
+    {
+      "source": "D:\\专业技能\\参考资料\\黑马LangChain-LangGraph课程笔记\\04-飞书原始导出-2026-12-03\\解压原文\\第2节 Milvus向量库\\图片和附件\\image 10.png",
+      "target": "D:\\专业技能\\learning-journey\\langchain-langgraph\\p4 RAG\\60-69 Milvus\\64 Collection操作\\assets\\b06a3aa8edc44630-image 10.png",
+      "sha256": "b06a3aa8edc4463021988ec61699af07a7a018cac11f1e300964b37acb3f8af7"
+    },
+    {
+      "source": "D:\\专业技能\\参考资料\\黑马LangChain-LangGraph课程笔记\\04-飞书原始导出-2026-12-03\\解压原文\\第2节 Milvus向量库\\图片和附件\\image 32.png",
+      "target": "D:\\专业技能\\learning-journey\\langchain-langgraph\\p4 RAG\\60-69 Milvus\\64 Collection操作\\assets\\e28b328d1a447941-image 32.png",
+      "sha256": "e28b328d1a44794199df129881d8a9cccfce47209da566954b95e9f73025f1be"
+    },
+    {
+      "source": "D:\\专业技能\\参考资料\\黑马LangChain-LangGraph课程笔记\\04-飞书原始导出-2026-12-03\\解压原文\\第2节 Milvus向量库\\图片和附件\\image 15.png",
+      "target": "D:\\专业技能\\learning-journey\\langchain-langgraph\\p4 RAG\\60-69 Milvus\\65 Entity操作\\assets\\e7941495e81f8b68-image 15.png",
+      "sha256": "e7941495e81f8b68fa517647b082799a82d43052a9eca4dd3c7f00d75d8207b9"
+    },
+    {
+      "source": "D:\\专业技能\\参考资料\\黑马LangChain-LangGraph课程笔记\\04-飞书原始导出-2026-12-03\\解压原文\\第2节 Milvus向量库\\图片和附件\\image 13.png",
+      "target": "D:\\专业技能\\learning-journey\\langchain-langgraph\\p4 RAG\\60-69 Milvus\\65 Entity操作\\assets\\fc6fc093fbeed83f-image 13.png",
+      "sha256": "fc6fc093fbeed83f9e0b0e86c6970b6227bf61b7403e0c365033474d3aa033f7"
+    },
+    {
+      "source": "D:\\专业技能\\参考资料\\黑马LangChain-LangGraph课程笔记\\04-飞书原始导出-2026-12-03\\解压原文\\第2节 Milvus向量库\\图片和附件\\image 6.png",
+      "target": "D:\\专业技能\\learning-journey\\langchain-langgraph\\p4 RAG\\60-69 Milvus\\65 Entity操作\\assets\\db3173bb5cdfe5aa-image 6.png",
+      "sha256": "db3173bb5cdfe5aaf125fdefa55bd925aa87d9bcb7319466a59da9ae684d1aa7"
+    },
+    {
+      "source": "D:\\专业技能\\参考资料\\黑马LangChain-LangGraph课程笔记\\04-飞书原始导出-2026-12-03\\解压原文\\第2节 Milvus向量库\\图片和附件\\image 5.png",
+      "target": "D:\\专业技能\\learning-journey\\langchain-langgraph\\p4 RAG\\60-69 Milvus\\66 Search实现稠密和稀疏检索\\assets\\49c8ef9eb7abc1cf-image 5.png",
+      "sha256": "49c8ef9eb7abc1cf0361be5748e59322ae83475ccd01d4a1bb6d7386d174024e"
+    },
+    {
+      "source": "D:\\专业技能\\参考资料\\黑马LangChain-LangGraph课程笔记\\04-飞书原始导出-2026-12-03\\解压原文\\第2节 Milvus向量库\\图片和附件\\image 2.png",
+      "target": "D:\\专业技能\\learning-journey\\langchain-langgraph\\p4 RAG\\60-69 Milvus\\67 混合检索之加权融合策略\\assets\\554e86c8d49ed496-image 2.png",
+      "sha256": "554e86c8d49ed496bd64bc13e98d7214c22db52c163aa8ada9a76882cc3286f8"
+    },
+    {
+      "source": "D:\\专业技能\\参考资料\\黑马LangChain-LangGraph课程笔记\\04-飞书原始导出-2026-12-03\\解压原文\\第2节 Milvus向量库\\图片和附件\\image 29.png",
+      "target": "D:\\专业技能\\learning-journey\\langchain-langgraph\\p4 RAG\\60-69 Milvus\\67 混合检索之加权融合策略\\assets\\7bb7f1fbdeb10e6a-image 29.png",
+      "sha256": "7bb7f1fbdeb10e6a6595e4c29382729560dddb3500befc9aaf3820df539c1b87"
+    },
+    {
+      "source": "D:\\专业技能\\参考资料\\黑马LangChain-LangGraph课程笔记\\04-飞书原始导出-2026-12-03\\解压原文\\第2节 Milvus向量库\\图片和附件\\image 27.png",
+      "target": "D:\\专业技能\\learning-journey\\langchain-langgraph\\p4 RAG\\60-69 Milvus\\69 混合检索之Reranker模型\\assets\\5eb25565fb7e3273-image 27.png",
+      "sha256": "5eb25565fb7e3273c22061d438921bcfb6fc28f7832002bfb83caff5607cd27d"
+    },
+    {
+      "source": "D:\\专业技能\\参考资料\\黑马LangChain-LangGraph课程笔记\\04-飞书原始导出-2026-12-03\\解压原文\\第2节 Milvus向量库\\图片和附件\\image 21.png",
+      "target": "D:\\专业技能\\learning-journey\\langchain-langgraph\\p4 RAG\\60-69 Milvus\\69 混合检索之Reranker模型\\assets\\89d1e1b3a6ac0f56-image 21.png",
+      "sha256": "89d1e1b3a6ac0f5661f3a5832cfd4f7587485d2dedd29091ef2432472aba73dc"
+    },
+    {
+      "source": "D:\\专业技能\\参考资料\\黑马LangChain-LangGraph课程笔记\\04-飞书原始导出-2026-12-03\\解压原文\\第2节 Milvus向量库\\图片和附件\\image 18.png",
+      "target": "D:\\专业技能\\learning-journey\\langchain-langgraph\\p4 RAG\\60-69 Milvus\\69 混合检索之Reranker模型\\assets\\bb8e7862d1f26038-image 18.png",
+      "sha256": "bb8e7862d1f260381d4e27266215131c916c894de722e8083a6fc76f2d2d2e22"
+    },
+    {
+      "source": "D:\\专业技能\\参考资料\\黑马LangChain-LangGraph课程笔记\\04-飞书原始导出-2026-12-03\\解压原文\\第2节 Milvus向量库\\图片和附件\\image 4.png",
+      "target": "D:\\专业技能\\learning-journey\\langchain-langgraph\\p4 RAG\\60-69 Milvus\\69 混合检索之Reranker模型\\assets\\716693d8b1ac99af-image 4.png",
+      "sha256": "716693d8b1ac99af49f396975990d5fa05b870a718cde842fc61eb5d23751435"
+    },
+    {
+      "source": "D:\\专业技能\\参考资料\\黑马LangChain-LangGraph课程笔记\\04-飞书原始导出-2026-12-03\\解压原文\\第2节 Milvus向量库\\图片和附件\\image 34.png",
+      "target": "D:\\专业技能\\learning-journey\\langchain-langgraph\\p4 RAG\\60-69 Milvus\\69 混合检索之Reranker模型\\assets\\100fdc05539199a9-image 34.png",
+      "sha256": "100fdc05539199a92eaa8e9739dbc1b4e59abf7f69739bbd27622dfe0379f6f3"
+    },
+    {
+      "source": "D:\\专业技能\\参考资料\\黑马LangChain-LangGraph课程笔记\\04-飞书原始导出-2026-12-03\\解压原文\\第2节 Milvus向量库\\图片和附件\\image 12.png",
+      "target": "D:\\专业技能\\learning-journey\\langchain-langgraph\\p4 RAG\\60-69 Milvus\\69 混合检索之Reranker模型\\assets\\71b839351f45b350-image 12.png",
+      "sha256": "71b839351f45b350f6e3969a2c988e63943305dd8cdf2b1c6d7f6779669a33ed"
+    },
+    {
+      "source": "D:\\专业技能\\参考资料\\黑马LangChain-LangGraph课程笔记\\04-飞书原始导出-2026-12-03\\解压原文\\第1节. 基本概念和入门\\图片和附件\\image 3.png",
+      "target": "D:\\专业技能\\learning-journey\\langchain-langgraph\\p5 LangGraph\\73-78 基本概念\\76 Edge-普通边定义并行工作流\\assets\\a8d3c80423bdba86-image 3.png",
+      "sha256": "a8d3c80423bdba868fcb52e4eee4e4be1c6883684f4d1231f1614b63134c44bd"
+    },
+    {
+      "source": "D:\\专业技能\\参考资料\\黑马LangChain-LangGraph课程笔记\\04-飞书原始导出-2026-12-03\\解压原文\\第1节. 基本概念和入门\\图片和附件\\image 2.png",
+      "target": "D:\\专业技能\\learning-journey\\langchain-langgraph\\p5 LangGraph\\73-78 基本概念\\77 Edge-条件边\\assets\\0cbdcddb70bf7e73-image 2.png",
+      "sha256": "0cbdcddb70bf7e73fe99dcdb73bd63d7104c68863ce023969270124e8063dce4"
+    },
+    {
+      "source": "D:\\专业技能\\参考资料\\黑马LangChain-LangGraph课程笔记\\04-飞书原始导出-2026-12-03\\解压原文\\第1节. 基本概念和入门\\图片和附件\\image 1.png",
+      "target": "D:\\专业技能\\learning-journey\\langchain-langgraph\\p5 LangGraph\\73-78 基本概念\\78 Edge-Command实现路由节点\\assets\\0cbdcddb70bf7e73-image 1.png",
+      "sha256": "0cbdcddb70bf7e73fe99dcdb73bd63d7104c68863ce023969270124e8063dce4"
+    },
+    {
+      "source": "D:\\专业技能\\参考资料\\黑马LangChain-LangGraph课程笔记\\04-飞书原始导出-2026-12-03\\解压原文\\第1节. 基本概念和入门\\图片和附件\\image.png",
+      "target": "D:\\专业技能\\learning-journey\\langchain-langgraph\\p5 LangGraph\\79-82 Agent\\82 工具调用\\assets\\0cf9aa3678398ced-image.png",
+      "sha256": "0cf9aa3678398ced4128636c1924bbee3ab93f4c59e789eec66c378f45be62b9"
+    },
+    {
+      "source": "D:\\专业技能\\参考资料\\黑马LangChain-LangGraph课程笔记\\04-飞书原始导出-2026-12-03\\解压原文\\第2节. 常见WorkFlow\\图片和附件\\image 9.png",
+      "target": "D:\\专业技能\\learning-journey\\langchain-langgraph\\p5 LangGraph\\83-85 Workflow\\83 常见工作流介绍\\assets\\7bc13d4135c4826b-image 9.png",
+      "sha256": "7bc13d4135c4826b9919647e494bec8316afe1a60105796931e449915918b941"
+    },
+    {
+      "source": "D:\\专业技能\\参考资料\\黑马LangChain-LangGraph课程笔记\\04-飞书原始导出-2026-12-03\\解压原文\\第2节. 常见WorkFlow\\图片和附件\\image 4.png",
+      "target": "D:\\专业技能\\learning-journey\\langchain-langgraph\\p5 LangGraph\\83-85 Workflow\\83 常见工作流介绍\\assets\\4a3198262ce4d2c0-image 4.png",
+      "sha256": "4a3198262ce4d2c0a0eee1fbd8968b68dc78c2e00ae38e11c3025941dd0be055"
+    },
+    {
+      "source": "D:\\专业技能\\参考资料\\黑马LangChain-LangGraph课程笔记\\04-飞书原始导出-2026-12-03\\解压原文\\第2节. 常见WorkFlow\\图片和附件\\image 2.png",
+      "target": "D:\\专业技能\\learning-journey\\langchain-langgraph\\p5 LangGraph\\83-85 Workflow\\83 常见工作流介绍\\assets\\421055085316fc09-image 2.png",
+      "sha256": "421055085316fc099257dc0414acf516461acd1f0ddffd3c63fa4f39aeba51d6"
+    },
+    {
+      "source": "D:\\专业技能\\参考资料\\黑马LangChain-LangGraph课程笔记\\04-飞书原始导出-2026-12-03\\解压原文\\第2节. 常见WorkFlow\\图片和附件\\image 6.png",
+      "target": "D:\\专业技能\\learning-journey\\langchain-langgraph\\p5 LangGraph\\83-85 Workflow\\83 常见工作流介绍\\assets\\9d2bb5a30241a468-image 6.png",
+      "sha256": "9d2bb5a30241a46879d4894073f8398e8c949662a9e6c5f256e84f65a80ea21d"
+    },
+    {
+      "source": "D:\\专业技能\\参考资料\\黑马LangChain-LangGraph课程笔记\\04-飞书原始导出-2026-12-03\\解压原文\\第2节. 常见WorkFlow\\图片和附件\\image 7.png",
+      "target": "D:\\专业技能\\learning-journey\\langchain-langgraph\\p5 LangGraph\\83-85 Workflow\\84 路由模式\\assets\\76ee6921e1d102c3-image 7.png",
+      "sha256": "76ee6921e1d102c3b244750c552ebaf6d8f561441f552f5b5dee4fd2b3fee734"
+    },
+    {
+      "source": "D:\\专业技能\\参考资料\\黑马LangChain-LangGraph课程笔记\\04-飞书原始导出-2026-12-03\\解压原文\\第2节. 常见WorkFlow\\图片和附件\\image 3.png",
+      "target": "D:\\专业技能\\learning-journey\\langchain-langgraph\\p5 LangGraph\\83-85 Workflow\\84 路由模式\\assets\\527378e1fef61199-image 3.png",
+      "sha256": "527378e1fef61199944f58ef1e9ff01671099c1ef86893488e14341ef26f858e"
+    },
+    {
+      "source": "D:\\专业技能\\参考资料\\黑马LangChain-LangGraph课程笔记\\04-飞书原始导出-2026-12-03\\解压原文\\第2节. 常见WorkFlow\\图片和附件\\image 8.png",
+      "target": "D:\\专业技能\\learning-journey\\langchain-langgraph\\补充资料\\assets\\c2cec3303dc33d37-image 8.png",
+      "sha256": "c2cec3303dc33d3740839ee96b1acc77c644aaaeb4e4df7e9b51ff980cf9f6cc"
+    },
+    {
+      "source": "D:\\专业技能\\参考资料\\黑马LangChain-LangGraph课程笔记\\04-飞书原始导出-2026-12-03\\解压原文\\第2节. 常见WorkFlow\\图片和附件\\image 1.png",
+      "target": "D:\\专业技能\\learning-journey\\langchain-langgraph\\补充资料\\assets\\bd5196c3acc94893-image 1.png",
+      "sha256": "bd5196c3acc94893a1a3561ea7927219014cc942108b67df16c54d09cdc44587"
+    },
+    {
+      "source": "D:\\专业技能\\参考资料\\黑马LangChain-LangGraph课程笔记\\04-飞书原始导出-2026-12-03\\解压原文\\第2节. 常见WorkFlow\\图片和附件\\image.png",
+      "target": "D:\\专业技能\\learning-journey\\langchain-langgraph\\p5 LangGraph\\83-85 Workflow\\85 子图嵌套\\assets\\4418622d7944ed80-image.png",
+      "sha256": "4418622d7944ed80072544e2af00186277d36cc9fefc8567317228b1df282422"
+    },
+    {
+      "source": "D:\\专业技能\\参考资料\\黑马LangChain-LangGraph课程笔记\\04-飞书原始导出-2026-12-03\\解压原文\\第2节. 常见WorkFlow\\图片和附件\\image 5.png",
+      "target": "D:\\专业技能\\learning-journey\\langchain-langgraph\\p5 LangGraph\\83-85 Workflow\\85 子图嵌套\\assets\\4418622d7944ed80-image 5.png",
+      "sha256": "4418622d7944ed80072544e2af00186277d36cc9fefc8567317228b1df282422"
+    },
+    {
+      "source": "D:\\专业技能\\参考资料\\黑马LangChain-LangGraph课程笔记\\04-飞书原始导出-2026-12-03\\解压原文\\RAG查询优化\\图片和附件\\hybrid-rag-pipeline.png",
+      "target": "D:\\专业技能\\learning-journey\\langchain-langgraph\\补充资料\\assets\\62bc9a0fee460051-hybrid-rag-pipeline.png",
+      "sha256": "62bc9a0fee46005158c4d51eaaf7cf3250ab6751e012fcac45ff7426ccd601ae"
+    },
+    {
+      "source": "D:\\专业技能\\参考资料\\黑马LangChain-LangGraph课程笔记\\04-飞书原始导出-2026-12-03\\解压原文\\RAG查询优化\\图片和附件\\image.png",
+      "target": "D:\\专业技能\\learning-journey\\langchain-langgraph\\补充资料\\assets\\d6d71361682dce72-image.png",
+      "sha256": "d6d71361682dce72ece0e3cc9aeb18bb6ab5849e8d2e168183afaf80007305d4"
+    },
+    {
+      "source": "D:\\专业技能\\参考资料\\黑马LangChain-LangGraph课程笔记\\04-飞书原始导出-2026-12-03\\解压原文\\构建知识库（旧）\\图片和附件\\image.png",
+      "target": "D:\\专业技能\\learning-journey\\langchain-langgraph\\补充资料\\assets\\46ac25a499d52942-image.png",
+      "sha256": "46ac25a499d5294227b39869d9a56e5d82ced20f4e5b82d53d38e7a2ebdef658"
+    },
+    {
+      "source": "D:\\专业技能\\参考资料\\黑马LangChain-LangGraph课程笔记\\04-飞书原始导出-2026-12-03\\解压原文\\第3节. Think In LangGraph\\图片和附件\\image.png",
+      "target": "D:\\专业技能\\learning-journey\\langchain-langgraph\\补充资料\\assets\\8043495baea9bf3d-image.png",
+      "sha256": "8043495baea9bf3d2dde6dd4554b9ffa90292f4f048a4c5163fc25a1f4dcf3ef"
+    },
+    {
+      "source": "D:\\专业技能\\参考资料\\黑马LangChain-LangGraph课程笔记\\04-飞书原始导出-2026-12-03\\解压原文\\第4章. Agentic RAG\\图片和附件\\image.png",
+      "target": "D:\\专业技能\\learning-journey\\langchain-langgraph\\补充资料\\assets\\1ecb0153362cfdc6-image.png",
+      "sha256": "1ecb0153362cfdc63fa454d47f203b951e830067082925f94c032b5a28334825"
+    },
+    {
+      "source": "D:\\专业技能\\参考资料\\黑马LangChain-LangGraph课程笔记\\04-飞书原始导出-2026-12-03\\解压原文\\第4章. Agentic RAG\\图片和附件\\image 2.png",
+      "target": "D:\\专业技能\\learning-journey\\langchain-langgraph\\补充资料\\assets\\00d33612034627b9-image 2.png",
+      "sha256": "00d33612034627b9cc625079b57dc45eb12f54b7aa17d4399e2ba1597781749b"
+    },
+    {
+      "source": "D:\\专业技能\\参考资料\\黑马LangChain-LangGraph课程笔记\\04-飞书原始导出-2026-12-03\\解压原文\\第4章. Agentic RAG\\图片和附件\\image 1.png",
+      "target": "D:\\专业技能\\learning-journey\\langchain-langgraph\\补充资料\\assets\\b641deb7e860e416-image 1.png",
+      "sha256": "b641deb7e860e416aaf1d64f41c17795f53255bf37a03266f9e73b94cb822d90"
+    }
+  ],
+  "format_changes": [
+    {
+      "file": "D:\\专业技能\\learning-journey\\langchain-langgraph\\p1 AI通识与基础\\01-04 AI基础\\03 大语言模型\\03 大语言模型.md",
+      "kind": "修复导出的空链接地址",
+      "source": "第1章. AI通识与基础",
+      "url": "https://www.bilibili.com/video/BV1atCRYsE7x"
+    },
+    {
+      "file": "D:\\专业技能\\learning-journey\\langchain-langgraph\\p1 AI通识与基础\\01-04 AI基础\\03 大语言模型\\03 大语言模型.md",
+      "kind": "修复导出的空链接地址",
+      "source": "第1章. AI通识与基础",
+      "url": "https://www.youtube.com/watch?v=wjZofJX0v4M&t=1169s"
+    },
+    {
+      "file": "D:\\专业技能\\learning-journey\\langchain-langgraph\\p1 AI通识与基础\\05-08 大模型服务\\06 注册DeepSeek\\06 注册DeepSeek.md",
+      "kind": "修复导出的空链接地址",
+      "source": "第1章. AI通识与基础",
+      "url": "https://platform.deepseek.com/"
+    },
+    {
+      "file": "D:\\专业技能\\learning-journey\\langchain-langgraph\\p1 AI通识与基础\\05-08 大模型服务\\06 注册DeepSeek\\06 注册DeepSeek.md",
+      "kind": "修复导出的空链接地址",
+      "source": "第1章. AI通识与基础",
+      "url": "https://api-docs.deepseek.com/zh-cn/"
+    },
+    {
+      "file": "D:\\专业技能\\learning-journey\\langchain-langgraph\\p1 AI通识与基础\\05-08 大模型服务\\07 注册阿里云百炼\\07 注册阿里云百炼.md",
+      "kind": "修复导出的空链接地址",
+      "source": "第1章. AI通识与基础",
+      "url": "https://account.aliyun.com/"
+    },
+    {
+      "file": "D:\\专业技能\\learning-journey\\langchain-langgraph\\p1 AI通识与基础\\05-08 大模型服务\\07 注册阿里云百炼\\07 注册阿里云百炼.md",
+      "kind": "修复导出的空链接地址",
+      "source": "第1章. AI通识与基础",
+      "url": "https://bailian.console.aliyun.com/"
+    },
+    {
+      "file": "D:\\专业技能\\learning-journey\\langchain-langgraph\\p1 AI通识与基础\\05-08 大模型服务\\08 Ollama\\08 Ollama.md",
+      "kind": "修复导出的空链接地址",
+      "source": "第1章. AI通识与基础",
+      "url": "https://ollama.com/"
+    },
+    {
+      "file": "D:\\专业技能\\learning-journey\\langchain-langgraph\\p1 AI通识与基础\\05-08 大模型服务\\08 Ollama\\08 Ollama.md",
+      "kind": "修复导出的空链接地址",
+      "source": "第1章. AI通识与基础",
+      "url": "https://ollama.com/search"
+    },
+    {
+      "file": "D:\\专业技能\\learning-journey\\langchain-langgraph\\p1 AI通识与基础\\09-12 大模型API\\10 会话记忆\\10 会话记忆.md",
+      "kind": "修复导出的空链接地址",
+      "source": "第1章. AI通识与基础",
+      "url": "https://api-docs.deepseek.com/zh-cn/guides/multi_round_chat"
+    },
+    {
+      "file": "D:\\专业技能\\learning-journey\\langchain-langgraph\\p1 AI通识与基础\\09-12 大模型API\\11 开发环境\\11 开发环境.md",
+      "kind": "修复导出的空链接地址",
+      "source": "第1章. AI通识与基础",
+      "url": "https://docs.astral.sh/uv/"
+    },
+    {
+      "file": "D:\\专业技能\\learning-journey\\langchain-langgraph\\p1 AI通识与基础\\09-12 大模型API\\11 开发环境\\11 开发环境.md",
+      "kind": "修复导出的空链接地址",
+      "source": "第1章. AI通识与基础",
+      "url": "https://uv.doczh.com/"
+    },
+    {
+      "file": "D:\\专业技能\\learning-journey\\langchain-langgraph\\p1 AI通识与基础\\09-12 大模型API\\11 开发环境\\11 开发环境.md",
+      "kind": "修复导出的空链接地址",
+      "source": "第1章. AI通识与基础",
+      "url": "https://uv.doczh.com/getting-started/installation/"
+    },
+    {
+      "file": "D:\\专业技能\\learning-journey\\langchain-langgraph\\p1 AI通识与基础\\09-12 大模型API\\11 开发环境\\11 开发环境.md",
+      "kind": "修复导出的空链接地址",
+      "source": "第1章. AI通识与基础",
+      "url": "https://www.bilibili.com/video/BV1Stwfe1E7s/?spm_id_from=333.1387.search.video_card.click"
+    },
+    {
+      "file": "D:\\专业技能\\learning-journey\\langchain-langgraph\\p1 AI通识与基础\\09-12 大模型API\\12 编程调用大模型\\12 编程调用大模型.md",
+      "kind": "修复导出的空链接地址",
+      "source": "第1章. AI通识与基础",
+      "url": "https://api-docs.deepseek.com/zh-cn/"
+    },
+    {
+      "file": "D:\\专业技能\\learning-journey\\langchain-langgraph\\p2 LangChain入门\\13-20 基础与工具\\13 认识LangChain\\13 认识LangChain.md",
+      "kind": "修复导出的空链接地址",
+      "source": "第1节. LangChain核心组件",
+      "url": "https://www.langchain.com/"
+    },
+    {
+      "file": "D:\\专业技能\\learning-journey\\langchain-langgraph\\p2 LangChain入门\\13-20 基础与工具\\13 认识LangChain\\13 认识LangChain.md",
+      "kind": "修复导出的空链接地址",
+      "source": "第1节. LangChain核心组件",
+      "url": "https://docs.langchain.com/"
+    },
+    {
+      "file": "D:\\专业技能\\learning-journey\\langchain-langgraph\\p2 LangChain入门\\13-20 基础与工具\\20 预定义工具Tavily\\20 预定义工具Tavily.md",
+      "kind": "修复导出的空链接地址",
+      "source": "第1节. LangChain核心组件",
+      "url": "https://docs.langchain.com/oss/python/integrations/tools"
+    },
+    {
+      "file": "D:\\专业技能\\learning-journey\\langchain-langgraph\\p2 LangChain入门\\13-20 基础与工具\\20 预定义工具Tavily\\20 预定义工具Tavily.md",
+      "kind": "修复导出的空链接地址",
+      "source": "第1节. LangChain核心组件",
+      "url": "https://www.tavily.com/"
+    },
+    {
+      "file": "D:\\专业技能\\learning-journey\\langchain-langgraph\\p2 LangChain入门\\13-20 基础与工具\\20 预定义工具Tavily\\20 预定义工具Tavily.md",
+      "kind": "修复导出的空链接地址",
+      "source": "第1节. LangChain核心组件",
+      "url": "https://docs.langchain.com/oss/python/integrations/tools/tavily_search"
+    },
+    {
+      "file": "D:\\专业技能\\learning-journey\\langchain-langgraph\\p2 LangChain入门\\21-23 记忆管理\\23 记忆管理策略\\23 记忆管理策略.md",
+      "kind": "修复导出的空链接地址",
+      "source": "第1节. LangChain核心组件",
+      "url": "https://docs.langchain.com/oss/python/langchain/short-term-memory#common-patterns"
+    },
+    {
+      "file": "D:\\专业技能\\learning-journey\\langchain-langgraph\\p2 LangChain入门\\21-23 记忆管理\\23 记忆管理策略\\23 记忆管理策略.md",
+      "kind": "修复导出的空链接地址",
+      "source": "第1节. LangChain核心组件",
+      "url": "https://docs.langchain.com/oss/python/langchain/short-term-memory#trim-messages"
+    },
+    {
+      "file": "D:\\专业技能\\learning-journey\\langchain-langgraph\\p2 LangChain入门\\21-23 记忆管理\\23 记忆管理策略\\23 记忆管理策略.md",
+      "kind": "修复导出的空链接地址",
+      "source": "第1节. LangChain核心组件",
+      "url": "https://docs.langchain.com/oss/python/langchain/short-term-memory#delete-messages"
+    },
+    {
+      "file": "D:\\专业技能\\learning-journey\\langchain-langgraph\\p2 LangChain入门\\24-27 AI私厨实战\\25 对接LangSmith\\25 对接LangSmith.md",
+      "kind": "修复导出的空链接地址",
+      "source": "第2节. Agent入门实战（AI私厨）",
+      "url": "https://smith.langchain.com/"
+    },
+    {
+      "file": "D:\\专业技能\\learning-journey\\langchain-langgraph\\p2 LangChain入门\\24-27 AI私厨实战\\25 对接LangSmith\\25 对接LangSmith.md",
+      "kind": "修复导出的空链接地址",
+      "source": "第2节. Agent入门实战（AI私厨）",
+      "url": "https://docs.langchain.com/langsmith/deploy-with-control-plane#step-2-build-docker-image"
+    },
+    {
+      "file": "D:\\专业技能\\learning-journey\\langchain-langgraph\\p2 LangChain入门\\24-27 AI私厨实战\\26 搭建服务端并对接OSS\\26 搭建服务端并对接OSS.md",
+      "kind": "修复导出的空链接地址",
+      "source": "第2节. Agent入门实战（AI私厨）",
+      "url": "https://oss.console.aliyun.com/overview"
+    },
+    {
+      "kind": "嵌套代码围栏改为四反引号",
+      "source": "第1节. Runtime",
+      "line": 769
+    },
+    {
+      "kind": "嵌套代码围栏改为四反引号",
+      "source": "第1节. Runtime",
+      "line": 930
+    },
+    {
+      "file": "D:\\专业技能\\learning-journey\\langchain-langgraph\\p3 Agent进阶\\32-37 Middleware\\33 预定义Middleware\\33 预定义Middleware.md",
+      "kind": "修复导出的空链接地址",
+      "source": "第2节. Middleware",
+      "url": "https://docs.langchain.com/oss/python/langchain/middleware/built-in"
+    },
+    {
+      "file": "D:\\专业技能\\learning-journey\\langchain-langgraph\\p3 Agent进阶\\38-40 MCP\\39 连接MCPServer\\39 连接MCPServer.md",
+      "kind": "修复导出的空链接地址",
+      "source": "第3节. MCP",
+      "url": "https://mcp.so/zh/"
+    },
+    {
+      "file": "D:\\专业技能\\learning-journey\\langchain-langgraph\\p3 Agent进阶\\38-40 MCP\\39 连接MCPServer\\39 连接MCPServer.md",
+      "kind": "修复导出的空链接地址",
+      "source": "第3节. MCP",
+      "url": "https://modelscope.cn/mcp"
+    },
+    {
+      "file": "D:\\专业技能\\learning-journey\\langchain-langgraph\\p3 Agent进阶\\38-40 MCP\\39 连接MCPServer\\39 连接MCPServer.md",
+      "kind": "修复导出的空链接地址",
+      "source": "第3节. MCP",
+      "url": "https://mcp.so/zh/server/time/modelcontextprotocol"
+    },
+    {
+      "file": "D:\\专业技能\\learning-journey\\langchain-langgraph\\p3 Agent进阶\\38-40 MCP\\39 连接MCPServer\\39 连接MCPServer.md",
+      "kind": "修复导出的空链接地址",
+      "source": "第3节. MCP",
+      "url": "https://mcp.so/zh/server/kiwi-travel-mcp/Vytautas%20Dargis"
+    },
+    {
+      "file": "D:\\专业技能\\learning-journey\\langchain-langgraph\\p4 RAG\\43-45 认识RAG\\44 向量检索技术\\44 向量检索技术.md",
+      "kind": "修复导出的空链接地址",
+      "source": "第1节 RAG Agent",
+      "url": "https://www.bilibili.com/video/BV178w1z7EHQ/?p=4&share_source=copy_web&vd_source=852a7cd7a68e9348360777cc48463710"
+    },
+    {
+      "file": "D:\\专业技能\\learning-journey\\langchain-langgraph\\p4 RAG\\43-45 认识RAG\\44 向量检索技术\\44 向量检索技术.md",
+      "kind": "修复导出的空链接地址",
+      "source": "第1节 RAG Agent",
+      "url": "https://bailian.console.aliyun.com/cn-beijing?tab=doc#/doc/?type=model&url=2842587"
+    },
+    {
+      "file": "D:\\专业技能\\learning-journey\\langchain-langgraph\\p4 RAG\\43-45 认识RAG\\44 向量检索技术\\44 向量检索技术.md",
+      "kind": "修复导出的空链接地址",
+      "source": "第1节 RAG Agent",
+      "url": "https://docs.langchain.com/oss/python/integrations/vectorstores"
+    },
+    {
+      "file": "D:\\专业技能\\learning-journey\\langchain-langgraph\\p4 RAG\\46-48 文档加载器\\48 MinerU\\48 MinerU.md",
+      "kind": "修复导出的空链接地址",
+      "source": "第1节 RAG Agent",
+      "url": "https://mineru.net/"
+    },
+    {
+      "file": "D:\\专业技能\\learning-journey\\langchain-langgraph\\补充资料\\构建知识库（旧）.md",
+      "kind": "修复导出的空链接地址",
+      "source": "构建知识库（旧）",
+      "url": "https://mineru.net/"
+    },
+    {
+      "file": "D:\\专业技能\\learning-journey\\langchain-langgraph\\补充资料\\第4章. Agentic RAG.md",
+      "kind": "修复导出的空链接地址",
+      "source": "第4章. Agentic RAG",
+      "url": "https://bailian.console.aliyun.com/cn-beijing?tab=doc#/doc/?type=model&url=2842587"
+    },
+    {
+      "file": "D:\\专业技能\\learning-journey\\langchain-langgraph\\补充资料\\第4章. Agentic RAG.md",
+      "kind": "修复导出的空链接地址",
+      "source": "第4章. Agentic RAG",
+      "url": "https://docs.langchain.com/oss/python/integrations/vectorstores"
+    }
+  ],
+  "issues": [],
+  "validation": {
+    "source_line_coverage": "20份文档所有行恰好分配一次",
+    "broken_local_links": [],
+    "invalid_images": [],
+    "distinct_local_images": 178,
+    "rendered_code_blocks": 474,
+    "html_reading_files": 95,
+    "empty_lessons_unchanged": true,
+    "source_blocks_compared": 96,
+    "all_extracted_files_match_zip_bytes": true,
+    "all_download_copies_match_sha256": true,
+    "output_sha256_checked": true
+  },
+  "entry_points": [
+    "D:\\专业技能\\learning-journey\\langchain-langgraph\\README.md",
+    "D:\\专业技能\\learning-journey\\langchain-langgraph\\飞书资料导入索引.md"
+  ]
+}

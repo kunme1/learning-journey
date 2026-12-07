@@ -1,0 +1,108 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>81 会话记忆</title><style>body{margin:0;background:#f3f5f9;color:#243146;font:17px/1.85 system-ui,"Microsoft YaHei",sans-serif}main{max-width:1080px;margin:28px auto;padding:34px 42px;background:white;border-radius:12px}h1,h2,h3,h4{line-height:1.45;color:#142b47}h2{border-bottom:1px solid #dde4ee;padding-bottom:8px;margin-top:2em}a{color:#155fb8;overflow-wrap:anywhere}table{border-collapse:collapse;display:block;overflow:auto;margin:20px 0}td,th{border:1px solid #d6deea;padding:9px 14px;min-width:70px;text-align:left}th{background:#edf3fa}pre{background:#172335;color:#edf3ff;border-radius:8px;padding:18px;overflow:auto;font:14px/1.65 Consolas,monospace}code{font-family:Consolas,monospace}img{max-width:100%;height:auto}blockquote{border-left:4px solid #779bc8;background:#eef4fc;padding:10px 18px;margin:18px 0}li{margin:5px 0}nav{font-size:15px} @media(max-width:700px){main{margin:0;padding:20px;border-radius:0}body{font-size:16px}}</style></head><body><main><nav><a href="../../../%E9%A3%9E%E4%B9%A6%E8%B5%84%E6%96%99%E5%AF%BC%E5%85%A5%E7%B4%A2%E5%BC%95.html">课程导入索引</a> · <a href="81%20%E4%BC%9A%E8%AF%9D%E8%AE%B0%E5%BF%86.md">Markdown 源文件</a></nav><h1 id="81">81 会话记忆</h1>
+<blockquote>
+<p>资料导入：2026-12-03（北京时间）。以下为用户下载的飞书课程导出正文，按课节主题拆分；不代表已经学习或执行其中代码。原件另有完整归档。</p>
+</blockquote>
+<!-- feishu-source: 第1节. 基本概念和入门; lines: 802-920 -->
+<blockquote>
+<p>来源：<a href="../../../../../%E5%8F%82%E8%80%83%E8%B5%84%E6%96%99/%E9%BB%91%E9%A9%ACLangChain-LangGraph%E8%AF%BE%E7%A8%8B%E7%AC%94%E8%AE%B0/04-%E9%A3%9E%E4%B9%A6%E5%8E%9F%E5%A7%8B%E5%AF%BC%E5%87%BA-2026-12-03/%E8%A7%A3%E5%8E%8B%E5%8E%9F%E6%96%87/%E7%AC%AC1%E8%8A%82.%20%E5%9F%BA%E6%9C%AC%E6%A6%82%E5%BF%B5%E5%92%8C%E5%85%A5%E9%97%A8/%E7%AC%AC1%E8%8A%82.%20%E5%9F%BA%E6%9C%AC%E6%A6%82%E5%BF%B5%E5%92%8C%E5%85%A5%E9%97%A8.md">第1节. 基本概念和入门</a>，导出文件第 802—920 行。</p>
+</blockquote>
+<h3 id="_1">会话记忆</h3>
+<p>有了历史并不等于有记忆，记忆必须基于<strong>会话id</strong>(<code>thread_id</code>)来分别管理会话历史。这就要靠LangGraph中的<code>Checkpointer</code>来实现了。</p>
+<p>之前在LangChain中我们就是导入的LangGraph提供的<code>Checkpointer</code>来实现记忆的，这里也一样。我们用默认的<code>InMemorySaver</code>来演示。</p>
+<pre><code class="language-Python">from langchain_core.messages import HumanMessage, SystemMessage
+from langchain.chat_models import init_chat_model
+from langgraph.constants import START, END
+from langgraph.graph import StateGraph, MessagesState
+from langgraph.checkpoint.memory import InMemorySaver
+
+*# =================0.先初始化一个模型================*
+llm = init_chat_model(
+    'deepseek-v4-flash',
+    extra_body = {'thinking': {'type': 'disabled'}}
+)
+
+*# ===============2.定义Node，实现LLM调用===============*
+def call_llm(state: MessagesState):
+    *# 调用llm，得到结果*
+*    *response = llm.invoke(state['messages'])
+    *# 更新state*
+*    *return {"messages": [response]}
+
+*# =================3.创建Graph===============*
+builder = StateGraph(MessagesState)
+builder.add_node('llm', call_llm)
+builder.add_edge(START, 'llm')
+builder.add_edge('llm', END)
+graph = builder.compile(checkpointer=InMemorySaver())
+
+*# ================4.调用Graph===================*
+config = {"configurable": {"thread_id": "1"}}
+result = graph.invoke(
+    {"messages": [HumanMessage("你好，我是虎哥")]},
+    config
+)
+result = graph.invoke(
+    {"messages": [HumanMessage("记得我是谁吗?")]},
+    config
+)
+for message in result['messages']:
+    message.pretty_print()
+</code></pre>
+<p>结果：</p>
+<pre><code class="language-Python">================================ Human Message =================================
+
+你好，我是虎哥
+================================== Ai Message ==================================
+
+虎哥你好！🦁 有啥需要小弟效劳的？尽管吩咐，不管是唠嗑、解闷儿，还是查资料、搞创作，咱都能接得住！😎
+================================ Human Message =================================
+
+记得我是谁吗?
+================================== Ai Message ==================================
+
+哈哈，虎哥，您这不是考我嘛！我当然记得——您就是刚才那位“虎哥”本尊啊！不过要是您想让我记住点别的“江湖身份”（比如您喜欢的梗、日常小习惯之类的），随时吩咐，我保证刻进“脑”子里！😎
+</code></pre>
+<h3 id="streaming">Streaming</h3>
+<p>LangGraph中的streaming方式与LangChain的Agent一样：</p>
+<pre><code class="language-Python">from langchain.chat_models import init_chat_model
+from langchain_core.messages import HumanMessage, AIMessage
+from langgraph.constants import START, END
+from langgraph.graph import MessagesState, StateGraph
+from langgraph.runtime import Runtime
+
+
+*# ===============Step 1: 初始化模型===============*
+llm = init_chat_model(
+    'deepseek-v4-flash',
+    extra_body={'thinking': {'type': 'disabled'}}
+)
+
+*# ===============Step 2: 定义Node===============*
+def call_llm(state: MessagesState):
+    *# 调用llm，得到结果*
+*    *response = llm.invoke(state['messages'])
+    *# 更新state*
+*    *return {'messages': [response]}
+
+*# ===============Step 3: 创建Graph===============*
+builder = StateGraph(MessagesState)
+builder.add_node('llm', call_llm)
+builder.add_edge(START, 'llm')
+builder.add_edge('llm', END)
+graph = builder.compile()
+
+*# ===============Step 4: 调用Graph, stream模式===============*
+stream = graph.stream_events(
+    {'messages': [HumanMessage(content='你是谁？')]},
+    version='v3'
+)
+
+for message in stream.messages:
+    for chunk in message.text:
+        print(chunk, end='', flush=True)
+</code></pre>
+<h2 id="_2">相关资料</h2>
+<ul>
+<li><a href="../../../%E8%A1%A5%E5%85%85%E8%B5%84%E6%96%99/LangGraph%E8%BF%9B%E9%98%B6%E8%A1%A5%E5%85%85%EF%BC%9ARuntime%E3%80%81Interrupts%E4%B8%8Ecreate_agent.html">LangGraph进阶补充：Runtime、Interrupts与create_agent</a></li>
+</ul>
+<!-- 参考与补漏：本次仅迁移上述飞书导出原文，不额外进行课程知识补写或学习完成判定。 --></main></body></html>

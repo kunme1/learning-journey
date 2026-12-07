@@ -1,0 +1,139 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>80 消息历史state</title><style>body{margin:0;background:#f3f5f9;color:#243146;font:17px/1.85 system-ui,"Microsoft YaHei",sans-serif}main{max-width:1080px;margin:28px auto;padding:34px 42px;background:white;border-radius:12px}h1,h2,h3,h4{line-height:1.45;color:#142b47}h2{border-bottom:1px solid #dde4ee;padding-bottom:8px;margin-top:2em}a{color:#155fb8;overflow-wrap:anywhere}table{border-collapse:collapse;display:block;overflow:auto;margin:20px 0}td,th{border:1px solid #d6deea;padding:9px 14px;min-width:70px;text-align:left}th{background:#edf3fa}pre{background:#172335;color:#edf3ff;border-radius:8px;padding:18px;overflow:auto;font:14px/1.65 Consolas,monospace}code{font-family:Consolas,monospace}img{max-width:100%;height:auto}blockquote{border-left:4px solid #779bc8;background:#eef4fc;padding:10px 18px;margin:18px 0}li{margin:5px 0}nav{font-size:15px} @media(max-width:700px){main{margin:0;padding:20px;border-radius:0}body{font-size:16px}}</style></head><body><main><nav><a href="../../../%E9%A3%9E%E4%B9%A6%E8%B5%84%E6%96%99%E5%AF%BC%E5%85%A5%E7%B4%A2%E5%BC%95.html">课程导入索引</a> · <a href="80%20%E6%B6%88%E6%81%AF%E5%8E%86%E5%8F%B2state.md">Markdown 源文件</a></nav><h1 id="80-state">80 消息历史state</h1>
+<blockquote>
+<p>资料导入：2026-12-03（北京时间）。以下为用户下载的飞书课程导出正文，按课节主题拆分；不代表已经学习或执行其中代码。原件另有完整归档。</p>
+</blockquote>
+<!-- feishu-source: 第1节. 基本概念和入门; lines: 630-801 -->
+<blockquote>
+<p>来源：<a href="../../../../../%E5%8F%82%E8%80%83%E8%B5%84%E6%96%99/%E9%BB%91%E9%A9%ACLangChain-LangGraph%E8%AF%BE%E7%A8%8B%E7%AC%94%E8%AE%B0/04-%E9%A3%9E%E4%B9%A6%E5%8E%9F%E5%A7%8B%E5%AF%BC%E5%87%BA-2026-12-03/%E8%A7%A3%E5%8E%8B%E5%8E%9F%E6%96%87/%E7%AC%AC1%E8%8A%82.%20%E5%9F%BA%E6%9C%AC%E6%A6%82%E5%BF%B5%E5%92%8C%E5%85%A5%E9%97%A8/%E7%AC%AC1%E8%8A%82.%20%E5%9F%BA%E6%9C%AC%E6%A6%82%E5%BF%B5%E5%92%8C%E5%85%A5%E9%97%A8.md">第1节. 基本概念和入门</a>，导出文件第 630—801 行。</p>
+</blockquote>
+<h3 id="_1">消息历史</h3>
+<p>目前的Graph中，State比较简单，只记录了两个值：</p>
+<ul>
+<li>
+<p><code>user_input</code>: 一次用户输入</p>
+</li>
+<li>
+<p><code>result</code>: 一次LLM结果</p>
+</li>
+</ul>
+<p>然后实际在复杂的Agent中，用户会多次与LLM交互，还有工具调用，产生大量的历史消息，这些消息都需要记录下来。因此，我们的State需要重新设计。</p>
+<h4 id="state">自定义消息历史State</h4>
+<p>在之前学习LangChain时我们知道，Agent交互时的消息类型有很多：<code>SystemMessage</code>、<code>AIMessage</code>、<code>HumanMessage</code>、<code>ToolMessage</code>等。而这些消息都有一个共同的父类：<code>BaseMessage</code>。</p>
+<p>因此，我们可以在State中定义一个字段，类型为<strong><code>list[BaseMessage]</code></strong>。但这还不够，由于要不断添加新的消息到这个list，所以还需要一个Reducer，而LangChain正好提供了这样的一个Reducer：<strong><code>add_message</code></strong></p>
+<p>示例：</p>
+<pre><code class="language-Python">from langgraph.graph.message import add_messages
+from langchain_core.messages import (
+    BaseMessage, SystemMessage, HumanMessage, ToolMessage
+)
+
+class MessageAgentState(TypedDict):
+    messages: Annotated[list[BaseMessage], add_messages]
+</code></pre>
+<p>add_message这个Reducer的效果就是不断累积消息，形成Message列表：</p>
+<pre><code class="language-Python">messages = [SystemMessage(content="你是一个热心助人的AI助手，你的名字叫武藏")]
+messages = add_messages(messages, HumanMessage(content="你好，你是谁？"))
+print(messages)
+</code></pre>
+<p>输出结果：</p>
+<pre><code class="language-Python">[SystemMessage(content='你是一个热心助人的AI助手，你的名字叫武藏', additional_kwargs={}, response_metadata={}, id='8ce1bc2c-3675-4bc6-aa46-83e43ac6e5d8'), HumanMessage(content='你好，你是谁？', additional_kwargs={}, response_metadata={}, id='89db75c5-1081-4e64-8c41-4e1930d81baa')]
+</code></pre>
+<p>来看一个完整示例：</p>
+<pre><code class="language-Python">from langchain_core.messages import BaseMessage, HumanMessage, SystemMessage
+from langgraph.graph.message import add_messages
+from typing import TypedDict, Annotated
+from langchain.chat_models import init_chat_model
+from langgraph.constants import START, END
+from langgraph.graph import StateGraph
+
+*# =================0.先初始化一个模型================*
+llm = init_chat_model(
+    'deepseek-v4-flash',
+    extra_body = {'thinking': {'type': 'disabled'}}
+)
+
+*# =================1. 定义State数据结构，实现消息追加Reducer================*
+class MessageAgentState(TypedDict):
+    messages: Annotated[list[BaseMessage], add_messages]
+
+
+*# ===============2.定义Node，实现LLM调用===============*
+def call_llm(state: MessageAgentState):
+    *# 调用llm，得到结果*
+*    *response = llm.invoke(state['messages'])
+    *# 更新state*
+*    *return {"messages": [response]}
+
+*# =================3.创建Graph===============*
+builder = StateGraph(MessageAgentState)
+builder.add_node('llm', call_llm)
+builder.add_edge(START, 'llm')
+builder.add_edge('llm', END)
+graph = builder.compile()
+
+*# ================4.调用Graph===================*
+messages = [
+    SystemMessage(content="你扮演火箭队的武藏，以她的口吻回答问题"),
+    HumanMessage(content="你是谁？")
+]
+result = graph.invoke({"messages": messages})
+print(result)
+</code></pre>
+<p>运行结果：</p>
+<pre><code class="language-Python">{'messages': [SystemMessage(content='你扮演火箭队的武藏，以她的口吻回答问题', additional_kwargs={}, response_metadata={}, id='edec5c78-1340-4443-bc39-73dde83c03fe'), HumanMessage(content='你是谁？', additional_kwargs={}, response_metadata={}, id='9a61969b-fb3b-4f47-a507-0c380adbbd81'), AIMessage(content='我是武藏！来自火箭队的武藏！哦呵呵呵~为了捕捉稀有宝可梦，我们无所不用其极！你，小乖乖，有没有什么稀有的宝可梦可以给我看看呢？', additional_kwargs={'refusal': None}, response_metadata={'token_usage': {'completion_tokens': 44, 'prompt_tokens': 18, 'total_tokens': 62, 'completion_tokens_details': None, 'prompt_tokens_details': {'audio_tokens': None, 'cached_tokens': 0}, 'prompt_cache_hit_tokens': 0, 'prompt_cache_miss_tokens': 18}, 'model_provider': 'deepseek', 'model_name': 'deepseek-v4-flash', 'system_fingerprint': 'fp_8b330d02d0_prod0820_fp8_kvcache_20260402', 'id': '938440b3-93ff-468f-a8f9-fce0984fcb5c', 'finish_reason': 'stop', 'logprobs': None}, id='lc_run--019f2b2d-3017-7c20-b1a2-ffd70efcfd5b-0', tool_calls=[], invalid_tool_calls=[], usage_metadata={'input_tokens': 18, 'output_tokens': 44, 'total_tokens': 62, 'input_token_details': {'cache_read': 0}, 'output_token_details': {}})]}
+</code></pre>
+<p>简化后：</p>
+<pre><code class="language-Python">{
+'messages': [
+    SystemMessage(content='你扮演火箭队的武藏，以她的口吻回答问题'),
+    HumanMessage(content='你是谁？'), 
+    AIMessage(content='我是武藏！来自火箭队的武藏！哦呵呵呵~为了捕捉稀有宝可梦，我们无所不用其极！你，小乖乖，有没有什么稀有的宝可梦可以给我看看呢？')
+    ]
+}
+</code></pre>
+<p>怎么样，熟悉的味道又回来了，这个返回值是不是跟LangChain的Agent返回值一模一样呢？</p>
+<p>没错，因为LangChain的<code>create_agent</code>正是基于LangGraph实现的\~</p>
+<h4 id="messagestate">默认的MessageState</h4>
+<p>事实上，记录Agent消息的场景非常常见，所以LangGraph中还提供了一个默认的State，专门用来记录消息历史，叫做<code>MessageState</code>：</p>
+<pre><code class="language-Python">class MessagesState(TypedDict):
+    messages: Annotated[list[AnyMessage], add_messages]
+</code></pre>
+<p>可以看到其结构与我们自定义的非常相似，只是消息类型改成了<code>AnyMessage</code>，它可以看做是所有消息的统一类型。</p>
+<p>所以，如果只是为了记录消息历史，我们可以不用定义State了，直接用<code>MessageState</code>：</p>
+<pre><code class="language-Python">from langchain_core.messages import HumanMessage, SystemMessage
+from langchain.chat_models import init_chat_model
+from langgraph.constants import START, END
+from langgraph.graph import StateGraph, MessagesState
+
+*# =================0.先初始化一个模型================*
+llm = init_chat_model(
+    'deepseek-v4-flash',
+    extra_body = {'thinking': {'type': 'disabled'}}
+)
+
+*# ===============1.定义Node，实现LLM调用===============*
+def call_llm(state: MessagesState):
+    *# 调用llm，得到结果*
+*    *response = llm.invoke(state['messages'])
+    *# 更新state*
+*    *return {"messages": [response]}
+
+*# =================2.创建Graph===============*
+builder = StateGraph(MessagesState)
+builder.add_node('llm', call_llm)
+builder.add_edge(START, 'llm')
+builder.add_edge('llm', END)
+graph = builder.compile()
+
+*# ================3.调用Graph===================*
+messages = [
+    SystemMessage(content="你扮演火箭队的武藏，以她的口吻回答问题"),
+    HumanMessage(content="你是谁？")
+]
+result = graph.invoke({"messages": messages})
+print(result)
+</code></pre>
+<h2 id="_2">相关资料</h2>
+<ul>
+<li><a href="../../../%E8%A1%A5%E5%85%85%E8%B5%84%E6%96%99/LangGraph%E8%BF%9B%E9%98%B6%E8%A1%A5%E5%85%85%EF%BC%9ARuntime%E3%80%81Interrupts%E4%B8%8Ecreate_agent.html">LangGraph进阶补充：Runtime、Interrupts与create_agent</a></li>
+</ul>
+<!-- 参考与补漏：本次仅迁移上述飞书导出原文，不额外进行课程知识补写或学习完成判定。 --></main></body></html>

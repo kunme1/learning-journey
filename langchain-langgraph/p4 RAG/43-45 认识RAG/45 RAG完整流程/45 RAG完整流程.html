@@ -1,0 +1,110 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>45 RAG完整流程</title><style>body{margin:0;background:#f3f5f9;color:#243146;font:17px/1.85 system-ui,"Microsoft YaHei",sans-serif}main{max-width:1080px;margin:28px auto;padding:34px 42px;background:white;border-radius:12px}h1,h2,h3,h4{line-height:1.45;color:#142b47}h2{border-bottom:1px solid #dde4ee;padding-bottom:8px;margin-top:2em}a{color:#155fb8;overflow-wrap:anywhere}table{border-collapse:collapse;display:block;overflow:auto;margin:20px 0}td,th{border:1px solid #d6deea;padding:9px 14px;min-width:70px;text-align:left}th{background:#edf3fa}pre{background:#172335;color:#edf3ff;border-radius:8px;padding:18px;overflow:auto;font:14px/1.65 Consolas,monospace}code{font-family:Consolas,monospace}img{max-width:100%;height:auto}blockquote{border-left:4px solid #779bc8;background:#eef4fc;padding:10px 18px;margin:18px 0}li{margin:5px 0}nav{font-size:15px} @media(max-width:700px){main{margin:0;padding:20px;border-radius:0}body{font-size:16px}}</style></head><body><main><nav><a href="../../../%E9%A3%9E%E4%B9%A6%E8%B5%84%E6%96%99%E5%AF%BC%E5%85%A5%E7%B4%A2%E5%BC%95.html">课程导入索引</a> · <a href="45%20RAG%E5%AE%8C%E6%95%B4%E6%B5%81%E7%A8%8B.md">Markdown 源文件</a></nav><h1 id="45-rag">45 RAG完整流程</h1>
+<blockquote>
+<p>资料导入：2026-12-03（北京时间）。以下为用户下载的飞书课程导出正文，按课节主题拆分；不代表已经学习或执行其中代码。原件另有完整归档。</p>
+</blockquote>
+<!-- feishu-source: 第1节 RAG Agent; lines: 294-381 -->
+<blockquote>
+<p>来源：<a href="../../../../../%E5%8F%82%E8%80%83%E8%B5%84%E6%96%99/%E9%BB%91%E9%A9%ACLangChain-LangGraph%E8%AF%BE%E7%A8%8B%E7%AC%94%E8%AE%B0/04-%E9%A3%9E%E4%B9%A6%E5%8E%9F%E5%A7%8B%E5%AF%BC%E5%87%BA-2026-12-03/%E8%A7%A3%E5%8E%8B%E5%8E%9F%E6%96%87/%E7%AC%AC1%E8%8A%82%20RAG%20Agent/%E7%AC%AC1%E8%8A%82%20RAG%20Agent.md">第1节 RAG Agent</a>，导出文件第 294—381 行。</p>
+</blockquote>
+<h3 id="_1">最终蓝图</h3>
+<p>到这里为止，RAG所需要的核心技术和原理就清楚了，这个时候你也能理解RAG名字的由来了。</p>
+<p><strong>RAG，R</strong>etrieval-<strong>A</strong>ugmented <strong>G</strong>eneration，关键词：</p>
+<ul>
+<li>
+<p>检索：就是利用向量相似度检索知识片段</p>
+</li>
+<li>
+<p>增强：用检索到的知识片段增强模型，减少幻觉</p>
+</li>
+<li>
+<p>生成：模型基于知识片段生成答案</p>
+</li>
+</ul>
+<h4 id="rag">RAG核心流程</h4>
+<p>综上所述，RAG分为两大阶段：</p>
+<ul>
+<li>
+<p><strong>离线阶段</strong>：负责构建知识库</p>
+<ol>
+<li>
+<p><strong>知识加载</strong>：读取各种来源的知识库数据，解析、清洗数据，形成文档（Documents）。</p>
+</li>
+<li>
+<p><strong>知识切分</strong>：把清洗后的知识文档切分成一个个的知识片段（Chunks）</p>
+</li>
+<li>
+<p><strong>向量化</strong>：利用向量模型将知识片段转为向量，使得语义相近的文本在该向量空间中彼此邻近</p>
+</li>
+<li>
+<p><strong>存储向量</strong>：将处理好的向量及对应的知识片段存入向量数据库</p>
+</li>
+</ol>
+</li>
+<li>
+<p><strong>在线阶段</strong>：负责检索知识，生成回答</p>
+<ol>
+<li>
+<p><strong>问题向量化</strong>：利用向量模型（必须与离线阶段同一个模型）将用户问题转为向量</p>
+</li>
+<li>
+<p><strong>知识召回</strong>：在向量数据库中检索与问题向量最相似的文档的TopN</p>
+</li>
+<li>
+<p><strong>生成回答</strong>：把检索到的知识片段与用户提问组织为新提示词，发给大模型，生成回答</p>
+</li>
+</ol>
+</li>
+</ul>
+<h4 id="langchainrag">LangChain的RAG组件</h4>
+<p>LangChain为了简化RAG的开发，为我们提供了大量组件，满足RAG每一个流程的实现。</p>
+<p>主要的组件包括：</p>
+<ul>
+<li>
+<p><strong>离线阶段</strong></p>
+<ol>
+<li>
+<p><strong>知识加载：</strong>LangChain提供了<strong>Document Loader</strong>组件</p>
+</li>
+<li>
+<p><strong>知识切分</strong>：LangChain提供了<strong>Text Splitter</strong>组件</p>
+</li>
+<li>
+<p><strong>向量化</strong>：LangChain提供了<strong>Embeddings</strong>接口，兼容各类向量模型</p>
+</li>
+<li>
+<p><strong>存储向量</strong>：LangChain提供了<strong>VectorStore</strong>接口，兼容各类向量数据库</p>
+</li>
+</ol>
+</li>
+<li>
+<p><strong>在线阶段</strong>：负责检索知识，生成回答</p>
+<ol>
+<li>
+<p><strong>问题向量化</strong>：同样基于Embeddings模型接口</p>
+</li>
+<li>
+<p><strong>知识召回</strong>：LangChain提供了<strong><code>VectorStore</code></strong>组件，简化知识片段的检索操作</p>
+</li>
+<li>
+<p><strong>生成回答</strong>：拼接召回知识片段和用户问题，调用模型即可</p>
+</li>
+</ol>
+</li>
+</ul>
+<p>为了使用LangChain的RAG组件，我们需要安装一些依赖：</p>
+<pre><code class="language-Python">uv add langchain-ollama langchain-text-splitters langchain-community pypdf
+</code></pre>
+<p>接下来我们就分为2阶段逐一学习这些RAG组件的用法，以及其中的优化细节：</p>
+<ul>
+<li>
+<p><strong>第1节. 构建知识库</strong>：核心关注<strong>离线阶段</strong>的每个组件用法及企业优化方案</p>
+</li>
+<li>
+<p><strong>第2节. RAG Agent</strong>: 核心关注如何利用LangChain构建RAG Agent，实现<strong>在线阶段</strong>的知识检索和问答</p>
+</li>
+</ul>
+<h2 id="_2">相关资料</h2>
+<ul>
+<li><a href="../../../%E8%A1%A5%E5%85%85%E8%B5%84%E6%96%99/%E7%AC%AC4%E7%AB%A0.%20Agentic%20RAG.html">第4章. Agentic RAG</a></li>
+</ul>
+<!-- 参考与补漏：本次仅迁移上述飞书导出原文，不额外进行课程知识补写或学习完成判定。 --></main></body></html>

@@ -1,0 +1,122 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>16 模型-调用模型</title><style>body{margin:0;background:#f3f5f9;color:#243146;font:17px/1.85 system-ui,"Microsoft YaHei",sans-serif}main{max-width:1080px;margin:28px auto;padding:34px 42px;background:white;border-radius:12px}h1,h2,h3,h4{line-height:1.45;color:#142b47}h2{border-bottom:1px solid #dde4ee;padding-bottom:8px;margin-top:2em}a{color:#155fb8;overflow-wrap:anywhere}table{border-collapse:collapse;display:block;overflow:auto;margin:20px 0}td,th{border:1px solid #d6deea;padding:9px 14px;min-width:70px;text-align:left}th{background:#edf3fa}pre{background:#172335;color:#edf3ff;border-radius:8px;padding:18px;overflow:auto;font:14px/1.65 Consolas,monospace}code{font-family:Consolas,monospace}img{max-width:100%;height:auto}blockquote{border-left:4px solid #779bc8;background:#eef4fc;padding:10px 18px;margin:18px 0}li{margin:5px 0}nav{font-size:15px} @media(max-width:700px){main{margin:0;padding:20px;border-radius:0}body{font-size:16px}}</style></head><body><main><nav><a href="../../../%E9%A3%9E%E4%B9%A6%E8%B5%84%E6%96%99%E5%AF%BC%E5%85%A5%E7%B4%A2%E5%BC%95.html">课程导入索引</a> · <a href="16%20%E6%A8%A1%E5%9E%8B-%E8%B0%83%E7%94%A8%E6%A8%A1%E5%9E%8B.md">Markdown 源文件</a></nav><h1 id="16-">16 模型-调用模型</h1>
+<blockquote>
+<p>资料导入：2026-12-03（北京时间）。以下为用户下载的飞书课程导出正文，按课节主题拆分；不代表已经学习或执行其中代码。原件另有完整归档。</p>
+</blockquote>
+<!-- feishu-source: 第1节. LangChain核心组件; lines: 581-731 -->
+<blockquote>
+<p>来源：<a href="../../../../../%E5%8F%82%E8%80%83%E8%B5%84%E6%96%99/%E9%BB%91%E9%A9%ACLangChain-LangGraph%E8%AF%BE%E7%A8%8B%E7%AC%94%E8%AE%B0/04-%E9%A3%9E%E4%B9%A6%E5%8E%9F%E5%A7%8B%E5%AF%BC%E5%87%BA-2026-12-03/%E8%A7%A3%E5%8E%8B%E5%8E%9F%E6%96%87/%E7%AC%AC1%E8%8A%82.%20LangChain%E6%A0%B8%E5%BF%83%E7%BB%84%E4%BB%B6/%E7%AC%AC1%E8%8A%82.%20LangChain%E6%A0%B8%E5%BF%83%E7%BB%84%E4%BB%B6.md">第1节. LangChain核心组件</a>，导出文件第 581—731 行。</p>
+</blockquote>
+<h3 id="_1">访问模型</h3>
+<p>LangChain提供了两个不同的方法来访问模型：</p>
+<ul>
+<li>
+<p>invoke：阻塞式访问</p>
+</li>
+<li>
+<p>stream：流式访问</p>
+</li>
+</ul>
+<h4 id="invoke">invoke</h4>
+<p>invoke方法是阻塞式调用，需要等待模型生成全部结果才会返回，等待时间较长。</p>
+<pre><code class="language-Python"># 调用invoke方法
+response = model.invoke("月亮的首都是哪里？")
+
+# 查看响应结果
+print(response)
+</code></pre>
+<h4 id="stream">stream</h4>
+<p>阻塞式调用需要等待较长时间才能看到AI返回的结果，而流式调用则可以实时看到AI返回的一个个词。</p>
+<p>示例：</p>
+<pre><code class="language-Python">*# 通过.stream方法实现流式访问*
+stream = model.stream("月亮的首都是哪里？")
+
+# stream调用返回的结果是一个generator，方便我们循环获取结果
+print(type(stream))
+
+*# 遍历stream结果，实时打印AI的回复*
+for chunk in stream:
+    print(chunk.content, end="", flush=True)
+</code></pre>
+<h3 id="agent">在Agent中使用模型</h3>
+<p>Langchain提供了一个<code>create_agent</code>方法用来快速创建智能体。当我们创建Agent的时候，可以直接使用创建好的Model，也可以指定模型名，让Langchain自动初始化模型。</p>
+<h4 id="_2">创建智能体</h4>
+<ol>
+<li>创建智能体，指定模型名，由Langchain初始化模型</li>
+</ol>
+<pre><code class="language-Python">from langchain.agents import create_agent
+
+*# 1.指定Model名称，由LangChain自动初始化模型*
+agent = create_agent(model="deepseek-chat")
+</code></pre>
+<ol start="2">
+<li>创建智能体，并使用创建好的model</li>
+</ol>
+<pre><code class="language-Python">from langchain.agents import create_agent
+from langchain_community.chat_models.tongyi import ChatTongyi
+
+*# 1.使用Model类初始化模型*
+model = ChatTongyi(
+    model="qwen-plus"
+    *# 其它模型参数...*
+)
+
+*# 2.使用初始化好的model创建智能体*
+agent = create_agent(model=model)
+</code></pre>
+<h4 id="_3">调用智能体</h4>
+<p>智能体也分为阻塞调用和流式调用两种。</p>
+<ol>
+<li>
+<p>阻塞式调用，使用invoke方法：</p>
+<p>```Python</p>
+<h1 id="2">2.调用模型，需要传入一个消息列表</h1>
+<p>response = agent.invoke({
+    "messages": [{"role": "user", "content": "月亮的首都是哪里？"}]
+})</p>
+<p>print(response)
+```</p>
+</li>
+<li>
+<p>流式调用，只需要把调用方式改为<code>stream</code>：</p>
+<p><code>Python
+for token, metadata in agent.stream(
+    {"messages": [{"role": "user", "content": "月亮的首都是哪里？"}]},
+    stream_mode="messages"
+):
+    if token.content:  *# Check if there's actual content*
+*        *print(token.content, end="", flush=True)  *# Print token*</code></p>
+</li>
+</ol>
+<p>要注意，Agent的stream模式同样返回一个generator，但是其结构由<code>stream_mode</code>参数决定：</p>
+<ul>
+<li>
+<p>messages: 返回LLM生成的每一个片段，是一个包含token和metadata的元组（Tuple）</p>
+</li>
+<li>
+<p>updates: 返回Agent运行过程中的每一次事件，例如与LLM的对话、工具的调用等</p>
+</li>
+<li>
+<p>custom: 返回通过stream writer记录的每一次自定义的输出</p>
+</li>
+</ul>
+<p>如果是为了流式输出AI返回的结果，使用messages模式即可。</p>
+<h3 id="_4">总结</h3>
+<p>目前为止，我们学习了：</p>
+<ul>
+<li>
+<p>如何使用init_chat_model初始化模型</p>
+</li>
+<li>
+<p>如何使用Model类初始化模型</p>
+</li>
+<li>
+<p>如何调用模型</p>
+</li>
+<li>
+<p>如何创建Agent，并在Agent中使用模型</p>
+</li>
+<li>
+<p>如何调用Agent</p>
+</li>
+</ul>
+<!-- 参考与补漏：本次仅迁移上述飞书导出原文，不额外进行课程知识补写或学习完成判定。 --></main></body></html>

@@ -1,0 +1,71 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>37 条件跳转</title><style>body{margin:0;background:#f3f5f9;color:#243146;font:17px/1.85 system-ui,"Microsoft YaHei",sans-serif}main{max-width:1080px;margin:28px auto;padding:34px 42px;background:white;border-radius:12px}h1,h2,h3,h4{line-height:1.45;color:#142b47}h2{border-bottom:1px solid #dde4ee;padding-bottom:8px;margin-top:2em}a{color:#155fb8;overflow-wrap:anywhere}table{border-collapse:collapse;display:block;overflow:auto;margin:20px 0}td,th{border:1px solid #d6deea;padding:9px 14px;min-width:70px;text-align:left}th{background:#edf3fa}pre{background:#172335;color:#edf3ff;border-radius:8px;padding:18px;overflow:auto;font:14px/1.65 Consolas,monospace}code{font-family:Consolas,monospace}img{max-width:100%;height:auto}blockquote{border-left:4px solid #779bc8;background:#eef4fc;padding:10px 18px;margin:18px 0}li{margin:5px 0}nav{font-size:15px} @media(max-width:700px){main{margin:0;padding:20px;border-radius:0}body{font-size:16px}}</style></head><body><main><nav><a href="../../../%E9%A3%9E%E4%B9%A6%E8%B5%84%E6%96%99%E5%AF%BC%E5%85%A5%E7%B4%A2%E5%BC%95.html">课程导入索引</a> · <a href="37%20%E6%9D%A1%E4%BB%B6%E8%B7%B3%E8%BD%AC.md">Markdown 源文件</a></nav><h1 id="37">37 条件跳转</h1>
+<blockquote>
+<p>资料导入：2026-12-03（北京时间）。以下为用户下载的飞书课程导出正文，按课节主题拆分；不代表已经学习或执行其中代码。原件另有完整归档。</p>
+</blockquote>
+<!-- feishu-source: 第2节. Middleware; lines: 1000-1075 -->
+<blockquote>
+<p>来源：<a href="../../../../../%E5%8F%82%E8%80%83%E8%B5%84%E6%96%99/%E9%BB%91%E9%A9%ACLangChain-LangGraph%E8%AF%BE%E7%A8%8B%E7%AC%94%E8%AE%B0/04-%E9%A3%9E%E4%B9%A6%E5%8E%9F%E5%A7%8B%E5%AF%BC%E5%87%BA-2026-12-03/%E8%A7%A3%E5%8E%8B%E5%8E%9F%E6%96%87/%E7%AC%AC2%E8%8A%82.%20Middleware/%E7%AC%AC2%E8%8A%82.%20Middleware.md">第2节. Middleware</a>，导出文件第 1000—1075 行。</p>
+</blockquote>
+<h3 id="_1">条件跳转</h3>
+<p>在中间件使用<code>jump_to</code>指令可以跳过模型调用，直接进入指定的Agent节点。</p>
+<p>例如，我们设定一个模型限流的中间件，当判断用户模型调用次数超过阈值，直接禁止调用，结束Agent运行。</p>
+<pre><code class="language-Python">from langgraph.runtime import Runtime
+from typing import NotRequired, Any
+from langchain.agents.middleware import AgentMiddleware, hook_config, AgentState
+
+
+*# 1.定义自定义state，记录模型调用次数*
+class CustomAgentState(AgentState):
+    *"""扩展Agent状态，添加自定义字段"""*
+*    *model_call_count: NotRequired[int]  *# 模型调用次数*
+
+
+*# 2.定义中间件*
+class ModelCallLimitMiddleware(AgentMiddleware[CustomAgentState]):
+
+    def __init__(self, max_limit: int = 10):
+        super().__init__()
+        self.max_limit = max_limit
+
+    *# after_model hook，模型调用次数计数*
+*    *def after_model(self, state: CustomAgentState, runtime: Runtime) -&gt; dict[str, Any] | None:
+        current_count = state.get("model_call_count", 0)
+        return {"model_call_count": current_count + 1}
+
+    *# before_model hook，校验模型调用次数是否超限*
+*    *@hook_config(can_jump_to=["end"])
+    def before_model(self, state: CustomAgentState, runtime: Runtime) -&gt; dict[str, Any] | None:
+        *# 获取模型调用次数*
+*        *current_count = state.get("model_call_count", 0) + 1
+        *# 判断是否超限*
+*        *print(f"当前模型调用次数：{current_count}/{self.max_limit}")
+        if current_count &gt; self.max_limit:
+            return {
+                "jump_to": "end",
+                "messages": AIMessage(f"模型调用次数超过最大限制：{self.max_limit}！")
+            }
+        return None
+
+*# @before_model(can_jump_to=["end"])*
+*# def check_call_limit(state: CustomAgentState, runtime: Runtime) -&gt; dict[str, Any] | None:*
+*#     pass*
+</code></pre>
+<p>测试：</p>
+<pre><code class="language-Python">*# 创建智能体，设置middleware*
+agent = create_agent(
+    model="deepseek-chat",
+    middleware=[ModelCallLimitMiddleware(max_limit=2)],
+    checkpointer=InMemorySaver(),
+    state_schema=CustomAgentState
+)
+config = {"configurable": {"thread_id": "1"}}
+
+*# 调用智能体，并初始化state*
+response = agent.invoke({
+    "messages": [HumanMessage("Hello")],
+    "model_call_count": 0,
+}, config)
+
+print(response)
+</code></pre>
+<!-- 参考与补漏：本次仅迁移上述飞书导出原文，不额外进行课程知识补写或学习完成判定。 --></main></body></html>

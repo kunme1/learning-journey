@@ -1,0 +1,84 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>43 基本原理</title><style>body{margin:0;background:#f3f5f9;color:#243146;font:17px/1.85 system-ui,"Microsoft YaHei",sans-serif}main{max-width:1080px;margin:28px auto;padding:34px 42px;background:white;border-radius:12px}h1,h2,h3,h4{line-height:1.45;color:#142b47}h2{border-bottom:1px solid #dde4ee;padding-bottom:8px;margin-top:2em}a{color:#155fb8;overflow-wrap:anywhere}table{border-collapse:collapse;display:block;overflow:auto;margin:20px 0}td,th{border:1px solid #d6deea;padding:9px 14px;min-width:70px;text-align:left}th{background:#edf3fa}pre{background:#172335;color:#edf3ff;border-radius:8px;padding:18px;overflow:auto;font:14px/1.65 Consolas,monospace}code{font-family:Consolas,monospace}img{max-width:100%;height:auto}blockquote{border-left:4px solid #779bc8;background:#eef4fc;padding:10px 18px;margin:18px 0}li{margin:5px 0}nav{font-size:15px} @media(max-width:700px){main{margin:0;padding:20px;border-radius:0}body{font-size:16px}}</style></head><body><main><nav><a href="../../../%E9%A3%9E%E4%B9%A6%E8%B5%84%E6%96%99%E5%AF%BC%E5%85%A5%E7%B4%A2%E5%BC%95.html">课程导入索引</a> · <a href="43%20%E5%9F%BA%E6%9C%AC%E5%8E%9F%E7%90%86.md">Markdown 源文件</a></nav><h1 id="43">43 基本原理</h1>
+<blockquote>
+<p>资料导入：2026-12-03（北京时间）。以下为用户下载的飞书课程导出正文，按课节主题拆分；不代表已经学习或执行其中代码。原件另有完整归档。</p>
+</blockquote>
+<!-- feishu-source: 第1节 RAG Agent; lines: 1-128 -->
+<blockquote>
+<p>来源：<a href="../../../../../%E5%8F%82%E8%80%83%E8%B5%84%E6%96%99/%E9%BB%91%E9%A9%ACLangChain-LangGraph%E8%AF%BE%E7%A8%8B%E7%AC%94%E8%AE%B0/04-%E9%A3%9E%E4%B9%A6%E5%8E%9F%E5%A7%8B%E5%AF%BC%E5%87%BA-2026-12-03/%E8%A7%A3%E5%8E%8B%E5%8E%9F%E6%96%87/%E7%AC%AC1%E8%8A%82%20RAG%20Agent/%E7%AC%AC1%E8%8A%82%20RAG%20Agent.md">第1节 RAG Agent</a>，导出文件第 1—128 行。</p>
+</blockquote>
+<h2 id="1-rag-agent">第1节 RAG Agent</h2>
+<p>大型语言模型（LLMs）功能强大，但存在几个关键局限性：</p>
+<ul>
+<li>
+<p>知识局限性：模型的回答都来自于训练数据，对于完全未接触过的专业领域，无法给出正确的答案</p>
+</li>
+<li>
+<p>时间局限性：模型训练数据都来自于历史数据，比如DeepSeek的训练数据截止于2026年，无法回答实时问题</p>
+</li>
+</ul>
+<p>而要解决这些问题，就需要用到RAG技术了。</p>
+<p>本章，我们就学习RAG技术，以及LangChain中如何实现RAG.</p>
+<h2 id="rag">认识RAG</h2>
+<p><strong>RAG</strong>，<strong>R</strong>etrieval-<strong>A</strong>ugmented <strong>G</strong>eneration，就是<strong>检索增强生成</strong>的意思。既，通过检索加载额外的知识作为上下文信息来增强LLM的生成回答。</p>
+<p>具体是什么意思呢？</p>
+<h3 id="llm">LLM的幻觉</h3>
+<p>举例来说，某保险公司开发了一个自己的智能客服，希望智能客服可以7*24小时在线，回答用户与自家的保险产品、条款、理赔有关的问题。</p>
+<p>但是，受限于知识局限性，LLM对这家保险公司的产品、理赔条款完全不知道，是没办法回答的。如果强行回答，只能说一本正经的胡说八道，也就是所谓的<strong>幻觉</strong>。</p>
+<p>那么，怎么解决这个问题呢？</p>
+<h3 id="_1">外挂知识库</h3>
+<p>按照RAG的思想，我们可以把LLM不知道的知识作为提示词的一部分发送给他，这样LLM就可以根据提示词中的知识来回答用户问题了。</p>
+<p>例如：AI保险客服不知道保险合同条款，当用户提问时，我们可以把保险公司的所有保险条款和用户问题都作为提示词，一起给模型：</p>
+<p>模型拿到了公司完整的保险条款文档，然后根据文档就可以回答用户问题了。</p>
+<p>怎么样，听起来是不是还不错？</p>
+<p>可惜，理想很丰满，现实很骨感。</p>
+<p>要知道，模型的上下文窗口是有限制的，目前最大的上下文窗口也就1M token. </p>
+<p>而作为一家保险商城，保险数量众多，其保险条款文档总数据量可能达到GB级别！！远远超过了模型的上下文窗口！</p>
+<p>而且，即便上下文没有超出，每次用户提问都输入1M的token的上下午，这也是非常浪费的，毕竟token越多，收费越贵！</p>
+<p>那该怎么办呢？</p>
+<h3 id="_2">知识切分</h3>
+<p>要想让模型回答超出其训练数据以外的问题，就必须在请求模型时<strong>携带额外知识数据</strong>（<strong>知识库</strong>）。但是如果知识库数量太大，就存在两个问题：</p>
+<ul>
+<li>
+<p>可能超出模型上下文限制</p>
+</li>
+<li>
+<p>浪费大量Token，成本高</p>
+</li>
+</ul>
+<p>该怎么办呢？</p>
+<p>聪明的你应该能想到了：</p>
+<blockquote>
+<p>知识库虽然很大，但回答用户问题并不需要整个知识库啊，<strong>与用户问题相关的知识其实只是一小部分</strong>。我们可以<strong>把知识库切分成一个个的知识片段</strong>，当用户提问时，<strong>只携带与问题相关的知识片段</strong>不就可以了！</p>
+</blockquote>
+<p>没错！</p>
+<p>还是以保险商城智能客服为例。商城的保险条款非常多，但我们可以按照一定的规则切分：</p>
+<ul>
+<li>
+<p>按保险产品切分，每个产品一个条款文档</p>
+</li>
+<li>
+<p>按条款内容切分，例如：投保范围、保险责任、受益人、保费缴纳、免赔策略、....</p>
+</li>
+<li>
+<p>...</p>
+</li>
+</ul>
+<p>按照上述规则将庞大保险知识库切分为小知识块，然后，当用户提问时，我们找到与之相关的知识块，拼入提示词即可：</p>
+<p>好了，基于文档切分，只携带知识片段的思路，我们解决了之前的两个问题：</p>
+<ul>
+<li>
+<p>知识片段体积小，不会超出上下文限制</p>
+</li>
+<li>
+<p>知识片段Token少，成本低</p>
+</li>
+</ul>
+<p>但是，新的问题来了：</p>
+<blockquote>
+<p>切分后知识片段那么多，我怎么知道哪一个片段是与用户问题有关的呢？</p>
+</blockquote>
+<h2 id="_3">相关资料</h2>
+<ul>
+<li><a href="../../../%E8%A1%A5%E5%85%85%E8%B5%84%E6%96%99/%E7%AC%AC4%E7%AB%A0.%20Agentic%20RAG.html">第4章. Agentic RAG</a></li>
+</ul>
+<!-- 参考与补漏：本次仅迁移上述飞书导出原文，不额外进行课程知识补写或学习完成判定。 --></main></body></html>
