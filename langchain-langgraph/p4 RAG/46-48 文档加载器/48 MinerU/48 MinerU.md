@@ -98,7 +98,7 @@ MinerU的公共API服务提供两种模式：
 
 ```Python
 *# MinerU*
-MINERU_TOKEN=sk-dvxHfoIjDAlhat0iTobAh
+MINERU_TOKEN=YOUR_MINERU_API_TOKEN
 ```
 
 
