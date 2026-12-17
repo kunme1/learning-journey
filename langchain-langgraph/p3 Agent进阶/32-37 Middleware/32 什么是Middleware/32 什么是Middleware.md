@@ -8,7 +8,7 @@
 
 ## 第2节\. Middleware
 
-
+![alt text](image.png)
 
 **Middleware**，也就是**中间件**，是一种控制Agent内部运行过程的技术，它在智能体运行的各个过程中预留钩子（hook），方便我们嵌入自定义操作。
 
@@ -39,14 +39,14 @@ Agent的默认执行流程和中间件嵌入钩子的对比如图：
 **Agent核心执行循环**
 
 
-
+![alt text](image-1.png)
 
 
 基于Middleware可以实现各种高级功能，比如：
 
 - **拦截和修改请求** \- 在模型调用前后对输入输出进行处理
 
-- **实现PII脱敏** \- 自动检测和脱敏敏感个人信息
+- **实现PII(Personally Identifiable Information)脱敏** \- 自动检测和脱敏敏感个人信息
 
 - **会话摘要管理** \- 当对话过长时自动压缩历史消息
 

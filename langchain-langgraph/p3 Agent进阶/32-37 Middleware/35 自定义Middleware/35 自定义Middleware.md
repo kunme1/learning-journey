@@ -10,7 +10,7 @@
 
 除了使用预置中间件，我们还可以利用LangChain提供的hook创建完全自定义的中间件。
 
-
+![alt text](image.png)
 
 根据hook的种类，中间件可以分为两类：
 
@@ -59,12 +59,23 @@ from langgraph.runtime import Runtime
 from langchain.agents import AgentState
 from langchain.agents.middleware import after_model
 
+```
+
+![alt text](image-2.png)
+
+```Python
 
 *# 1.定义自定义state，记录模型调用次数*
 class CustomState(AgentState):
     *"""扩展Agent状态，添加自定义字段"""*
 *    *model_call_count: int  *# 模型调用次数*
 
+
+```
+
+![alt text](image-1.png)
+
+```Python
 
 *# 2.定义中间件*
 @after_model(state_schema=CustomState)
@@ -119,7 +130,7 @@ response = agent.invoke(
 
     - wrap\_tool\_call
 
-
+![alt text](image-3.png)
 
 例如，我们来定义一个可以在调用模型时失败重试的中间件，最大重试次数为3次。那就可以使用`@wrap_model_call`，在模型调用时做出判断，如果失败则重试，重试此时超过3次则结束。
 

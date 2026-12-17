@@ -10,7 +10,7 @@
 
 2\-Step架构非常简单，就是严格遵循RAG流程：
 
-
+![alt text](image.png)
 
 把RAG的流程固化为两步：
 
@@ -26,7 +26,7 @@
 
 在LangChain中，提供了一个`@dynamic_prompt`装饰器，用来实现动态修改提示词。
 
-
+![alt text](image-1.png)
 
 示例代码：
 

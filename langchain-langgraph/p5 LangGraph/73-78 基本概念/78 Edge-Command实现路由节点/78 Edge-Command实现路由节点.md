@@ -85,6 +85,6 @@ result = condition_graph.invoke({"score": 0, "result": ""})
 
 图：
 
-![image\.png](assets/0cbdcddb70bf7e73-image%201.png)
+![image\.png](../图片和附件/image%201.png)
 
 <!-- 参考与补漏：本次仅迁移上述飞书导出原文，不额外进行课程知识补写或学习完成判定。 -->

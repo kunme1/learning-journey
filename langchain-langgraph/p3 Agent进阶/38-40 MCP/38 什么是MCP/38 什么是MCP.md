@@ -7,7 +7,7 @@
 > 来源：[第3节. MCP](../../../../../%E5%8F%82%E8%80%83%E8%B5%84%E6%96%99/%E9%BB%91%E9%A9%ACLangChain-LangGraph%E8%AF%BE%E7%A8%8B%E7%AC%94%E8%AE%B0/04-%E9%A3%9E%E4%B9%A6%E5%8E%9F%E5%A7%8B%E5%AF%BC%E5%87%BA-2026-12-03/%E8%A7%A3%E5%8E%8B%E5%8E%9F%E6%96%87/%E7%AC%AC3%E8%8A%82.%20MCP/%E7%AC%AC3%E8%8A%82.%20MCP.md)，导出文件第 1—98 行。
 
 ## 第3节\. MCP
-
+![alt text](image.png)
 **MCP **\(**M**odel **C**ontext **P**rotocol\) 是由 Anthropic 推出的开放标准，用于便捷的将AI应用连接外部系统。
 
 
@@ -66,7 +66,7 @@ MCP就像是AI世界的USB接口协议：
 
 
 
-
+![alt text](image-1.png)
 
 MCP Client 与 MCP Server之间有两种通信协议：
 

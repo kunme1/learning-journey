@@ -10,7 +10,7 @@
 
 LangGraph的作用就是在保持Agent的自主控制程度不变的同时，提高Agent的稳定程度：
 
-
+![alt text](image.png)
 
 那么，LangGraph是如何做到的呢？
 
@@ -38,7 +38,7 @@ LangGraph的作用就是在保持Agent的自主控制程度不变的同时，提
 
 - **状态（State）**：整个工作流中流转的数据
 
-
+![alt text](image-1.png)
 
 为了提高应用的运行的稳定程度，LangGraph为节点运行提供了Checkpointer功能，应用运行到每个**节点（Node）**都会形成**检查点（Checkpoint）**，我们可以方便的跳转到任意checkpoint，这样一来应用就具备了三大功能：
 

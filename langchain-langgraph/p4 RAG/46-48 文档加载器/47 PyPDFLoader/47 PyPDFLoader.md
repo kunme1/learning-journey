@@ -7,7 +7,7 @@
 > 来源：[第1节 RAG Agent](../../../../../%E5%8F%82%E8%80%83%E8%B5%84%E6%96%99/%E9%BB%91%E9%A9%ACLangChain-LangGraph%E8%AF%BE%E7%A8%8B%E7%AC%94%E8%AE%B0/04-%E9%A3%9E%E4%B9%A6%E5%8E%9F%E5%A7%8B%E5%AF%BC%E5%87%BA-2026-12-03/%E8%A7%A3%E5%8E%8B%E5%8E%9F%E6%96%87/%E7%AC%AC1%E8%8A%82%20RAG%20Agent/%E7%AC%AC1%E8%8A%82%20RAG%20Agent.md)，导出文件第 489—546 行。
 
 #### PyPDFLoader
-
+![alt text](image.png)
 PyPDFLoader顾名思义，是加载PDF文件的加载器，依赖于pypdf，在LangChain的Community社区对其提供了支持。
 
 **注意**：langchain\-community不再被langchain官方维护，也不再推荐使用，这里只做演示，不做推荐。

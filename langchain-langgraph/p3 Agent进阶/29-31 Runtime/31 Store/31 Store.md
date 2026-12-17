@@ -13,7 +13,7 @@ store是LangChain提供的长期记忆机制，用于在不同会话间共享数
 
 
 例如，同一位用户可能先在 `thread-a` 中告诉 Agent“我喜欢代码示例优先”，几天后又在 `thread-b` 中开始新的课程咨询。
-
+![alt text](image.png)
 如果这条偏好只放在 State 中，新 thread 无法自动读取；把它写入 Store 后，两个 thread 都可以访问。
 
 
@@ -46,7 +46,7 @@ Store的数据格式是JSON文档，JSON文档采用分级管理：
 
 所以，定位Store中的一条数据，需要两部分信息：`namespace + key`，其中`namespace`是一个元组，而`key`则是普通字符串。
 
-
+![alt text](image-1.png)
 
 例如，在多租户的在线教育Agent，我们要记录每个用户的学习偏好，namespace和key分别可以采用下面的组织方式。
 
@@ -78,7 +78,7 @@ key = "learning_preferences" # key是普通字符串，这里表示学习偏好
 
 
 ### 初始化Store
-
+![alt text](image-2.png)
 首先，我们要初始化Store：
 
 ```Python
@@ -87,8 +87,9 @@ from langgraph.store.memory import InMemoryStore
 *# ==================== 1. 创建Store ====================*
 store = InMemoryStore()
 ```
-
-
+![alt text](image-3.png)
+![alt text](image-4.png)
+![alt text](image-5.png)
 
 store中有两个方法，分别用来读取和写入Store：
 

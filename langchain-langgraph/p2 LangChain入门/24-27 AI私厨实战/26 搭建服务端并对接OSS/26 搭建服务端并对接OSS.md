@@ -9,12 +9,13 @@
 ## 实战开发
 
 Agent跑通了，但目前还存在几个问题：
-
+![alt text](image.png)
+![alt text](image-1.png)
 - 目前的图片信息还是采用base64方式提交给模型，会占用大量内存，性能差
 
 - 我们没有开发自己的前端，用户体验不好
 
-
+![alt text](image-2.png)
 
 接下来，我们就逐一解决这些问题。
 
@@ -256,7 +257,7 @@ OSS_BUCKET=tmp9527
 
 
 访问 http://localhost:8001，试试上传图片是否成功：
-
+![alt text](image-3.png)
 ![image\.png](assets/03e9f617cb41f1b7-image.png)
 
 选择图片，可以看到预览：

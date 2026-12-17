@@ -13,7 +13,7 @@
 ```Python
 add_conditional_edges(node_a, router, mapping)
 ```
-
+![alt text](image.png)
 接收三个参数：
 
 - `node_a`：是当前节点（这条边开始）
@@ -92,6 +92,6 @@ result = condition_graph.invoke({"score": 0, "result": ""})
 
 图：
 
-![image\.png](assets/0cbdcddb70bf7e73-image%202.png)
+![image\.png](../图片和附件/image%202.png)
 
 <!-- 参考与补漏：本次仅迁移上述飞书导出原文，不额外进行课程知识补写或学习完成判定。 -->

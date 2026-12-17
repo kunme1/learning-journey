@@ -7,7 +7,7 @@
 > 来源：[第1节. Runtime](../../../../../%E5%8F%82%E8%80%83%E8%B5%84%E6%96%99/%E9%BB%91%E9%A9%ACLangChain-LangGraph%E8%AF%BE%E7%A8%8B%E7%AC%94%E8%AE%B0/04-%E9%A3%9E%E4%B9%A6%E5%8E%9F%E5%A7%8B%E5%AF%BC%E5%87%BA-2026-12-03/%E8%A7%A3%E5%8E%8B%E5%8E%9F%E6%96%87/%E7%AC%AC1%E8%8A%82.%20Runtime/%E7%AC%AC1%E8%8A%82.%20Runtime.md)，导出文件第 1—195 行。
 
 ## 第1节\. Runtime
-
+![alt text](image.png)
 LangChain 的 `create_agent` 底层运行在 LangGraph Runtime 之上。Runtime 可以理解为 Agent 每次执行时拿到的“运行环境”，其中与数据管理最相关的三个部分是：
 
 - `Context`：本次调用需要的静态身份和依赖。
@@ -63,7 +63,7 @@ Runtime是LangChain的Agent运行时对外暴露的对象，其中包含的核�
 
 
 ## Context（运行上下文）
-
+![alt text](image-1.png)
 Runtime Context 是一种依赖注入机制：调用者在运行开始时把用户身份、租户信息、权限或外部服务连接传给 Agent，节点、中间件和工具在执行时再从 Runtime 读取。
 
 
@@ -82,7 +82,7 @@ Context 中的数据默认不会自动发给大模型；只有代码主动读取
 
 
 
-例如，在系统中用户通常会先登录，然后访问agent，我们就可以把登录用户信息存入Context，在Agent内部的Middleware或Tool旧能很方便的通过`runtime.context`获取用户信息。而这个用户信息并不会让模型看到，也不需要作为参数让模型传递，纯粹是Agent内部信息。
+例如，在系统中用户通常会先登录，然后访问agent，我们就可以把登录用户信息存入Context，在Agent内部的Middleware或Tool就能很方便的通过`runtime.context`获取用户信息。而这个用户信息并不会让模型看到，也不需要作为参数让模型传递，纯粹是Agent内部信息。
 
 
 
@@ -90,10 +90,10 @@ Context 中的数据默认不会自动发给大模型；只有代码主动读取
 
 下面，我们就以一个多租户的在线教育Agent系统为例，来演示Context的用法。
 
-
+![alt text](image-2.png)
 
 我们先准备一个字典，模拟一个多租户的在线教育项目数据库，其中的租户就是学校，user就是学员：
-
+![alt text](image-3.png)
 ```Python
 *# 字典key是租户tenant_id，字典value是租户对应的user信息，也是字典。user字典的key是user_id*
 USER_DATABASE = {
@@ -118,7 +118,7 @@ USER_DATABASE = {
 
 首先，我们需要约定Context的数据结构，这里要使用`@dataclass`来定义，省去定义`__init__`等魔法函数
 
-
+![alt text](image-4.png)
 
 示例代码：
 
@@ -144,7 +144,7 @@ class UserContext:
 ### 在Tool中使用Context
 
 在tool中，我们可以添加runtime参数，然后利用`runtime.context`来访问Context：
-
+![alt text](image-5.png)
 ```Python
 from langchain.tools import tool, ToolRuntime
 
@@ -169,7 +169,7 @@ def get_current_user_profile(runtime: ToolRuntime[UserContext]):
 ### 给Agent添加Context
 
 在定义Agent时，需要指定我们创建好的Context：
-
+![alt text](image-6.png)
 ```Python
 *from langchain.agents import create_agent
 
@@ -183,7 +183,7 @@ agent = create_agent(
 ```
 
 调用Agent时，可以传递Context信息：
-
+![alt text](image-7.png)
 ```Python
 *from langchain.messages import HumanMessage
 
@@ -198,3 +198,4 @@ for message in response['messages']:
 ```
 
 <!-- 参考与补漏：本次仅迁移上述飞书导出原文，不额外进行课程知识补写或学习完成判定。 -->
+![alt text](image-8.png)

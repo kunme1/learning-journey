@@ -9,7 +9,7 @@
 ### 节点（Node）
 
 节点（Node）是图（Graph）的执行单元，用来加工处理数据，多数情况下节点就是一个Python函数。
-
+![alt text](image.png)
 
 格式如下：
 
@@ -41,7 +41,7 @@ def my_node(state: State) -> dict:
 
 例如，我们要做一个简单的Graph：
 
-
+![alt text](image-1.png)
 
 start\(用户输入name\) \-\-\> 节点1（生成问候语）\-\-\> 节点2（把问候语转大写）\-\-\> end
 

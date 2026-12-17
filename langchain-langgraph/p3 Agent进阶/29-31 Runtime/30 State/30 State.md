@@ -7,27 +7,27 @@
 > 来源：[第1节. Runtime](../../../../../%E5%8F%82%E8%80%83%E8%B5%84%E6%96%99/%E9%BB%91%E9%A9%ACLangChain-LangGraph%E8%AF%BE%E7%A8%8B%E7%AC%94%E8%AE%B0/04-%E9%A3%9E%E4%B9%A6%E5%8E%9F%E5%A7%8B%E5%AF%BC%E5%87%BA-2026-12-03/%E8%A7%A3%E5%8E%8B%E5%8E%9F%E6%96%87/%E7%AC%AC1%E8%8A%82.%20Runtime/%E7%AC%AC1%E8%8A%82.%20Runtime.md)，导出文件第 196—484 行。
 
 ## State（短期记忆）
-
+![alt text](image.png)
 State我们之前有学习过，它是Agent的短期记忆，存储当前会话的**历史消息**、**任务状态**等信息。
 
 
 
 我们之前学习短期记忆时使用的是默认的AgentState，其中只包含会话的**历史消息（messages）**，本节开始我们学习如何自定义AgentState，记录除了历史消息以外的其他信息。
 
-
+![alt text](image-1.png)
 
 ### 自定义State
 
 要自定义AgentState，其实就是定义一个类，然后继承AgentState，在其中添加想要记录的属性信息即可。
 
-
-
+![alt text](image-2.png)
+![alt text](image-3.png)
 例如，我们要实现统计用户的模型调用次数、调用时间的功能，可以这样定义state：
 
 ```Python
 from langchain.agents import AgentState
 
-
+![alt text](image-4.png)
 *# 定义自定义State结构*
 class CustomState(AgentState):
     *"""Agent的任务状态"""*
@@ -115,7 +115,7 @@ def my_tool(runtime: ToolRuntime):
 
 
 
-
+![alt text](image-5.png)
 
 
 例如，我们定义这样的一个tool：
@@ -153,7 +153,7 @@ def update_model_call_count(runtime: ToolRuntime):
 ### 设置state schema
 
 定义了AgentState还不够，我们还需要在创建Agent时设定state schema，告诉Agent要使用自定义的state：
-
+![alt text](image-6.png)
 ```Python
 from langchain.agents import create_agent
 from langgraph.checkpoint.memory import InMemorySaver

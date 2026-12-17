@@ -317,3 +317,7 @@ OK，弄明白了Agent的原理，我们不难发现，Agent中最重要的两�
 - 工作流、Agent 与状态图。[2. LangChain_LangGraph_完整指南.md](../../../../../%E5%8F%82%E8%80%83%E8%B5%84%E6%96%99/%E9%BB%91%E9%A9%ACLangChain-LangGraph%E8%AF%BE%E7%A8%8B%E7%AC%94%E8%AE%B0/02-%E5%AD%A6%E4%B9%A0%E8%80%85%E7%AC%94%E8%AE%B0-study-notes/langchain-langgraph/2.%20LangChain_LangGraph_%E5%AE%8C%E6%95%B4%E6%8C%87%E5%8D%97.md)
 
 Video2Book 是另一门课程的补充资料，按主题对照。已保存的输出和共享答疑是本批的历史证据。
+
+## 2026-12-10 来源更新
+
+本次复核了同目录 1.1_OpenAI.ipynb。与 12 月 6 日归档相比，第 5 格已把说明中的密钥换成星号，第 6 格的保存输出仍有未遮盖的凭据样式文本，且原代码直接 print(api_key)。先删去输出中的原值，检查变量存在可写 print(bool(api_key))。没有重新调用 API。

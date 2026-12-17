@@ -8,7 +8,7 @@
 
 ## 第4节\. Multi Agent
 
-
+![alt text](image.png)
 
 Multi Agent，既多智能体协作系统，专门用来处理复杂的任务流程。
 
@@ -37,19 +37,19 @@ Multi Agent，既多智能体协作系统，专门用来处理复杂的任务流
 ### 常见模式
 
 多智能体协作的模式有很多种，比较常见的有：
-
+![alt text](image-1.png)
 - **Subagents**：**子代理模式**，一个主Agent将多个子Agent作为Tool来协调使用。所有请求都由主Agent处理，决定何时以及如何调用每个子Agent
 
 ![image\.png](assets/bb0112dc1c059098-image.png)
-
+![alt text](image-2.png)
 - **Handoffs**：**传递模型**，随着任务的执行改变state中的任务状态，从而触发路由变更或者触发Agent的配置变更，从而切换到其它Agent或者改变Agent的工具或系统提示（类似与一个新agent）。因此每个Agent都可以与用户交互，处理用户请求并返回响应。
 
 ![image\.png](assets/27898fd1bcab12a3-image%201.png)
-
+![alt text](image-3.png)
 - **Skills**：**技能模式**，只有1个Agent，根据任务按需加载Skill或知识
 
 ![image\.png](assets/1e74876296853f4c-image%203.png)
-
+![alt text](image-4.png)
 - **Router**：**路由模式**，1个负责路由的Agent对用户请求进行分类，将请求导向给一个或多个专门的Agent。最后再由一个Agent负责总结结果。
 
 ![image\.png](assets/0297b0068fc710d5-image%202.png)

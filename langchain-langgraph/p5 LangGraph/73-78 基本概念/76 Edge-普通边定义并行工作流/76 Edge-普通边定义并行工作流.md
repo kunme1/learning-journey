@@ -17,7 +17,7 @@ Edge定义节点的执行顺序。LangGraph提供两种Edge：
 
 示意图：
 
-
+![alt text](image.png)
 
 #### Normal Edge
 
@@ -26,7 +26,7 @@ Edge定义节点的执行顺序。LangGraph提供两种Edge：
 - **串行**: 整个工作流只有一条路径，路径中的节点按照顺序依次执行
 
 - **并行**: 整个工作流由多条路径，不同路径可以**并行**执行，提高效率
-
+![alt text](image-1.png)
 
 
 上节我们演示的就是串行方式，本节课我们再来看看并行方式，结构如图：
@@ -88,7 +88,7 @@ print(result)
 
 最终生成的Graph如图：
 
-![image\.png](assets/a8d3c80423bdba86-image%203.png)
+![image\.png](../图片和附件/image%203.png)
 
 运行结果：
 
@@ -99,7 +99,11 @@ node_c is running, nodes: ['a']
 node_d is running, nodes: ['a', 'b', 'c']
 {'nodes': ['a', 'b', 'c', 'd']}
 ```
-
+![alt text](image-2.png)
+## 顺序和节点的名称有关!!!
+并行执行,所有节点完成后汇总,按字典序
+修改相同字段必须重新定义Reducer,否则会报错
+![alt text](image-3.png)
 能发现，b和c确实是并行运行，因为`node_b`和`node_c`接收到了相同的State数据。
 
 

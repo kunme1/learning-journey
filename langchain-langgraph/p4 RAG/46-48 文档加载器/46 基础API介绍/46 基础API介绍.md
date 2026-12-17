@@ -10,7 +10,7 @@
 
 知识库构建的完整流程如图：
 
-
+![alt text](image.png)
 
 主要包含4个步骤：
 
@@ -29,7 +29,7 @@
 
 
 ### 文档加载（Document Loaders）
-
+![alt text](image-1.png)
 企业真实业务场景中，需要加载的文档类型多种多样，例如：
 
 - PDF

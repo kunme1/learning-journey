@@ -10,7 +10,7 @@
 
 到这里为止，RAG所需要的核心技术和原理就清楚了，这个时候你也能理解RAG名字的由来了。
 
-
+![alt text](image.png)
 
 **RAG，R**etrieval\-**A**ugmented **G**eneration，关键词：
 
@@ -75,7 +75,7 @@ LangChain为了简化RAG的开发，为我们提供了大量组件，满足RAG�
     3. **生成回答**：拼接召回知识片段和用户问题，调用模型即可
 
 
-
+![alt text](image-1.png)
 
 
 为了使用LangChain的RAG组件，我们需要安装一些依赖：
