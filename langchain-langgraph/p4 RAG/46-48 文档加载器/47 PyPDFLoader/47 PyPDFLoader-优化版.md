@@ -2,7 +2,7 @@
 
 整理日期 2026-12-11（北京时间）。实践记录 2026-12-10，变量树问答 2026-12-11。
 
-来源　[原笔记](47%20PyPDFLoader.md) · [原练习](47%20PyPDFLoader.py) · [Python 优化版](47%20PyPDFLoader-%E4%BC%98%E5%8C%96%E7%89%88.py)。
+来源　[原笔记](47%20PyPDFLoader.md) · 原练习（空白占位文件） · [Python 优化版](47%20PyPDFLoader-%E4%BC%98%E5%8C%96%E7%89%88.py)。
 
 原目录的 `.py` 为 0 字节占位。
 

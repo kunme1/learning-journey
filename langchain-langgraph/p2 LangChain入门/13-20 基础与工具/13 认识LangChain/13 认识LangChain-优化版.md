@@ -2,7 +2,7 @@
 
 整理日期 2026-12-06 批次（北京时间）。学习记录 2026-12-04。
 
-来源 [13 认识LangChain.md](13%20%E8%AE%A4%E8%AF%86LangChain.md)。[13 认识LangChain.py](13%20%E8%AE%A4%E8%AF%86LangChain.py) 是空课节脚本。下文以原笔记和配图顺序叙述，并补入实际练习与答疑。
+来源 [13 认识LangChain.md](13%20%E8%AE%A4%E8%AF%86LangChain.md)。`13 认识LangChain.py` 是空课节脚本。下文以原笔记和配图顺序叙述，并补入实际练习与答疑。
 
 ## 第1节\. LangChain核心组件
 

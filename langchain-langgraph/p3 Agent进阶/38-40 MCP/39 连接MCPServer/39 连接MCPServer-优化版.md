@@ -2,7 +2,7 @@
 
 整理日期 2026-12-11（北京时间）。学习问答日期 2026-12-10。
 
-来源　[原笔记](39%20%E8%BF%9E%E6%8E%A5MCPServer.md) · [原练习](39%20%E8%BF%9E%E6%8E%A5MCPServer.py) · [Python 优化版](39%20%E8%BF%9E%E6%8E%A5MCPServer-%E4%BC%98%E5%8C%96%E7%89%88.py)。
+来源　[原笔记](39%20%E8%BF%9E%E6%8E%A5MCPServer.md) · 原练习（空白占位文件） · [Python 优化版](39%20%E8%BF%9E%E6%8E%A5MCPServer-%E4%BC%98%E5%8C%96%E7%89%88.py)。
 
 原目录的 `.py` 为 0 字节占位。
 

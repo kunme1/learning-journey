@@ -152,7 +152,7 @@ DataFrame 是表格型结构，有行有列，类似 Excel 表格；Series 是�
 
 ### 同课未引用配图：image-1.png
 
-![原图：image-1.png](<image-1.png>)
+（原配图文件为空，已移除）
 
 **对应文字版（来源：image-1.png）：**
 

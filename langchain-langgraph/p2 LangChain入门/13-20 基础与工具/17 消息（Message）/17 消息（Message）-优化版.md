@@ -2,7 +2,7 @@
 
 整理日期 2026-12-06 批次（北京时间）。学习记录 2026-12-06 的答疑。
 
-来源 [17 消息（Message）.md](17%20%E6%B6%88%E6%81%AF%EF%BC%88Message%EF%BC%89.md)。[17 消息（Message）.py](17%20%E6%B6%88%E6%81%AF%EF%BC%88Message%EF%BC%89.py) 是空课节脚本。下文以原笔记和配图顺序叙述，并补入实际练习与答疑。
+来源 [17 消息（Message）.md](17%20%E6%B6%88%E6%81%AF%EF%BC%88Message%EF%BC%89.md)。`17 消息（Message）.py` 是空课节脚本。下文以原笔记和配图顺序叙述，并补入实际练习与答疑。
 
 ## 消息（Messages）
 ![image.png](image.png)
