@@ -1,0 +1,23 @@
+.head .brand{display:flex;align-items:center;text-decoration:none;color:var(--ink);gap:9px}
+body{display:flex;min-height:100vh;flex-direction:column}main{flex:1}
+footer{display:flex;gap:10px 24px;justify-content:center;align-items:center;background:white;border-top:1px solid var(--edge);padding:16px;font-size:13px;color:var(--mut);flex-wrap:wrap}
+footer a{font-weight:600;text-decoration:none}
+.home .banner .copy{max-width:66%}
+.home .banner p{max-width:600px}
+.home .banner button:first-child{background:#d3f5db}
+.tryBox{margin:12px 0;padding:16px;display:grid;grid-template-columns:1fr 1fr;gap:14px;border-radius:10px;background:#f1f6f4}
+.tryBox label{display:block;font-weight:600;min-width:0}
+.tryBox label span{display:block;margin-bottom:4px}
+.tryBox .full{grid-column:1/-1}
+.trialResults .stats{margin:10px 0;gap:8px}
+.trialResults .stat strong{font-size:22px}
+.sourceInfo{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:0 0 14px;padding:10px 14px;border-radius:9px;background:#e5f2eb;color:#245348}
+.sourceInfo a{font-weight:600}.sourceInfo small{color:#285953}
+.home .card:nth-child(4) .ill{transform:scaleX(-1)}
+.guide{margin:14px 0;line-height:1.8}.guide h3{margin:12px 0 4px}.guide li{margin-bottom:6px}
+#pop .row.popFoot{gap:8px}
+#pop .row.popFoot .line{gap:6px}
+@media(max-width:820px){.home .banner .copy{max-width:100%}.home .banner>svg{opacity:.23}.home .banner .line{gap:7px}.home .banner button{padding:9px 10px}}
+@media(max-width:580px){.head .brand{font-size:17px}.head .brand img{width:30px;height:30px}.tryBox{padding:10px;gap:10px}.trialResults .stat strong{font-size:18px}.sourceInfo{gap:4px}.row.popFoot .line .link{font-size:12px}}
+@media(max-width:400px){.head .brand{font-size:15px}.head .tools{gap:8px}.home .banner button{font-size:13px}.head .brand img{width:25px;height:25px}.title>.line button{padding:8px 10px}.title>.line{gap:6px}.home .banner p{font-size:14px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}}

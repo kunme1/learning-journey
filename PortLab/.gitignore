@@ -1,0 +1,9 @@
+*.pyc
+__pycache__/
+.venv/
+.env*
+*.gguf
+.work/
+.v3/
+v8/studio/local/
+.DS_Store

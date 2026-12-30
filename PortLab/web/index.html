@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="zh-CN">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="两港贸易博弈的交互仿真。修改订单，观察交付、毛利与市场缺口，回放政府、企业和媒体的模型决策。"><title>两港推演室 · PortLab</title><link rel="icon" href="./studio/mark.svg"><link rel="stylesheet" href="port.css"><script defer src="port.js"></script></head>
+<body><header><div class="row">
+<a href="./index.html" class="brand"><img src="studio/mark.svg" width="38" height="38" alt="">两港推演室 <span>PortLab</span></a>
+<nav><a href="studio/index.html#room/7ec1462cf3af57f4">推演回放</a><a href="studio/index.html#compare/7ec1462cf3af57f4/1cb481a87f305d09">分支对照</a><a href="research/index.html">研究数据</a></nav><a class="button" href="studio/index.html">进入工作台</a></div></header>
+<main>
+<section class="opening"><div><div class="kicker">多智能体贸易仿真　 /　 两港市场</div><h1>这笔订单，怎么下？</h1><p>你负责线材厂的采购，手里有 126 资金。每交付一单位，工厂收入 2.15。另两家工厂已经下单，政府没有拨款。</p></div><p class="guide">改变两港的申报量，就能看到<br>工厂毛利和市场缺口如何变化。</p></section>
+<section class="lab" aria-label="订单试算">
+<div class="trade">
+ <div class="bar"><h2>线材厂的订单</h2><button id="reset">恢复原单</button></div>
+ <label for="n">北港 <span>单价 2.36</span><output id="nv" for="n"></output></label><input id="n" type="range" min="0" max="300" value="300">
+ <label for="w">西港 <span>单价 2.00</span><output id="wv" for="w"></output></label><input id="w" type="range" min="0" max="300" value="300">
+ <div class="presets"><button data-ord="300,300">两港满单</button><button data-ord="0,0">停购</button><button data-ord="0,63">西港 63</button></div>
+ <p id="budget"></p>
+</div>
+<div class="market">
+<div class="bar"><h2>实际交付</h2><span>流带宽度代表交付量</span></div>
+<svg id="sankey" viewBox="0 0 580 240" role="img" aria-label="两港向三家工厂的实际交付量"></svg>
+<div class="totals" aria-live="polite"><div>线材厂实收<b id="in"></b></div><div>线材厂毛利<b id="profit"></b></div><div>市场缺口<b id="gap"></b></div></div>
+</div></section>
+<div class="outcome"><b>读懂这张单</b><p id="why"></p><a href="research/index.html?tab=5">查看计算依据</a></div>
+<section class="study"><div><div class="kicker">实验档案</div><h2>换一个条件，再看一次</h2><p>模型回放保留了当时的决策与成交记录。公开版的新场景由你或规则策略行动。要用本地 Qwen 重新采样，可下载源码。</p><a class="link" href="https://github.com/kunme1/learning-journey/tree/portlab/PortLab" rel="noreferrer">GitHub 源码与运行说明</a></div>
+<div class="rows"><a href="studio/index.html#compare/7ec1462cf3af57f4/1cb481a87f305d09"><strong>政府都没拨款，为什么出现了撤单？</strong><span>对照两场共享前六步的推演</span></a>
+<a href="research/index.html?tab=2"><strong>选项的先后会改变政府的选择吗？</strong><span>查看 480 次模型裁决与配对结果</span></a>
+<a href="research/index.html?tab=1"><strong>只看公开报价，能超过模型吗？</strong><span>比较 54 个末局的订单与事后最优值</span></a></div></section>
+</main><footer><div class="row"><span>PortLab · 多方博弈决策研究</span><span>金额与货量均为仿真单位</span></div></footer></body></html>
