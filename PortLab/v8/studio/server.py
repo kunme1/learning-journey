@@ -6,16 +6,61 @@ from pathlib import Path
 if __package__:
     from .studio import Studio,encoded,document,common,require,digest,observation
     from .scenarios import templates
-    from . import inference,game,counter
+    from . import inference,game,counter,audit
 else:
     from studio import Studio,encoded,document,common,require,digest,observation
     from scenarios import templates
-    import inference,game,counter
+    import inference,game,counter,audit
 import base64,hashlib,re
 HERE=Path(__file__).resolve().parent
 EXAMPLES=HERE/'examples'
 RESEARCH=HERE.parent/'research'
 PAGES={'/research','/research/','/research/index.html'}
+
+EVAL=HERE.parents[1]/'web'/'evaluation'
+EVAL_TYPES={'index.html':'text/html','style.css':'text/css',**dict.fromkeys(('core.js','route.js','market.js','system.js','dataset.js'),'text/javascript')}
+
+# A finite list of projection assets. No arbitrary filesystem paths.
+REPORTS={'/evaluation/'+key:('evaluation/'+key,mime) for key,mime in EVAL_TYPES.items()}
+REPORTS['/evaluation/']=REPORTS['/evaluation/index.html']
+for f in ('evidence/index.html','evidence/evidence.js','evidence/evidence.css','evidence/dataset.js',
+          'deviation/index.html','deviation/engine.js','deviation/style.css','deviation/page.js',
+          'port.js','port.css','index.html'):
+    REPORTS['/'+f if f!='index.html' else '/trial.html']=(f,{'html':'text/html','js':'text/javascript','css':'text/css'}[f.split('.')[-1]])
+
+def local_asset(name):
+    raw=(EVAL.parent/name).read_bytes()
+    if name.endswith('dataset.js') or name.endswith('.css'):
+        return raw
+    # All three reports link to the running model-backed local studio.
+    s=raw.decode('utf-8').replace('../studio/mark.svg','/mark.svg').replace('../studio/index.html','/')
+    s=s.replace('../index.html','/trial.html').replace('../research/index.html','/research')
+    if name=='index.html':
+        s=s.replace('studio/index.html','/').replace('studio/mark.svg','/mark.svg').replace('./index.html','/trial.html').replace('research/index.html','/research')
+    return s.encode()
+
+def review_lineage(st,key,version):
+    # Capture the exact saved revision under the lock, then replay off-lock.
+    with st.lock:
+        require(st.get(key)['version']==version,'场次已更新，请重新核验')
+        snapshots=[];seen=set();current=key
+        while current is not None:
+            require(current not in seen and re.fullmatch('[a-f0-9]{16}',current),'父子关系无效')
+            seen.add(current)
+            r=st.get(current)
+            data=(st.root/(current+'.json')).read_bytes()
+            snapshots.append((data,r))
+            current=r['parent']
+    docs=[]
+    for data,item in snapshots:
+        doc=json.loads(data)
+        require(encoded(doc['session'])==encoded(item),'磁盘归档与工作台已加载的版本不一致')
+        docs.append(doc)
+    try:
+        report=audit.verify(docs)
+    except (RuntimeError,StopIteration,AssertionError) as exc:
+        raise ValueError('无法重放，请检查归档') from exc
+    return dict(version=version,records=report['records'],totals=report['totals'])
 
 def inline_hashes(page):
     """为固定研究报告的内联脚本生成内容摘要，保留原文及其首尾空白。"""
@@ -92,6 +137,10 @@ class Handler(BaseHTTPRequestHandler):
                 key=st.command(path[5:],body)
                 return self.reply({'id':key})
         else:
+            if path in REPORTS:
+                name,mime=REPORTS[path]
+                data=local_asset(name)
+                return self.reply(data,kind=mime,hashes=inline_hashes(data) if mime=='text/html' else '')
             if path in PAGES:
                 report=RESEARCH/'index.html'
                 if not report.is_file():
@@ -108,6 +157,8 @@ class Handler(BaseHTTPRequestHandler):
                 return self.reply(dict(service='trade-studio-8',location=digest(str(st.root.resolve())),models=inference.catalog(),templates=templates()))
             if path=='/api/updates':return self.changes()
             key=args.get('id',[None])[0]
+            if path=='/api/review':
+                return self.reply(review_lineage(st,key,int(args['version'][0])))
             if path=='/api/observation':
                 with st.lock:
                     r=st.get(key)

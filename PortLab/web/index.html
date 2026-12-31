@@ -1,9 +1,9 @@
 <!doctype html>
 <html lang="zh-CN">
-<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="两港贸易博弈的交互仿真。修改订单，观察交付、毛利与市场缺口，回放政府、企业和媒体的模型决策。"><title>两港推演室 · PortLab</title><link rel="icon" href="./studio/mark.svg"><link rel="stylesheet" href="port.css"><script defer src="port.js"></script></head>
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="两港贸易博弈的交互仿真。修改订单，观察交付、毛利与市场缺口，回放政府、企业和媒体的模型决策。"><title>两港推演室 · PortLab</title><link rel="icon" href="./studio/mark.svg"><link rel="stylesheet" href="port.css"><script defer src="port.js"></script><style>@media(min-width:791px) and (max-width:1060px){header .portalNav{gap:10px;font-size:.86rem;padding-right:0}header .row:has(.portalNav) .brand span{display:none}}@media(max-width:790px){header .portalNav{display:grid;grid-template-columns:repeat(3,1fr);text-align:center;font-size:.92rem;gap:5px}}</style></head>
 <body><header><div class="row">
 <a href="./index.html" class="brand"><img src="studio/mark.svg" width="38" height="38" alt="">两港推演室 <span>PortLab</span></a>
-<nav class="portalNav"><a href="studio/index.html#room/7ec1462cf3af57f4">推演回放</a><a href="studio/index.html#compare/7ec1462cf3af57f4/1cb481a87f305d09">分支对照</a><a href="deviation/index.html">偏离检验</a><a href="evidence/index.html">投票与历史</a><a href="research/index.html">研究数据</a></nav><a class="button" href="studio/index.html">进入工作台</a></div></header>
+<nav class="portalNav"><a href="studio/index.html#room/7ec1462cf3af57f4">推演回放</a><a href="studio/index.html#compare/7ec1462cf3af57f4/1cb481a87f305d09">分支对照</a><a href="deviation/index.html">偏离检验</a><a href="evidence/index.html">投票与历史</a><a href="evaluation/index.html">评测中心</a><a href="research/index.html">研究数据</a></nav><a class="button" href="studio/index.html">进入工作台</a></div></header>
 <main>
 <section class="opening"><div><div class="kicker">多智能体贸易仿真　 /　 两港市场</div><h1>这笔订单，怎么下？</h1><p>你负责线材厂的采购，手里有 126 点现金。需求为 80 单位，每单位收入 2.15 点，超额部分不计收入。另两家工厂已下单，政府没有拨款。</p></div><p class="guide">改变两港的申报量，就能看到<br>工厂毛利和市场缺口如何变化。</p></section>
 <section class="lab" aria-label="订单试算">
@@ -21,7 +21,8 @@
 </div></section>
 <div class="outcome"><b>读懂这张单</b><p id="why"></p><a href="research/index.html?tab=5">查看计算依据</a></div>
 <section class="study"><div><div class="kicker">实验档案</div><h2>换一个条件，再看一次</h2><p>模型回放保留了当时的决策与成交记录。公开版的新场景由你或规则策略行动。要用本地 Qwen 重新采样，可下载源码。</p><a class="link" href="https://github.com/kunme1/learning-journey/tree/portlab/PortLab" rel="noreferrer">GitHub 源码与运行说明</a></div>
-<div class="rows"><a href="deviation/index.html"><strong>三家各自选了最优订单，一起改单会怎样？</strong><span>逐家试完 90,601 张订单，检验毛利与到货目标</span></a>
+<div class="rows"><a href="evaluation/index.html#market"><strong>20 家零售商竞价，最后卖出了多少？</strong><span>逐期核对商品订单、模型表现、协议故障和服务耗时</span></a>
+<a href="deviation/index.html"><strong>三家各自选了最优订单，一起改单会怎样？</strong><span>逐家试完 90,601 张订单，检验毛利与到货目标</span></a>
 <a href="evidence/index.html"><strong>同样投六票，选项顺序会改变结果吗？</strong><span>比较两种模型的裁决，核对市场结果与历史数据</span></a>
 <a href="studio/index.html#compare/7ec1462cf3af57f4/1cb481a87f305d09"><strong>政府都没拨款，为什么出现了撤单？</strong><span>对照两场共享前六步的推演</span></a>
 <a href="research/index.html?tab=2"><strong>选项的先后会改变政府的选择吗？</strong><span>查看 480 次模型裁决与配对结果</span></a>

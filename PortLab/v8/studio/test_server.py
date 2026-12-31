@@ -87,4 +87,46 @@ class HTTP(unittest.TestCase):
             self.assertEqual(self.request('/')[0],200)
             self.assertNotIn(sha,self.headers)
             self.assertNotIn(b"script-src 'self' 'unsafe-inline'",self.headers)
+    def test_review_lineage(self):
+        for r in self.app.sessions.values():
+            path='/api/review?id='+r['id']+'&version='
+            self.assertEqual(self.request(path+'0')[0],400)
+            code,data=self.request(path+str(r['version']))
+            self.assertEqual(code,200)
+            self.assertNotIn(b'"messages"',data)
+            self.assertNotIn(b'"raw"',data)
+            result=json.loads(data)
+            self.assertEqual(result['records'][0]['completed'],len(r['events']))
+            self.assertEqual(result['records'][0]['id'],r['id'])
+            self.assertEqual(len(result['records']),2 if r['parent'] else 1)
+        key=json.loads(self.request('/api/create',{'config':server.templates()[0]})[1])['id']
+        self.assertEqual(self.request('/api/review?id='+key+'&version='+str(self.app.get(key)['version']))[0],200)
+    def test_review_resealed_mismatch(self):
+        # Both in-memory and archived data have perfectly valid individual
+        # quantities. Even a fresh document checksum should not conceal the pair.
+        r=next(r for r in self.app.sessions.values() if not r['parent'])
+        event=next(e for e in r['events'] if e['stage']=='order')
+        raw=json.loads(event['call']['raw'])
+        raw['向S0']=(raw['向S0']+1)%301
+        event['call']['raw']=json.dumps(raw,separators=(',',':'),ensure_ascii=False)
+        path='/api/review?id='+r['id']+'&version='+str(r['version'])
+        self.assertEqual(self.request(path)[0],400)
+        (self.app.root/(r['id']+'.json')).write_bytes(server.encoded(server.document(r)))
+        code,data=self.request(path)
+        self.assertEqual(code,400)
+        self.assertIn('模型原文与执行动作不一致',json.loads(data)['error'])
+    def test_evaluation_page(self):
+        for asset in server.EVAL_TYPES:
+            code,data=self.request('/evaluation/'+asset)
+            self.assertEqual(code,200,asset)
+            if asset=='index.html':
+                self.assertNotIn(b'../studio/',data)
+                self.assertIn(b'/research',data)
+        for url in server.REPORTS:
+            self.assertEqual(self.request(url)[0],200,url)
+        self.assertIn(b'/#room/',self.request('/evaluation/system.js')[1])
+        for other in ['server.py','../index.html','../studio/mark.svg','data.csv']:
+            self.assertEqual(self.request('/evaluation/'+other)[0],404)
+
+
 if __name__=='__main__':unittest.main()

@@ -53,10 +53,10 @@ def intervention(r,patch,reason):
     updated=apply(c,patch);game.validate(updated)
     require(c!=updated,'请至少修改一个条件')
     r['changes'].append(dict(at=n,time=now(),patch=clone(patch),reason=clean(reason,100,'干预说明')))
-def summary(r):
+def summary(r,total=None):
     return {**{k:r[k] for k in ('id','name','phase','parent','root','cut','updated','version')},
             'protocol':r['config'].get('protocol','v7'),
-            'count':len(r['events']),'total':len(game.plan(r['config'])),'product':r['config']['product'],'rounds':r['config']['rounds']}
+            'count':len(r['events']),'total':len(game.plan(r['config'])) if total is None else total,'product':r['config']['product'],'rounds':r['config']['rounds']}
 def next_task(r):
     c=current(r);p=game.plan(c);n=len(r['events'])
     if n==len(p):return c,None,None
@@ -113,7 +113,7 @@ class Studio:
     def __init__(self,directory,pool):
         self.root=Path(directory);self.root.mkdir(mode=0o700,parents=True,exist_ok=True)
         self.pool=pool;self.lock=threading.RLock();self.changed=threading.Condition(self.lock)
-        self.running=None;self.stopping=False;self.serial=1;self.sessions={};self.warnings=[]
+        self.running=None;self.stopping=False;self.serial=1;self.sessions={};self.warnings=[];self._plan_sizes={}
         for path in sorted(self.root.glob('*.json')):
             try:
                 item=decode(json.loads(path.read_text(encoding='utf8')))
@@ -143,7 +143,15 @@ class Studio:
         require(type(key) is str and key in self.sessions,'找不到该场推演')
         return self.sessions[key]
     def list(self):
-        return [summary(x) for x in sorted(self.sessions.values(),key=lambda r:r['updated'],reverse=True)]
+        # The base config is immutable for each session ID. Interventions
+        # are stored separately and never change rounds or role membership.
+        rows=[]
+        for r in sorted(self.sessions.values(),key=lambda r:r['updated'],reverse=True):
+            key=r['id']
+            if key not in self._plan_sizes:
+                self._plan_sizes[key]=len(game.plan(r['config']))
+            rows.append(summary(r,self._plan_sizes[key]))
+        return rows
     def state(self,key=None):
         with self.lock:
             d=dict(sessions=self.list(),busy=self.running,serial=self.serial,warnings=self.warnings)

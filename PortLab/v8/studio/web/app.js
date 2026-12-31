@@ -37,7 +37,7 @@ function closePop(){if(pop.open)pop.close();dialogSerial++}
 async function api(path,body){
  let res
  try{res=await fetch('/api/'+path,body?{method:'POST',headers:{'Content-Type':'application/json','X-Studio':'v8'},body:JSON.stringify(body)}:{})}
- catch(e){throw new Error('本地服务已断开，请重新运行「打开博弈推演室V8.command」。')}
+ catch(e){throw new Error('本地服务已断开，请重新运行「Open.command」。')}
  let data=await res.json();if(!res.ok)throw new Error(data.error||'请求未成功');return data
 }
 function download(name,data){
@@ -88,7 +88,7 @@ function home(){
  <div class="row sub"><h2>从模板开始</h2>${button('import','导入场景 JSON','link')}<input type="file" accept=".json" id="importFile" hidden></div><div class="presets">${box}</div>
  <div class="row sub"><h2>我的推演 <span id="runCount" class="mut">　${D.sessions.length}</span></h2><div class="filters">${text('search',filter,60,'placeholder="搜索场次或商品" aria-label="搜索场次"')}</div></div>
  <div class="paper" id="history"></div>
- <div class="row mt">${note('示例使用已保存的本机模型响应。研究对照另列封存实验，不计入现场场次。')}${button('models','查看运行环境','link')}</div>
+ <div class="row mt">${note('示例使用已保存的本机模型响应。')}<a class="researchLink" href="/evaluation/index.html" target="_blank" rel="noopener noreferrer">评测中心 ↗</a>${button('models','查看运行环境','link')}</div>
  ${D.warnings.map(w=>`<div class="error">${esc(w)}</div>`).join('')}</div>`
  $('search').oninput=e=>{filter=e.target.value;historyList()}
  $('importFile').onchange=importFile;historyList()
@@ -398,7 +398,7 @@ function room(){
  const lastSummary=prev?.ledger?`<small>缺口 ${fmt(prev.ledger.gap)}　·　实付 ${fmt(prev.ledger.subsidy)}</small>`:`<small>附加税 ${at.rate}%　·　共付上限 ${at.fund}</small>`
  let bannerNext=preview?pr:t
  let upcoming=bannerNext?esc(who(at,bannerNext.actor))+' · '+esc(bannerNext.title):'全部轮次已结算'
- main.innerHTML=`<div class="title"><div><div class="label">${esc(r.config.product)}　/　${r.config.agents.length} 个角色　/　${r.config.rounds} 轮　${recent?.example?'示例档案　':''}${protocol(at)}</div><div class="line"><h1>${esc(r.name)}</h1>${status(recent)}</div>${parent?note('从「'+parent.name+'」第 '+r.cut+' 步后分出 · '+(D.verified?'共同历史已核对':'共同历史待核对')):''}</div><div class="line">${button('details','场景与模型')+button('export','导出记录')+button('compare','分支对照','',r.id)}</div></div>
+ main.innerHTML=`<div class="title"><div><div class="label">${esc(r.config.product)}　/　${r.config.agents.length} 个角色　/　${r.config.rounds} 轮　${recent?.example?'示例档案　':''}${protocol(at)}</div><div class="line"><h1>${esc(r.name)}</h1>${status(recent)}</div>${parent?note('从「'+parent.name+'」第 '+r.cut+' 步后分出 · '+(D.verified?'共同历史已核对':'共同历史待核对')):''}</div><div class="line">${button('details','场景与模型')+button('review','核验本局')+button('export','导出记录')+button('compare','分支对照','',r.id)}</div></div>
  ${r.error?`<div class="error">${esc(r.error)}　可调整模型后重试，已完成的动作保留。</div>`:''}
  ${D.busy&&D.busy!==r.id?`<div class="callout warn">当前另有场次正在运行。 ${button('open','切换到正在运行的场次','link',D.busy)}</div>`:''}
  <div class="stageNav">${stageNav}</div>
@@ -570,6 +570,25 @@ async function handle(op,v){
   case 'editCopy':return startEditor(D.current)
   case 'exportDraft':readEditor();return download(draft.name+'-场景',draft)
   case 'exportConfig':return download(r.name+'-第'+v+'步配置',configAt(r,Number(v)))
+  case 'review':{
+   const {id,version}=r
+   modal('逐步核验本局','<p>读取这场推演和父级档案，按原始输入逐步重算…</p>')
+   const ticket=dialogSerial
+   let result
+   try{result=await api('review?id='+id+'&version='+version)}
+   catch(e){
+    if(ticket!==dialogSerial)return
+    return modal('未通过核验','<div class="error">'+esc(e.message)+'</div><p>请保留原始文件，核对父级档案和提示中的步骤。如果场次正在更新，请暂停后重试。</p>')
+   }
+   if(ticket!==dialogSerial||D.session?.id!==id)return
+   const [current,...parents]=result.records,c=current.counts
+   const rows=result.records.map(z=>[esc(z.name),z.completed+' / '+z.total,z.cut,z.counts.model||0,z.edits])
+   const body=`<div class="callout">第 ${version} 版记录一致。已核对档案摘要、共同历史和已提交动作，按原始记录复算结算。${current.completed<current.total?'本局尚未完成，未发生的步骤不在核验范围内。':''}</div>
+    <h3 class="mt">本局新增记录</h3>${kv([['模型决策',(c.model||0)+' 次'],['人工接管',(c.human||0)+' 次'],['结算',(c.engine||0)+' 次'],['模型词元',String(c.tokens||0)]])}
+    <h3 class="mt">本局与 ${parents.length} 份父级档案</h3>${table(['场次','核对步数','继承步数','新增调用','干预'],rows)}
+    <p class="tip">核验覆盖当前保存版本的全部步骤，不受回放游标影响。此操作不会调用模型。档案内部一致也可能出现亏损、空单或不合理的判断。</p>`
+   return modal('本局通过核验',body,'<a href="/evaluation/index.html#failures" target="_blank" rel="noopener noreferrer">查看故障诊断</a>'+button('close','完成','pri'),true)
+  }
   case 'export':{
    let response=await fetch('/api/export?id='+r.id);if(!response.ok)throw new Error('导出失败')
    let a=document.createElement('a');a.href=URL.createObjectURL(await response.blob());a.download=r.id+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000);return
@@ -631,4 +650,4 @@ async function boot(){
  stream.onmessage=e=>{if(+e.data!==serial||lost){lost=false;refresh().catch(fail)}}
  stream.onerror=()=>{if(!lost)announce('连接中断，正在重新连接本地服务…');lost=true}
 }
-boot().catch(e=>{main.innerHTML=`<div class="paper empty">${esc(e.message)}<p>请运行「打开博弈推演室V8.command」，通过终端显示的本机地址访问。</p></div>`})
+boot().catch(e=>{main.innerHTML=`<div class="paper empty">${esc(e.message)}<p>请运行「Open.command」，通过终端显示的本机地址访问。</p></div>`})
