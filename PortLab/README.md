@@ -6,7 +6,7 @@
 
 ## 先试一张订单
 
-线材厂有 126 单位资金，北港和西港的含税单价分别为 2.36 和 2.00。每单位收入为 2.15。在首轮无拨付、其余两家企业申报不变时，以下三种订单产生了不同结果。
+线材厂有 126 单位资金，北港和西港的含税单价分别为 2.36 和 2.00。需求为 80 单位，每单位收入为 2.15，超出需求的部分不计收入。在首轮无拨付、其余两家企业申报不变时，以下三种订单产生了不同结果。
 
 | 线材厂的申报 | 实收 | 现金毛利 | 全市场缺口 |
 | --- | ---: | ---: | ---: |
@@ -15,6 +15,15 @@
 | 只向西港报 63 | 40.449 | +6.067 | 133.514 |
 
 前两行来自本地模型的推演。第三行是固定其他条件后的事后试单。企业毛利提高时，市场缺口仍可能扩大。所有金额、货量均为仿真单位。
+
+## 三项可复算的实验
+
+- [政府选择](https://portlab-kunme1.stunningemu256.chatgpt.site/evidence/index.html#order)　从两种模型的 1,296 次归档回答中选择开局，按相同六票预算比较固定顺序和平衡顺序。平票单列。点击“看缺口相同的反例”，核对一致性和缺口的区别。
+- [三厂偏离](https://portlab-kunme1.stunningemu256.chatgpt.site/deviation/index.html)　改变企业订单或目标，在固定报价的首轮采购中检查单方最优反应和相容的开工价值。两组均衡是构造解，A、B 是模型记录。
+- [历史可达性](https://portlab-kunme1.stunningemu256.chatgpt.site/evidence/index.html#history)　逐局核对大豆进口货值。可执行基线只读取当时信息，事后整数方案会使用历史结果，只用来估计误差界。
+- [论文与方法](https://portlab-kunme1.stunningemu256.chatgpt.site/evidence/index.html#reading)　列出九篇文献如何影响实验设计和结论范围。
+
+在 PortLab 目录运行 `python3 -B tests/evidence.py` 和 `node tests/deviation.cjs` 可复算公开数据。目录 `web/evidence` 保存脱敏的选择矩阵、清算摘要及文献，`web/deviation` 为浏览器端求解器。均可直接打开各自的 `index.html`。公开站点不会调用本机模型或读取个人密钥。
 
 ## 两种运行方式
 

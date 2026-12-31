@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="回到两港市场首轮结算，穷举每家工厂的 90,601 张合法订单。检验单方改报和三家同时改报对毛利、到货与市场缺口的影响。">
+<title>单方偏离检验 · 两港推演室</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36'%3E%3Crect width='36' height='36' rx='8' fill='%230b3a40'/%3E%3Cpath d='M9 9L27 9 18 27Z' fill='none' stroke='%23f4bd76' stroke-width='2'/%3E%3Cg fill='white'%3E%3Ccircle cx='9' cy='9' r='4'/%3E%3Ccircle cx='27' cy='9' r='4'/%3E%3Ccircle cx='18' cy='27' r='4'/%3E%3C/g%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+<script defer src="engine.js"></script><script defer src="page.js"></script>
+</head>
+<body>
+<header><div class="wrap">
+<a class="brand" href="../index.html"><svg width="37" height="37" aria-hidden="true" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="1" y="1" width="46" height="46" rx="13" fill="#073f42"/><path d="M13 33V15H33M13 25H25L34 34M25 25L34 15" stroke="#90e7ce" stroke-width="2.5"/><g fill="#fcf9ef"><circle cx="13" cy="14" r="3.5"/><circle cx="34" cy="14" r="3.5"/><circle cx="13" cy="34" r="3.5"/><circle cx="34" cy="34" r="3.5"/></g><circle cx="25" cy="25" r="4" fill="#eeb36c"/></svg>
+两港推演室 <span>PortLab</span></a>
+<nav><a href="../index.html">订单试算</a><a aria-current="page" href="#lab">偏离检验</a><a href="../evidence/index.html">投票与历史</a><a href="../research/index.html">研究数据</a></nav>
+<a class="primary" href="../studio/index.html">进入工作台</a>
+</div></header>
+<main class="wrap">
+<section class="opening" id="lab">
+<div><div class="kicker">两港市场　/　首轮订单　/　单方偏离检验</div>
+<h1 id="question">别人不动，我能多赚多少？</h1>
+<p>每次固定另外两家企业的申报，逐一试完这家企业的 <b>90,601</b> 张合法订单。三家同时改单后，再对新局面做一次同样的检验。</p>
+</div>
+<div class="switches">
+<div><span>起点</span><div class="switch" role="group" aria-label="实验起点"><button data-case="0" aria-pressed="true">A　原局</button><button data-case="1" aria-pressed="false">B　撤单分支</button></div></div>
+<div><span>目标</span><div class="switch" role="group" aria-label="三家统一目标"><button data-goal="profit" aria-pressed="true">毛利最高</button><button data-goal="quantity" aria-pressed="false">到货最多</button></div></div>
+</div>
+</section>
+<noscript>需要启用 JavaScript，才能在本机搜索并复核申报结果。</noscript>
+<section class="experiment" aria-label="当前订单和单方最优反应">
+<div class="choices">
+<div class="bar"><h2>逐家试算</h2><span id="origin"></span></div>
+<div class="lineup rowHead"><span>企业</span><span>当前申报</span><span>最优申报</span><span id="metricHeading">毛利变化</span><span>单独改报</span></div>
+<div id="buyers"></div>
+<div class="pairs">订单按“北港 / 西港”列示。两港各可申报 0 至 300 个单位，最优单并列时先选北港数量最少的一张，再选西港数量最少的一张。</div>
+<div class="actions">
+<button class="primary" id="applyAll">三家同时改报并复验 <span>→</span></button>
+<button id="undo">撤销一步</button><button id="reset">恢复起点</button>
+</div>
+</div>
+<div class="summary">
+<div class="bar"><h2 id="gainHeading">单方最大毛利增益</h2><span id="unit"></span></div>
+<div class="gains" id="gains"></div>
+<div class="totals">
+<div><span id="aggregate">总偏离收益</span><b id="sum"></b></div>
+<div><span>买方合计毛利</span><b id="profit"></b></div>
+<div><span>市场缺口</span><b id="gap"></b></div>
+</div>
+<div id="status" role="status"></div>
+</div>
+</section>
+<div class="takeaway"><b>如何解读</b><p id="explain"></p><a href="#method">查看口径 ↓</a></div>
+<section class="trajectory">
+<div class="bar"><h2>一起改单，还会想改吗？</h2><button class="link" id="export">导出试算记录 ↓</button></div>
+<p id="contrast"></p>
+<div class="actions stage"><button id="other" class="outline">改看实收量</button><button id="profitCase" class="outline">毛利均衡 P</button><button id="construct" class="outline">最小缺口构造例 Q</button><span>切换目标或载入构造例会重新开始。</span></div>
+<details id="steps"><summary id="historyHead">复算路径</summary><div class="scroll"><table><thead><tr><th>步骤</th><th>操作</th><th>最大单方增益</th><th>单方增益之和</th><th>合计毛利</th><th>市场缺口</th></tr></thead><tbody id="history"></tbody></table></div></details>
+</section>
+<section id="support">
+<div class="kicker">目标敏感性</div><h2>还要多看重到货，才值得保留这张单？</h2>
+<p>若多收到一单位有效原料，企业除毛利外还看重 θ 点额外价值，得分就等于毛利加上 θ 乘以需求以内的实收量。对每家企业，找出能让当前订单成为最优选择的所有非负 θ。</p>
+<div class="weights" id="weights"></div>
+<div class="inference" id="inference"></div>
+<details><summary>区间与双改进订单如何判断？</summary>
+<p>固定另外两家申报，逐张比较替代单和当前单。记毛利变化为 Δp，有效实收变化为 Δq。只有所有替代单都满足 Δp + θ Δq ≤ 0，当前单才是最优反应。Δq 小于零时给出下界，大于零时给出上界。若 Δq 为零且 Δp 为正，则没有可行权重。</p>
+<p>双改进指 Δp 与 Δq 同时严格为正。此时无论赋予到货多少非负权重，换单总比维持当前订单更好。各厂区间的交集给出统一权重的取值范围。区间端点显示六位小数，来自事后核算，不代表对真实偏好的估计。</p></details>
+</section>
+<section class="lab" id="orders">
+<div class="bar"><div><div class="kicker">逐单查看</div><h2>哪张订单更合适？</h2></div>
+<div class="switch" role="group" aria-label="试算企业"><button data-actor="0">设备厂</button><button data-actor="1">精炼厂</button><button data-actor="2" aria-pressed="true">线材厂</button></div></div>
+<div class="orderCard">
+<div class="plot">
+<div class="bar"><h3 id="heatLabel">单方毛利</h3><span>西港申报 ↑</span></div>
+<div class="maparea">
+<div class="yleft" aria-hidden="true"><span>300</span><span>225</span><span>150</span><span>75</span><span>0</span></div>
+<div class="raster">
+<canvas width="301" height="301" id="map" role="img" aria-label="横轴为北港申报量，纵轴为西港申报量。可点击试算，也可用旁边的数字输入框。"></canvas>
+<div id="bestMark" title="最优申报"></div>
+<div id="trialMark" title="试算订单"></div>
+</div>
+<div class="xbase" aria-hidden="true"><span>0</span><span>75</span><span>150</span><span>225</span><span>300</span></div>
+</div>
+<div class="keyRow"><div><span class="sym diamond"></span>最优单<span class="sym circle"></span>试算单</div><span>北港申报 →</span></div>
+<div class="scale"><span id="low"></span><i></i><span id="high"></span></div>
+</div>
+<div class="controls">
+<div class="bar"><h3 id="selected"></h3><button id="fillBest" class="link">填入最优单</button></div>
+<p id="profile"></p>
+<div class="range"><label for="north">北港</label><input id="north" aria-label="北港申报量" type="range" min="0" max="300" step="1"><input id="nVal" type="number" min="0" max="300" step="1" aria-label="北港数量" inputmode="numeric"></div>
+<div class="range"><label for="west">西港</label><input id="west" aria-label="西港申报量" type="range" min="0" max="300" step="1"><input id="wVal" type="number" min="0" max="300" step="1" aria-label="西港数量" inputmode="numeric"></div>
+<p id="previewNote" class="note"></p>
+<div id="orderResults" aria-live="polite"></div>
+<div class="actions"><button class="primary" id="commit">应用试算单并复验</button><button id="revert">恢复当前单</button></div>
+</div>
+</div>
+</section>
+<section id="method">
+<div class="bar"><div><div class="kicker">交易账本</div><h2>从申报到交付</h2></div><span>以已应用的订单为准</span></div>
+<div class="scroll"><table><thead><tr><th>工厂</th><th>现金</th><th>需求</th><th>申报金额</th><th>核准比例</th><th>北港实收</th><th>西港实收</th><th>付款</th><th>销售收入</th><th>毛利</th></tr></thead><tbody id="ledger"></tbody></table></div>
+<div class="method">
+<div><h3>哪些数据来自档案？</h3><p>两份档案共用首轮前六步。北港含税单价 2.36、供量 160，西港单价 2.00、供量 78。政府的共付上限从 24 降到 0，两局实际均未拨款。原局三家均满单，撤单分支中只有线材厂停购。</p>
+<p>页面从上述档案的首轮申报出发。每次试算都使用同样的市场参数，不调用模型。最小缺口构造例由研究者给定，用来核对数学边界。</p>
+<a class="link" href="../studio/index.html#compare/7ec1462cf3af57f4/1cb481a87f305d09">核对两份原始记录 ↗</a></div>
+<div><h3>如何计算？</h3><p>先按现金上限等比例缩减两港申报。若某港收到的核准量超过供量，再按各家核准量的占比分配。企业按实际交付付费，超需求的部分仍须付款且不计收入。</p>
+<p>毛利为销售收入减付款。市场缺口按三家未满足需求分别求和。偏离增益为固定两家对手申报时，第三家的最高得分减去当前得分。只看到货时，所有得分和增量均以货量计。</p></div>
+<div><h3>何时算稳定？</h3><p>在统一目标下，只有三家都找不到单独改报能提高得分的订单，当前组合才是这一轮买方子博弈的纯策略纳什均衡。卖方、政府和后续轮次均未重新决策。</p>
+<p>实际角色有各自的偏好，线材厂还关心开工量。强制三家只追求毛利或只追求到货是两种假设。事后能读取密封订单，不能凭此推断模型决策时已知对手选择。</p></div>
+</div>
+<details><summary>如何核对全域搜索和最小缺口？</summary>
+<p>按北港、西港的整数申报量逐项遍历。每家有 301 × 301 种组合，每个局面检查 271,803 次单方备选。显示时保留三位小数。先用双精度筛选距最高得分 10⁻⁹ 以内的订单，再用整数分子与分母交叉相乘确定并列和增益。接近零的正增益以科学计数法表示。</p>
+<p>三家现金合计 381，西港最多交付 78，比北港每单位便宜 0.36。总到货量 Q 须满足 2.36Q ≤ 381 + 0.36 × 78，因此缺口至少为 270 − 409.08 / 2.36 ≈ 96.661。构造例让三家的西港核准量分别为 25、25 和 28，恰好用尽西港供量和全部现金。其余预算全部在北港成交，三家均未超过需求。这个例子达到缺口下界，不能据此断定所有到货均衡都达到该下界。</p>
+</details>
+</section>
+</main>
+<footer><div class="wrap"><span>PortLab · 单方偏离检验</span><a href="../index.html">返回首页 ↑</a></div></footer>
+</body>
+</html>
